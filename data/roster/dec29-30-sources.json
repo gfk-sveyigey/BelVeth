@@ -1,0 +1,57 @@
+[
+  {
+    "bvid": "BV11b2rz4EBD",
+    "title": "【直播回放/红莲/弹幕版】2026年12月30日 好哥哥们投票投真白初七",
+    "status": "exclude_danmaku"
+  },
+  {
+    "bvid": "BV14P2kzYEr2",
+    "title": "【直播回放/红莲】2026年12月30日 好哥哥们投票投真白初七",
+    "status": "used_shop_only"
+  },
+  {
+    "bvid": "BV1AQ2KzREue",
+    "title": "【直播回放/神超/弹幕版】2026年12月29日 云弈杯OB一整天明天上",
+    "status": "exclude_danmaku"
+  },
+  {
+    "bvid": "BV1Gh2KzuEWq",
+    "title": "【直播回放/神超】2026年12月29日 云弈杯OB一整天明天上",
+    "status": "candidate"
+  },
+  {
+    "bvid": "BV1Lx26z6Em6",
+    "title": "【直播回放/迅哥】2026年12月30日 两点OB云弈杯！",
+    "status": "candidate"
+  },
+  {
+    "bvid": "BV1MZ2zzZEmz",
+    "title": "【直播回放/弃徒x】2026年12月30日 【上个两千分，OB一整天】",
+    "status": "candidate"
+  },
+  {
+    "bvid": "BV1N82rzoEa6",
+    "title": "【直播回放/神超/弹幕版】2026年12月30日 云弈杯两点场",
+    "status": "exclude_danmaku"
+  },
+  {
+    "bvid": "BV1SE2TzKEfj",
+    "title": "【直播回放/红莲】2026年12月29日 好哥哥们投票投真白初七",
+    "status": "used_shop_only"
+  },
+  {
+    "bvid": "BV1Xu2TzGEHQ",
+    "title": "【直播回放/红莲/弹幕版】2026年12月29日 好哥哥们投票投真白初七",
+    "status": "exclude_danmaku"
+  },
+  {
+    "bvid": "BV1hX2zzAEfw",
+    "title": "【直播回放/弃徒x/弹幕版】2026年12月30日 【上个两千分，OB一整天】",
+    "status": "exclude_danmaku"
+  },
+  {
+    "bvid": "BV1xK2kzwE2a",
+    "title": "【直播回放/神超】2026年12月30日 云弈杯两点场",
+    "status": "previous_source"
+  }
+]
