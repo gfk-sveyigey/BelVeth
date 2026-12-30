@@ -1,0 +1,85 @@
+{
+  "p1": {
+    "round": "1-4",
+    "pts_ms": [
+      450446,
+      451046,
+      451646
+    ],
+    "reviewed_fielded": 3,
+    "reviewed_avatar_masks": [
+      [
+        375,
+        190,
+        446,
+        260
+      ],
+      [
+        327,
+        190,
+        398,
+        262
+      ],
+      [
+        327,
+        190,
+        398,
+        262
+      ]
+    ],
+    "board": "0000100000000000000000000011",
+    "bench": "?11100000",
+    "truth_board": "0000100000000000000000000011",
+    "truth_bench": "?11100000",
+    "board_exact": true
+  },
+  "p3": {
+    "scope": "planning pairs, not round endings; archived features only",
+    "counts": {
+      "unknown": 124,
+      "correct": 24
+    },
+    "rows": [
+      {
+        "pts_ms": 2379333,
+        "board": "?????1?????????????????????1",
+        "bench": "10??????0",
+        "counts": {
+          "unknown": 32,
+          "correct": 5
+        },
+        "all_exact": false
+      },
+      {
+        "pts_ms": 2379633,
+        "board": "?????1?????????????????????1",
+        "bench": "1???????0",
+        "counts": {
+          "unknown": 33,
+          "correct": 4
+        },
+        "all_exact": false
+      },
+      {
+        "pts_ms": 2509399,
+        "board": "???????????????????????????1",
+        "bench": "?00?00000",
+        "counts": {
+          "unknown": 29,
+          "correct": 8
+        },
+        "all_exact": false
+      },
+      {
+        "pts_ms": 2509832,
+        "board": "???????????????????????????1",
+        "bench": "??0?00000",
+        "counts": {
+          "unknown": 30,
+          "correct": 7
+        },
+        "all_exact": false
+      }
+    ]
+  }
+}
