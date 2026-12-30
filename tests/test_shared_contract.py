@@ -21,7 +21,10 @@ class SharedContract(unittest.TestCase):
     def test_executor_without_policy(self):
         for c in self.fixture["cases"]:
             with self.subTest(c["name"]):
-                a = Action(c["expected_action"], c["action_version"], 0)
+                a = Action(c.get("submitted_action", c["expected_action"]), c["action_version"], 0)
                 after, receipt = step(self.state(c), a)
                 self.assertEqual((receipt,after.gold,list(after.bench)),
                                  (c["receipt"],c["after_gold"],c["after_bench"]))
+
+                if receipt == "unknown_gold":
+                    self.assertEqual(after, self.state(c))

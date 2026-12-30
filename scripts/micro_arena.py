@@ -10,7 +10,7 @@ class Offer:
 
 @dataclass(frozen=True)
 class State:
-    gold: int
+    gold: int | None  # None: unreadable, not a zero balance
     shop: tuple
     bench: tuple
     board: tuple
@@ -36,6 +36,8 @@ def step(s, a):
     if not s.planning:
         return s, "outside_planning"
     if a.kind == "buy" and 0 <= a.slot < len(s.shop):
+        if s.gold is None:
+            return s, "unknown_gold"
         offer = s.shop[a.slot]
         if offer is not None and s.gold >= offer.cost and None in s.bench:
             bench, shop = list(s.bench), list(s.shop)
@@ -56,7 +58,7 @@ def baseline(s, goal):
             and sum(h is not None for h in s.board) < s.capacity):
         if goal in s.bench:
             return Action("deploy", s.version, s.bench.index(goal), s.board.index(None))
-        if None in s.bench:
+        if s.gold is not None and None in s.bench:
             for i, offer in enumerate(s.shop):
                 if offer and offer.hero == goal and s.gold >= offer.cost:
                     return Action("buy", s.version, i)
