@@ -16,6 +16,12 @@ class PositionReplaySplitTest(unittest.TestCase):
                 self.assertTrue(d['events'])
                 for e in d['events']:
                     self.assertLess(e['before_ms'], e['after_ms'])
+                    if e['action'] == 'bench_bench_swap':
+                        self.assertEqual((e['from']['area'], e['to']['area']), ('bench', 'bench'))
+                        self.assertNotEqual(e['from']['xy'], e['to']['xy'])
+                        self.assertLess(e['before_ms'], e['during_ms'])
+                        self.assertLess(e['during_ms'], e['after_ms'])
+                        self.assertTrue(e['target_previously_occupied'])
                     if e['action'] in ('board_board_swap', 'grid_no_net_move'):
                         self.assertLess(e['before_ms'], e['during_ms'])
                         self.assertLess(e['during_ms'], e['after_ms'])
