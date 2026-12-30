@@ -1,0 +1,306 @@
+{
+ "events": {
+  "clips": {
+   "1075": {
+    "duplicate": 0,
+    "events": [],
+    "false": 0,
+    "matched": 0,
+    "missed": 0,
+    "truth": []
+   },
+   "1225": {
+    "duplicate": 0,
+    "events": [
+     {
+      "detail": "unknown",
+      "first": 0,
+      "hits": 4,
+      "kind": "star",
+      "last": 3,
+      "player": "pink"
+     },
+     {
+      "detail": "unknown",
+      "first": 6,
+      "hits": 14,
+      "kind": "star",
+      "last": 19,
+      "player": "pink"
+     }
+    ],
+    "false": 0,
+    "matched": 2,
+    "missed": 1,
+    "truth": [
+     [
+      "blue",
+      "star",
+      0,
+      0
+     ],
+     [
+      "pink",
+      "star",
+      0,
+      3
+     ],
+     [
+      "pink",
+      "star",
+      6,
+      19
+     ]
+    ]
+   },
+   "1450": {
+    "duplicate": 0,
+    "events": [
+     {
+      "detail": "unknown",
+      "first": 0,
+      "hits": 18,
+      "kind": "star",
+      "last": 17,
+      "player": "gold"
+     },
+     {
+      "detail": "unknown",
+      "first": 0,
+      "hits": 5,
+      "kind": "star",
+      "last": 4,
+      "player": "pink"
+     },
+     {
+      "detail": "unknown",
+      "first": 5,
+      "hits": 2,
+      "kind": "level",
+      "last": 6,
+      "player": "pink"
+     },
+     {
+      "detail": "unknown",
+      "first": 28,
+      "hits": 12,
+      "kind": "star",
+      "last": 39,
+      "player": "gold"
+     }
+    ],
+    "false": 1,
+    "matched": 3,
+    "missed": 0,
+    "truth": [
+     [
+      "pink",
+      "star",
+      0,
+      5
+     ],
+     [
+      "gold",
+      "star",
+      5,
+      17
+     ],
+     [
+      "gold",
+      "star",
+      28,
+      39
+     ]
+    ]
+   },
+   "1545": {
+    "duplicate": 0,
+    "events": [
+     {
+      "detail": "unknown",
+      "first": 0,
+      "hits": 7,
+      "kind": "star",
+      "last": 6,
+      "player": "aqua"
+     },
+     {
+      "detail": "unknown",
+      "first": 18,
+      "hits": 3,
+      "kind": "star",
+      "last": 20,
+      "player": "teal"
+     },
+     {
+      "detail": "unknown",
+      "first": 19,
+      "hits": 13,
+      "kind": "star",
+      "last": 31,
+      "player": "blue"
+     }
+    ],
+    "false": 1,
+    "matched": 2,
+    "missed": 0,
+    "truth": [
+     [
+      "aqua",
+      "star",
+      0,
+      8
+     ],
+     [
+      "blue",
+      "star",
+      18,
+      31
+     ]
+    ]
+   },
+   "1825": {
+    "duplicate": 0,
+    "events": [
+     {
+      "detail": "unknown",
+      "first": 2,
+      "hits": 12,
+      "kind": "star",
+      "last": 13,
+      "player": "gold"
+     },
+     {
+      "detail": "unknown",
+      "first": 19,
+      "hits": 12,
+      "kind": "star",
+      "last": 30,
+      "player": "pink"
+     }
+    ],
+    "false": 0,
+    "matched": 2,
+    "missed": 1,
+    "truth": [
+     [
+      "white",
+      "level",
+      0,
+      3
+     ],
+     [
+      "gold",
+      "star",
+      1,
+      14
+     ],
+     [
+      "pink",
+      "star",
+      18,
+      31
+     ]
+    ]
+   }
+  },
+  "totals": {
+   "duplicate": 0,
+   "false": 2,
+   "matched": 9,
+   "missed": 2
+  }
+ },
+ "hp": {
+  "confusion": {
+   "54": {
+    "54": 2
+   },
+   "59": {
+    "59": 1
+   },
+   "67": {
+    "54": 1,
+    "67": 1
+   },
+   "75": {
+    "unknown": 2
+   },
+   "unknown": {
+    "54": 4,
+    "unknown": 7
+   }
+  },
+  "correct": 11,
+  "test": 18,
+  "train": 14
+ },
+ "notice": {
+  "confusion": {
+   "level": {
+    "none": 4
+   },
+   "none": {
+    "level": 1,
+    "none": 1485,
+    "star": 9
+   },
+   "star": {
+    "level": 4,
+    "none": 4,
+    "star": 93
+   }
+  },
+  "correct": 1578,
+  "test": 1600,
+  "train": 640
+ },
+ "owner": {
+  "confusion": {
+   "aqua": {
+    "aqua": 120,
+    "teal": 40
+   },
+   "blue": {
+    "blue": 160
+   },
+   "bronze": {
+    "bronze": 160
+   },
+   "gold": {
+    "gold": 160
+   },
+   "pink": {
+    "pink": 160
+   },
+   "self": {
+    "self": 160
+   },
+   "teal": {
+    "teal": 160
+   },
+   "white": {
+    "bronze": 20,
+    "pink": 20,
+    "white": 120
+   }
+  },
+  "correct": 1200,
+  "test": 1280,
+  "train": 632
+ },
+ "panel": {
+  "confusion": {
+   "board": {
+    "board": 4,
+    "unknown": 1
+   },
+   "unknown": {
+    "unknown": 1
+   }
+  },
+  "correct": 5,
+  "test": 6,
+  "train": 8
+ }
+}
