@@ -1,0 +1,17 @@
+{
+  "first": {
+    "cases": 96,
+    "optimal": 40,
+    "regret": 370
+  },
+  "goal_only": {
+    "cases": 96,
+    "optimal": 60,
+    "regret": 186
+  },
+  "effects": {
+    "cases": 96,
+    "optimal": 96,
+    "regret": 0
+  }
+}
