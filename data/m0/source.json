@@ -18,5 +18,17 @@
   "title": "【直播回放/神超】2026年12月30日 云弈杯两点场",
   "selected_part": 1,
   "declared_player": "神超",
-  "part_duration_s": 3602
+  "part_duration_s": 3602,
+  "permission_review": {
+    "status": "unverified",
+    "source": "https://api.bilibili.com/x/web-interface/view?bvid=BV1xK2kzwE2a",
+    "uploader": "回放小能手",
+    "checked_fields": [
+      "desc",
+      "copyright",
+      "rights"
+    ],
+    "finding": "投稿简介仅列直播标题和时间；平台下载等功能标记未说明是否允许机器学习训练。",
+    "next_evidence": "适用于本录像的许可条款，或有权授权方确认的用途及范围。"
+  }
 }
