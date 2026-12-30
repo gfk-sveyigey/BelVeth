@@ -1,0 +1,17 @@
+{
+  "status": "first_pass_pending_independent_review",
+  "video_id": "BV1xK2kzwE2a",
+  "match_id": "BV1xK2kzwE2a-P1-observed-game-A",
+  "round": "1-4",
+  "perspective_player": "神超（投稿标题标注）",
+  "events": [{
+    "before_ms": 434379,
+    "before": {"gold": 2, "free_bench": true, "shop": [{"cost":1},{"hero":"卡蜜尔","cost":2},{"cost":1},{"cost":2},{"cost":1}], "bench": null, "board": null, "capacity": 3},
+    "observed_action": "buy",
+    "logical_target": 1,
+    "after_ms": 435546,
+    "after_evidence": "同一 1-4 回合，第 2 槽卡蜜尔消失，另外四槽的牌保持原位；金币从 2 降至 0，备战席原空位出现单位。其余卡牌变灰不是消失。",
+    "unknown_reason": null
+  }],
+  "reviewer_disagreements": []
+}
