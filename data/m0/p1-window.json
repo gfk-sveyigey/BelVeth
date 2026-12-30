@@ -3,10 +3,26 @@
   "part": 1,
   "cid": "44911495424",
   "status": "candidate_not_training_data",
-  "review_window_seconds": [415, 445],
+  "review_window_seconds": [
+    415,
+    445
+  ],
   "preview_sheet": 1,
-  "tiles_zero_based": [68, 69, 70, 71],
+  "tiles_zero_based": [
+    68,
+    69,
+    70,
+    71
+  ],
   "observations": "同一棋盘皮肤下可见备战席与底部商店，后两格预览的商店外观与前两格不同；主播摄像头和二维码固定在下方两角。",
   "limits": "近似时间窗，可能跨回合。孤立缩略帧不能证明购买或上场，也不能排除帧间出现弹幕。",
-  "next_check": "核实连续画面的阶段、视角、商店刷新及操作前后状态；未经证实不生成动作标签。"
+  "next_check": "核实连续画面的阶段、视角、商店刷新及操作前后状态；未经证实不生成动作标签。",
+  "continuous_video_check": {
+    "start_seconds": 410.546,
+    "last_frame_seconds": 445.512688,
+    "frames": 1050,
+    "width": 852,
+    "height": 480,
+    "audio": false
+  }
 }
