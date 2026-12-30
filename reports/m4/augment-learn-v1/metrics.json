@@ -1,0 +1,22 @@
+{
+  "candidate": {
+    "cases": 64,
+    "optimal": 64,
+    "regret": 0
+  },
+  "first": {
+    "cases": 64,
+    "optimal": 26,
+    "regret": 268
+  },
+  "goal_only": {
+    "cases": 64,
+    "optimal": 40,
+    "regret": 124
+  },
+  "oracle": {
+    "cases": 64,
+    "optimal": 64,
+    "regret": 0
+  }
+}
