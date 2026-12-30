@@ -5,7 +5,7 @@ on:
       mode:
         description: demo 为合成自检；annotated 为已复核的标注数据
         type: choice
-        options: [demo, annotated, replay_slots, p1_multi, m2_video, m2_multigame, m3_interaction, m3_wait_revision, m3_replay_probe, shop_guard, shop8, shop_refs, shop_p5, shop_dates, m4_traits, m4_tradeoff, m4_horizon, m4_equipment, m4_timing, m4_augments]
+        options: [demo, annotated, replay_slots, p1_multi, m2_video, m2_multigame, m3_interaction, m3_wait_revision, m3_replay_probe, shop_guard, shop8, shop_refs, shop_p5, shop_dates, m4_traits, m4_tradeoff, m4_horizon, m4_equipment, m4_timing, m4_augments, m4_position]
         default: demo
       budget:
         description: 本次 job 的时长上限（分钟）
@@ -49,6 +49,11 @@ jobs:
       - name: Train
         shell: bash
         run: |
+          if [[ "$MODE" == m4_position ]]; then
+            [[ -z "$PREVIOUS" ]] || exit 2
+            python3 -m scripts.position_matchup --out out
+            exit
+          fi
           if [[ "$MODE" == m4_augments ]]; then
             [[ -z "$PREVIOUS" ]] || exit 2
             python3 -m scripts.learn_augments --out out
