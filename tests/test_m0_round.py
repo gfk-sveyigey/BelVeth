@@ -37,4 +37,8 @@ class ReviewedRound(unittest.TestCase):
 
     def test_reference_patch_does_not_release_quarantine(self):
         with self.assertRaisesRegex(ValueError, "ruleset"):
-            extract(SOURCE, ROUND, "train")
+            extract(dict(SOURCE, ruleset_verified=False), ROUND, "train")
+
+    def test_confirmed_source_exports_observed_purchase(self):
+        rows = extract(SOURCE, ROUND, "train")
+        self.assertEqual(rows, [("train", ROUND["match_id"], 2, 2, 1, 1)])
