@@ -5,7 +5,7 @@ on:
       mode:
         description: demo 为合成自检；annotated 为已复核的标注数据
         type: choice
-        options: [demo, annotated, replay_slots, p1_multi, m2_video]
+        options: [demo, annotated, replay_slots, p1_multi, m2_video, m2_multigame]
         default: demo
       budget:
         description: 本次 job 的时长上限（分钟）
@@ -49,6 +49,11 @@ jobs:
       - name: Train
         shell: bash
         run: |
+          if [[ "$MODE" == m2_multigame ]]; then
+            [[ -z "$PREVIOUS" ]] || exit 2
+            python3 scripts/m2_multigame.py --out out
+            exit
+          fi
           if [[ "$MODE" == m2_video ]]; then
             [[ -z "$PREVIOUS" ]] || exit 2
             python3 scripts/m2_video_learning.py --out out
