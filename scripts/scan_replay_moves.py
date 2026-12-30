@@ -42,8 +42,14 @@ def scan(samples,params):
             if any(same_move(pred,r) for _,r in recent):continue
             recent.append((t,pred));events.append(dict(segment=segment,before_ms=start,after_ms=t,**pred))
     gated=[e for e in events if any(seg==e['segment'] and e['before_ms']-200<=pt<=e['after_ms']+200 for seg,pt in pulses)]
-    for e in gated:del e['segment']
-    return dict(sampled_frames=n,scene_resets=cuts,candidates=gated)
+    windows=[]
+    for i,e in enumerate(gated):
+        if not windows or e['segment']!=windows[-1]['segment'] or e['before_ms']>windows[-1]['end_ms']:
+            windows.append(dict(segment=e['segment'],start_ms=e['before_ms'],end_ms=e['after_ms'],candidate_indices=[]))
+        w=windows[-1];w['end_ms']=max(w['end_ms'],e['after_ms']);w['candidate_indices'].append(i)
+        del e['segment']
+    for w in windows:del w['segment']
+    return dict(sampled_frames=n,scene_resets=cuts,candidates=gated,review_windows=windows)
 
 
 def same_move(a,b):

@@ -402,5 +402,51 @@
       },
       "direction": "observed"
     }
+  ],
+  "review_windows": [
+    {
+      "start_ms": 435125,
+      "end_ms": 436250,
+      "candidate_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "start_ms": 438125,
+      "end_ms": 439375,
+      "candidate_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "start_ms": 440500,
+      "end_ms": 441750,
+      "candidate_indices": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "start_ms": 446375,
+      "end_ms": 446875,
+      "candidate_indices": [
+        19
+      ]
+    }
   ]
 }
