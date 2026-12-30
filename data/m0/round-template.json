@@ -5,7 +5,7 @@
   "perspective_player": null,
   "events": [{
     "before_ms": null,
-    "before": {"gold": null, "shop": null, "bench": null, "board": null, "capacity": null, "items": null, "augments": null, "traits": null},
+    "before": {"gold": null, "free_bench": null, "shop": null, "bench": null, "board": null, "capacity": null, "items": null, "augments": null, "traits": null},
     "observed_action": null,
     "logical_target": null,
     "after_ms": null,
