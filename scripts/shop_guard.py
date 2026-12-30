@@ -33,15 +33,25 @@ def calibrate(rows):
         return sum(0 if p==h else 1 if p=='?' else 4 for p,h in pred)
     return min(((c,r) for c in [.0005,.001,.002,.004,.008,.016,1] for r in [.3,.5,.7,.85,1]),key=loss)
 
-def main(out):
+def main(out, high_resolution=False):
     load=lambda p:json.loads(Path(p).read_text())
-    cap,ratio=calibrate(load('data/m2/observations-v1.json'))
+    train=load('data/m2/observations-v1.json')
+    hi=load('data/m2/shop8.json') if high_resolution else {}
+    def upgrade(r):
+        if high_resolution and r['labels']['shop'] is not None:
+            r['features']['shop']=hi[f"{r['part']}:{r['pts_ms']}"]
+    for r in train:upgrade(r)
+    cap,ratio=calibrate(train)
     m=load('reports/m2/multigame/checkpoint.json');q=load('reports/m3/wait-revision/checkpoint.json')
+    bank=v.fit_visual(train)['shop'] if high_resolution else m['vision']['shop']
     actions=Counter();before=Counter();fields=Counter();queue=Counter()
     for row in load('data/m2/p3-audit.json')+load('data/m2/p3-events.json'):
         f=row['features'];p=v.predict_visual(m['vision'],f)
+        upgrade(row)
+        if high_resolution and row['labels']['shop'] is None:continue # out-of-scope hidden shop; no labelled probes here
+        if p['visible']:p['shop']=[v.nearest(bank,x) for x in f['shop']]
         old=p.copy()
-        if p['visible']:p['shop']=[decide(rank(m['vision']['shop'],x),cap,ratio) for x in f['shop']]
+        if p['visible']:p['shop']=[decide(rank(bank,x),cap,ratio) for x in f['shop']]
         for truth,b,a in zip(row['labels']['shop'] or [],old['shop'] or ['?']*5,p['shop'] or ['?']*5):
             if truth in ('?','_'):continue
             fields['total']+=1;fields['correct_before']+=b==truth;fields['correct_after']+=a==truth
@@ -58,4 +68,4 @@ def main(out):
         (out/(name+'.json')).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
     (out/'report.md').write_text(f"Frozen P3 regression (not fresh evaluation): {dict(actions)}\n")
 if __name__=="__main__":
-    cli=argparse.ArgumentParser();cli.add_argument('--out',type=Path,default=Path('out'));main(cli.parse_args().out)
+    cli=argparse.ArgumentParser();cli.add_argument('--out',type=Path,default=Path('out'));cli.add_argument('--shop8',action='store_true');args=cli.parse_args();main(args.out,args.shop8)
