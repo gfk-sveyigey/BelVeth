@@ -51,7 +51,7 @@ def snapshot(s):
     return dict(gold=s.gold, hp=s.hp, xp=s.xp, line=s.line, cards=s.cards.copy(), streak=s.streak)
 
 
-def game(seed,weights,opening,trace=None):
+def game(seed,weights,opening,trace=None,position=None):
     rng=random.Random(seed);ss=[Seat(gold=opening,line=rng.randrange(3)) for _ in weights];dead=[]
     for r in range(90):
         alive=[i for i in range(len(ss)) if ss[i].hp>0]
@@ -69,6 +69,11 @@ def game(seed,weights,opening,trace=None):
             action=policy(s,r,weights[i]);act(s,action,*draws[i][:2])
             if trace is not None: rows[i].update(action=action,prepared=snapshot(s))
         power=[s.level*3+min(s.cards[s.line],s.level*8)+draws[i][3]*9 for i,s in enumerate(ss)]
+        if position is not None:
+            for i in alive:
+                bonus, receipt = position.prepare(i)
+                power[i] += bonus
+                if trace is not None: rows[i]['position'] = receipt
         losses={};wins=set()
         for i,j in pairs:
             winner,loser=(i,j) if power[i]>power[j] else (j,i);wins.add(winner)
