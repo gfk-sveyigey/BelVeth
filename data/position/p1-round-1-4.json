@@ -1,0 +1,15 @@
+{
+  "source": "BV1xK2kzwE2a", "part": 1, "round": "1-4", "player": "神超",
+  "match_id": "BV1xK2kzwE2a-P1-observed-game-A",
+  "image_size": [852,480], "timebase": "original P1 milliseconds; bounds are evidence frames, not click times",
+  "coordinates": "approximate pixel anchors, origin top left; not hex indices",
+  "events": [
+    {"action":"bench_board_swap", "before_ms":440046, "after_ms":441046,
+     "from":{"area":"bench","xy":[290,345]}, "to":{"area":"board","xy":[505,190]}, "target_previously_occupied":true,
+     "evidence":"前排深色棋子与备战席蓝黄色棋子互换，两者在动作后分别出现在对方原先的位置。"},
+    {"action":"board_move_to_empty", "before_ms":441046, "after_ms":441846,
+     "from":{"area":"board","xy":[505,190]}, "to":{"area":"board","xy":[540,290]}, "target_previously_occupied":false,
+     "evidence":"同一蓝黄色棋子从前排移至己方右后方空格；可见拖动格网、目标高亮，右侧原有相似棋子未动。"}
+  ],
+  "limits":"单人复核；未标英雄名、精确格号、决策理由或最优站位。两个连续动作不是两局独立证据。"
+}
