@@ -1,0 +1,76 @@
+{
+  "calibration": [
+    1545,
+    1720,
+    1825
+  ],
+  "records": [
+    {
+      "anchor": 1600,
+      "row": 1,
+      "expected_id": "bronze",
+      "expected_hp": 75,
+      "predicted_id": "bronze",
+      "predicted_hp": 75
+    },
+    {
+      "anchor": 1600,
+      "row": 2,
+      "expected_id": "blue",
+      "expected_hp": null,
+      "predicted_id": "blue",
+      "predicted_hp": 54
+    },
+    {
+      "anchor": 1675,
+      "row": 1,
+      "expected_id": "bronze",
+      "expected_hp": 75,
+      "predicted_id": "bronze",
+      "predicted_hp": 75
+    },
+    {
+      "anchor": 1675,
+      "row": 2,
+      "expected_id": "blue",
+      "expected_hp": 67,
+      "predicted_id": "blue",
+      "predicted_hp": 67
+    },
+    {
+      "anchor": 1750,
+      "row": 1,
+      "expected_id": "bronze",
+      "expected_hp": 67,
+      "predicted_id": "bronze",
+      "predicted_hp": 67
+    },
+    {
+      "anchor": 1750,
+      "row": 2,
+      "expected_id": "blue",
+      "expected_hp": 54,
+      "predicted_id": "blue",
+      "predicted_hp": 54
+    },
+    {
+      "anchor": 1860,
+      "row": 1,
+      "expected_id": "bronze",
+      "expected_hp": 59,
+      "predicted_id": "bronze",
+      "predicted_hp": 59
+    },
+    {
+      "anchor": 1860,
+      "row": 2,
+      "expected_id": "blue",
+      "expected_hp": 54,
+      "predicted_id": "blue",
+      "predicted_hp": 54
+    }
+  ],
+  "id_correct": 8,
+  "hp_labeled": 7,
+  "both_correct": 7
+}
