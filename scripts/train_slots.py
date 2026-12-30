@@ -2,8 +2,8 @@
 import argparse,csv,hashlib,json,math,random
 from pathlib import Path
 
-def run(epochs,previous=None):
-    p=Path("data/perception/m0-slots.csv")
+def run(epochs,previous=None,multi=False):
+    p=Path("data/perception/p1-multi-train.csv" if multi else "data/perception/m0-slots.csv")
     rows=list(csv.DictReader(p.read_text().splitlines()))
     data=[([1,float(r["brightness"])/64,float(r["contrast"])/32],int(r["occupied"])) for r in rows]
     assert {y for _,y in data}=={0,1} and 1<=epochs<=100
@@ -28,10 +28,16 @@ def run(epochs,previous=None):
     Path("out").mkdir(exist_ok=True)
     Path("out/checkpoint.json").write_text(json.dumps(state))
     Path("out/report.md").write_text(report+"\n")
+    if multi:
+        from eval_slots import evaluate
+        counts=evaluate("out/checkpoint.json","data/perception/p1-multi-test.csv",p)
+        report=f"P1 temporal segment split, epoch {state['epoch']}; training {correct}/{len(rows)}; held-out confusion {counts}."
+        Path("out/report.md").write_text(report+"\n")
     print(report)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--epochs",type=int,required=True)
     parser.add_argument("--previous")
+    parser.add_argument("--multi",action="store_true")
     run(**vars(parser.parse_args()))

@@ -5,7 +5,7 @@ on:
       mode:
         description: demo 为合成自检；annotated 为已复核的标注数据
         type: choice
-        options: [demo, annotated, replay_slots]
+        options: [demo, annotated, replay_slots, p1_multi]
         default: demo
       budget:
         description: 本次 job 的时长上限（分钟）
@@ -53,6 +53,7 @@ jobs:
           if [[ "$PREVIOUS" == backup ]]; then args+=(--previous data/restore.json); elif [[ -n "$PREVIOUS" ]]; then args+=(--previous previous/checkpoint.json); fi
           trainer=(scripts/train_policy.py --mode "$MODE")
           if [[ "$MODE" == replay_slots ]]; then trainer=(scripts/train_slots.py); fi
+          if [[ "$MODE" == p1_multi ]]; then trainer=(scripts/train_slots.py --multi); fi
           /usr/bin/time -f 'elapsed=%e s peak=%M KiB' python3 "${trainer[@]}" --epochs "$EPOCHS" "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:

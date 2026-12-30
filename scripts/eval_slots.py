@@ -2,9 +2,9 @@
 import csv,hashlib,json,sys
 from pathlib import Path
 
-def evaluate(checkpoint, observations):
+def evaluate(checkpoint, observations, training_path="data/perception/m0-slots.csv"):
     state=json.loads(Path(checkpoint).read_text())
-    if state["model"]!="shop-slot-logistic-v1" or state["data"]!=hashlib.sha256(Path("data/perception/m0-slots.csv").read_bytes()).hexdigest():
+    if state["model"]!="shop-slot-logistic-v1" or state["data"]!=hashlib.sha256(Path(training_path).read_bytes()).hexdigest():
         raise ValueError("unexpected feature model or training dataset")
     weights=state["weights"]
     counts=dict(tp=0,tn=0,fp=0,fn=0)
