@@ -1,11 +1,22 @@
 {
   "source": "https://b23.tv/qLCJOTl",
   "resolved": "https://space.bilibili.com/15110866",
-  "preferred_players": ["神超", "红莲", "弃徒x", "迅哥", "60second"],
-  "video_id": null,
+  "preferred_players": [
+    "神超",
+    "红莲",
+    "弃徒x",
+    "迅哥",
+    "60second"
+  ],
+  "video_id": "BV1xK2kzwE2a",
   "player": null,
   "patch": null,
   "permission_evidence": null,
   "clean_frame_checks_ms": [],
-  "match_id": null
+  "match_id": null,
+  "video_url": "https://www.bilibili.com/video/BV1xK2kzwE2a?p=1",
+  "title": "【直播回放/神超】2026年12月30日 云弈杯两点场",
+  "selected_part": 1,
+  "declared_player": "神超",
+  "part_duration_s": 3602
 }
