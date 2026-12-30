@@ -1,0 +1,100 @@
+{
+  "source": "BV1SE2TzKEfj",
+  "part": 1,
+  "round": "2-6",
+  "player": "红莲录像所示棋盘（不归因于主播本人操作）",
+  "match_id": "honglian-29",
+  "image_size": [
+    852,
+    480
+  ],
+  "timebase": "original P1 milliseconds; approximate evidence seek times, not click times",
+  "coordinates": "approximate unit pixel anchors, origin top left; not hex indices",
+  "events": [
+    {
+      "action": "board_move_to_empty",
+      "before_ms": 929183,
+      "after_ms": 929903,
+      "from": {
+        "area": "board",
+        "xy": [
+          251,
+          275
+        ]
+      },
+      "to": {
+        "area": "board",
+        "xy": [
+          599,
+          275
+        ]
+      },
+      "target_previously_occupied": false,
+      "evidence": "浅色棋子由左侧移至右侧；后排紫色棋子此时仍在左侧。"
+    },
+    {
+      "action": "board_move_to_empty",
+      "before_ms": 929903,
+      "after_ms": 930303,
+      "from": {
+        "area": "board",
+        "xy": [
+          313,
+          294
+        ]
+      },
+      "to": {
+        "area": "board",
+        "xy": [
+          541,
+          294
+        ]
+      },
+      "target_previously_occupied": false,
+      "evidence": "紫色棋子随后由左后移至右后，先前移到右侧的浅色棋子未动。"
+    },
+    {
+      "action": "board_move_to_empty",
+      "before_ms": 930303,
+      "after_ms": 930703,
+      "from": {
+        "area": "board",
+        "xy": [
+          374,
+          210
+        ]
+      },
+      "to": {
+        "area": "board",
+        "xy": [
+          481,
+          210
+        ]
+      },
+      "target_previously_occupied": false,
+      "evidence": "中间偏左的棋子移向右方；拖动格网可见，目标原为空。"
+    },
+    {
+      "action": "board_move_to_empty",
+      "before_ms": 930303,
+      "after_ms": 931303,
+      "from": {
+        "area": "board",
+        "xy": [
+          401,
+          181
+        ]
+      },
+      "to": {
+        "area": "board",
+        "xy": [
+          453,
+          181
+        ]
+      },
+      "target_previously_occupied": false,
+      "evidence": "前排另一枚棋子也向右移动。930703 ms 时其原格仍高亮、操作尚未结束，因此此条使用较宽的前后证据窗。"
+    }
+  ],
+  "limits": "单人复核；同一连续片段。没有标英雄身份、意图、精确格号或移动收益。"
+}
