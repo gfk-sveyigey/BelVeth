@@ -3,6 +3,7 @@ import argparse,json,subprocess
 from collections import deque
 from pathlib import Path
 from PIL import Image
+from .replay_move_check import reconcile
 from .replay_move import compare
 from .replay_move_vision import observe
 
@@ -25,13 +26,14 @@ def frames(video,start,end,origin,fps):
 
 
 def scan(samples,params):
-    history=deque(maxlen=5);recent=[];events=[];cuts=0;n=0; pulses=[]; segment=0
+    history=deque(maxlen=5);recent=[];events=[];cuts=0;n=0; pulses=[]; segment=0; observations=[]
     for t,im in samples:
         n+=1;scene=im.crop((156,90,652,366)).resize((12,8),Image.Resampling.BOX).tobytes()
         if history and sum(abs(a-b) for a,b in zip(scene,history[-1][2]))/len(scene)>22:
             history.clear();recent.clear();cuts+=1;segment+=1
         grid=im.crop((232,197,612,309)).resize((48,16),Image.Resampling.BOX).convert('L').tobytes()
         history.append((t,observe(im),scene,grid))
+        observations.append((t,segment,history[-1][1]))
         if len(history)<5:continue
         start,before,_,first=history[0];_,middle,_,mid=history[2];_,after,_,last=history[-1]
         # Require a transient board-wide overlay; a changed sprite alone is not drag evidence.
@@ -47,6 +49,8 @@ def scan(samples,params):
         if not windows or e['segment']!=windows[-1]['segment'] or e['before_ms']>windows[-1]['end_ms']:
             windows.append(dict(segment=e['segment'],start_ms=e['before_ms'],end_ms=e['after_ms'],candidate_indices=[]))
         w=windows[-1];w['end_ms']=max(w['end_ms'],e['after_ms']);w['candidate_indices'].append(i)
+        from bisect import bisect_left
+        k=bisect_left(observations,e['after_ms'],key=lambda row:row[0]);e['state_check']=reconcile(e,observations[k:k+20],e['after_ms'],e['segment'])
         del e['segment']
     for w in windows:del w['segment']
     return dict(sampled_frames=n,scene_resets=cuts,candidates=gated,review_windows=windows)

@@ -1,0 +1,61 @@
+{
+  "match": "honglian-30",
+  "window": [
+    952200,
+    952625
+  ],
+  "prediction": {
+    "action": "board_move_to_empty",
+    "source": {
+      "area": "board",
+      "xy": [
+        348,
+        181
+      ]
+    },
+    "target": {
+      "area": "board",
+      "xy": [
+        454,
+        181
+      ]
+    },
+    "direction": "observed"
+  },
+  "state_check": {
+    "endpoints": [
+      {
+        "anchor": {
+          "area": "board",
+          "xy": [
+            348,
+            181
+          ]
+        },
+        "predicted": "empty",
+        "observed": "occupied",
+        "evidence_ms": [
+          952625,
+          952700
+        ]
+      },
+      {
+        "anchor": {
+          "area": "board",
+          "xy": [
+            454,
+            181
+          ]
+        },
+        "predicted": "occupied",
+        "observed": "occupied",
+        "evidence_ms": [
+          952625,
+          952700
+        ]
+      }
+    ],
+    "contradiction": true,
+    "hero_identity": "unknown"
+  }
+}

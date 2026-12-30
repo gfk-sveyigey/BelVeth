@@ -16,3 +16,5 @@ BelVeth 是一个正在开发的云顶之弈 AI 项目。它的目标是读懂�
 [同场站位对照](reports/m5/position-match-v1/report.md)展示了八个席位保持开局站位和自主换位的区别；站位影响模拟结算，但不代表真实伤害。
 
 真实录像现在可以自动标出疑似移棋的时间和起终位置，供回看核对。它还会把互换误认成单向移动，不能替玩家操作；见[识别结果](reports/m5/replay-move-v1/report.md)与[连续录像实测](reports/m5/replay-move-v1/usage.md)。
+
+移动候选也会与后续画面核对：[一次真实纠错](reports/m5/replay-state-v1/report.md)展示了如何发现“棋子移走后，原位置其实仍有人”。目前能修正有画面证据的占位，不能据此认出英雄名字。
