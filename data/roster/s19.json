@@ -1,0 +1,477 @@
+{
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/zh_CN/tft-champion.json",
+  "source_sha256": "49a1f8046cf073cb1478b91889724b435c13861c6448c7112315e8602c633943",
+  "version": "16.24.1",
+  "units": [
+    {
+      "id": "DA_19_Ahri",
+      "name": "阿狸",
+      "cost": 4
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "阿卡丽",
+      "cost": 5
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "阿卡丽",
+      "cost": 5
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "阿利斯塔",
+      "cost": 4
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "拉露恩",
+      "cost": 4
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "阿木木",
+      "cost": 3
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "安妮",
+      "cost": 2
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "厄斐琉斯",
+      "cost": 5
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "艾希",
+      "cost": 2
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "阿萝拉",
+      "cost": 4
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "巴德",
+      "cost": 3
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "纳什男爵",
+      "cost": 7
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "布隆",
+      "cost": 3
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "贝蕾亚",
+      "cost": 3
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "卡蜜尔",
+      "cost": 2
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "蒙多医生",
+      "cost": 5
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "德莱文",
+      "cost": 3
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "艾克",
+      "cost": 3
+    },
+    {
+      "id": "DA_Elise19",
+      "name": "伊莉丝",
+      "cost": 1
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "伊芙琳",
+      "cost": 3
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "伊泽瑞尔",
+      "cost": 2
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "加里奥",
+      "cost": 3
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "盖伦",
+      "cost": 4
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "纳尔",
+      "cost": 1
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "古拉加斯",
+      "cost": 2
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "格雷福斯",
+      "cost": 4
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "格温",
+      "cost": 5
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "俄洛伊",
+      "cost": 2
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "迦娜",
+      "cost": 5
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "贾克斯",
+      "cost": 2
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "烬",
+      "cost": 4
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "金克丝",
+      "cost": 4
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "奎桑提",
+      "cost": 3
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "卡莎",
+      "cost": 3
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "卡尔萨斯",
+      "cost": 2
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "卡特琳娜",
+      "cost": 1
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "凯尔",
+      "cost": 4
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "凯隐",
+      "cost": 1
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "凯南",
+      "cost": 1
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "可酷伯",
+      "cost": 1
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "李青",
+      "cost": 5
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "蕾欧娜",
+      "cost": 4
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "莉莉娅",
+      "cost": 1
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "洛克",
+      "cost": 4
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "卢锡安",
+      "cost": 2
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "璐璐",
+      "cost": 2
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "拉克丝",
+      "cost": 2
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "玛尔扎哈",
+      "cost": 3
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "梅尔",
+      "cost": 4
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "厄运小姐",
+      "cost": 5
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "莫德凯撒",
+      "cost": 5
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "内瑟斯",
+      "cost": 2
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "妮蔻",
+      "cost": 1
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "奈德丽",
+      "cost": 5
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "努努和威朗普",
+      "cost": 5
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "奥拉夫",
+      "cost": 1
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "派克",
+      "cost": 5
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "奇亚娜",
+      "cost": 2
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "洛",
+      "cost": 7
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "芮尔",
+      "cost": 5
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "烈娜塔·戈拉斯克",
+      "cost": 2
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "雷克顿",
+      "cost": 2
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "莎弥拉",
+      "cost": 2
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "赛娜",
+      "cost": 3
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "萨勒芬妮",
+      "cost": 2
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "瑟提",
+      "cost": 1
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "希瓦娜",
+      "cost": 4
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "史密奇",
+      "cost": 7
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "娑娜",
+      "cost": 7
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "斯维因",
+      "cost": 3
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "辛德拉",
+      "cost": 3
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "塔莉垭",
+      "cost": 5
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "塔里克",
+      "cost": 1
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "提莫",
+      "cost": 5
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "锤石",
+      "cost": 4
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "提伯斯",
+      "cost": 3
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "崔丝塔娜",
+      "cost": 2
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "崔斯特",
+      "cost": 5
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "韦鲁斯",
+      "cost": 1
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "薇恩",
+      "cost": 4
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "蔚",
+      "cost": 5
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "佛耶戈",
+      "cost": 3
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "弗拉基米尔",
+      "cost": 5
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "孙悟空",
+      "cost": 4
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "霞",
+      "cost": 4
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "亚索",
+      "cost": 4
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "永恩",
+      "cost": 4
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "约里克",
+      "cost": 4
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "芸阿娜",
+      "cost": 1
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "悠米",
+      "cost": 4
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "扎克",
+      "cost": 4
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "泽丽",
+      "cost": 5
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "吉格斯",
+      "cost": 1
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "佐伊",
+      "cost": 1
+    }
+  ]
+}
