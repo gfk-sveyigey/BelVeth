@@ -1,0 +1,46 @@
+{
+  "contexts": [
+    {
+      "bonus": 1,
+      "drop_chance": 0.25,
+      "selected": "hold",
+      "values": {
+        "craft": 3.0,
+        "hold": 3.5
+      }
+    },
+    {
+      "bonus": 3,
+      "drop_chance": 0.25,
+      "selected": "craft",
+      "values": {
+        "craft": 5.0,
+        "hold": 3.5
+      }
+    },
+    {
+      "bonus": 1,
+      "drop_chance": 0.75,
+      "selected": "hold",
+      "values": {
+        "craft": 3.0,
+        "hold": 6.5
+      }
+    },
+    {
+      "bonus": 3,
+      "drop_chance": 0.75,
+      "selected": "hold",
+      "values": {
+        "craft": 5.0,
+        "hold": 6.5
+      }
+    }
+  ],
+  "mean_score": {
+    "candidate": 5.375,
+    "craft": 4.0,
+    "hold": 5.0,
+    "oracle": 5.375
+  }
+}
