@@ -1,0 +1,690 @@
+{
+ "fields": {
+  "round": [
+   24,
+   28,
+   0
+  ],
+  "visible": [
+   27,
+   28,
+   0
+  ],
+  "gold": [
+   24,
+   24,
+   0
+  ],
+  "slot_occupied": [
+   115,
+   115,
+   0
+  ],
+  "unit_at_slot": [
+   85,
+   112,
+   0
+  ],
+  "phase": [
+   6,
+   9,
+   0
+  ],
+  "bench_occupancy": [
+   78,
+   81,
+   0
+  ],
+  "board_occupancy": [
+   24,
+   24,
+   0
+  ]
+ },
+ "actions": [
+  {
+   "ms": 2376133,
+   "truth": "deploy",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "hold"
+  },
+  {
+   "ms": 2378033,
+   "truth": "hold",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "hold"
+  },
+  {
+   "ms": 2379333,
+   "truth": "buy:2",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "hold"
+  },
+  {
+   "ms": 2379633,
+   "truth": "buy:4",
+   "baseline": "buy:0",
+   "oracle": "buy:1",
+   "pipeline": "buy:1"
+  },
+  {
+   "ms": 2383033,
+   "truth": "hold",
+   "baseline": "buy:0",
+   "oracle": "deploy",
+   "pipeline": "deploy"
+  },
+  {
+   "ms": 2508699,
+   "truth": "buy:1",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "buy:4"
+  },
+  {
+   "ms": 2509399,
+   "truth": "buy:4",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "buy:4"
+  },
+  {
+   "ms": 2509832,
+   "truth": "buy:3",
+   "baseline": "buy:0",
+   "oracle": "hold",
+   "pipeline": "buy:0"
+  },
+  {
+   "ms": 2512132,
+   "truth": "hold",
+   "baseline": "hold",
+   "oracle": "buy:0",
+   "pipeline": "buy:0"
+  }
+ ],
+ "scores": {
+  "baseline": {
+   "family": {
+    "deploy": [
+     0,
+     1
+    ],
+    "hold": [
+     1,
+     3
+    ],
+    "buy": [
+     5,
+     5
+    ]
+   },
+   "family_plus_purchase_slot": [
+    1,
+    9
+   ]
+  },
+  "oracle": {
+   "family": {
+    "deploy": [
+     0,
+     1
+    ],
+    "hold": [
+     1,
+     3
+    ],
+    "buy": [
+     1,
+     5
+    ]
+   },
+   "family_plus_purchase_slot": [
+    1,
+    9
+   ]
+  },
+  "pipeline": {
+   "family": {
+    "deploy": [
+     0,
+     1
+    ],
+    "hold": [
+     1,
+     3
+    ],
+    "buy": [
+     4,
+     5
+    ]
+   },
+   "family_plus_purchase_slot": [
+    2,
+    9
+   ]
+  }
+ },
+ "predicted_states": [
+  {
+   "ms": 2358533,
+   "prediction": {
+    "gold": 88,
+    "visible": false,
+    "phase": "combat",
+    "round": "1-3",
+    "shop": null,
+    "bench": "100000000",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2422199,
+   "prediction": {
+    "gold": 4,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "凯隐",
+     "卡特琳娜",
+     "凯隐",
+     "凯隐",
+     "卡特琳娜"
+    ],
+    "bench": "000000000",
+    "board": "1111"
+   }
+  },
+  {
+   "ms": 2482199,
+   "prediction": {
+    "gold": 15,
+    "visible": true,
+    "phase": "planning",
+    "round": "2-1",
+    "shop": [
+     "莉莉娅",
+     "德莱文",
+     "拉克丝",
+     "萨勒芬妮",
+     "塔里克"
+    ],
+    "bench": "111000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2542199,
+   "prediction": {
+    "gold": 26,
+    "visible": true,
+    "phase": "planning",
+    "round": "2-2",
+    "shop": [
+     "塔里克",
+     "伊莉丝",
+     "拉克丝",
+     "韦鲁斯",
+     "伊莉丝"
+    ],
+    "bench": "111000000",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2607199,
+   "prediction": {
+    "gold": 38,
+    "visible": true,
+    "phase": "planning",
+    "round": "2-3",
+    "shop": [
+     "德莱文",
+     "内瑟斯",
+     "卡蜜尔",
+     "俄洛伊",
+     "奎桑提"
+    ],
+    "bench": "000000001",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2667699,
+   "prediction": {
+    "gold": 81,
+    "visible": true,
+    "phase": "planning",
+    "round": "3-4",
+    "shop": [
+     "凯南",
+     "卡莎",
+     "艾克",
+     "艾克",
+     "斯维因"
+    ],
+    "bench": "001111101",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2732699,
+   "prediction": {
+    "gold": 40,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-5",
+    "shop": [
+     "贝蕾亚",
+     "妮蔻",
+     "雷克顿",
+     "奎桑提",
+     "_"
+    ],
+    "bench": "100000000",
+    "board": "1010"
+   }
+  },
+  {
+   "ms": 2792699,
+   "prediction": {
+    "gold": 18,
+    "visible": false,
+    "phase": "combat",
+    "round": "2-6",
+    "shop": null,
+    "bench": "111111111",
+    "board": "0001"
+   }
+  },
+  {
+   "ms": 2857699,
+   "prediction": {
+    "gold": 53,
+    "visible": true,
+    "phase": "planning",
+    "round": "2-7",
+    "shop": [
+     "吉格斯",
+     "贾克斯",
+     "_",
+     "内瑟斯",
+     "_"
+    ],
+    "bench": "100000000",
+    "board": "1011"
+   }
+  },
+  {
+   "ms": 2916366,
+   "prediction": {
+    "gold": 51,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-1",
+    "shop": [
+     "卡尔萨斯",
+     "韦鲁斯",
+     "_",
+     "_",
+     "_"
+    ],
+    "bench": "111111110",
+    "board": "1011"
+   }
+  },
+  {
+   "ms": 2981366,
+   "prediction": {
+    "gold": 85,
+    "visible": false,
+    "phase": "planning",
+    "round": "3-2",
+    "shop": null,
+    "bench": "110000011",
+    "board": "1011"
+   }
+  },
+  {
+   "ms": 3041366,
+   "prediction": {
+    "gold": 93,
+    "visible": true,
+    "phase": "planning",
+    "round": "3-3",
+    "shop": [
+     "伊泽瑞尔",
+     "_",
+     "赛娜",
+     "玛尔扎哈",
+     "伊莉丝"
+    ],
+    "bench": "111100011",
+    "board": "1011"
+   }
+  },
+  {
+   "ms": 3101366,
+   "prediction": {
+    "gold": 57,
+    "visible": true,
+    "phase": "combat",
+    "round": "3-3",
+    "shop": [
+     "伊泽瑞尔",
+     "_",
+     "赛娜",
+     "玛尔扎哈",
+     "伊莉丝"
+    ],
+    "bench": "110111101",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 3226866,
+   "prediction": {
+    "gold": 79,
+    "visible": true,
+    "phase": "planning",
+    "round": "3-6",
+    "shop": [
+     "贝蕾亚",
+     "霞",
+     "雷克顿",
+     "德莱文",
+     "_"
+    ],
+    "bench": "110101111",
+    "board": "1010"
+   }
+  },
+  {
+   "ms": 3286866,
+   "prediction": {
+    "gold": 85,
+    "visible": true,
+    "phase": "combat",
+    "round": "3-6",
+    "shop": [
+     "贝蕾亚",
+     "霞",
+     "雷克顿",
+     "德莱文",
+     "_"
+    ],
+    "bench": "000000111",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 3351866,
+   "prediction": {
+    "gold": 18,
+    "visible": true,
+    "phase": "planning",
+    "round": "4-1",
+    "shop": [
+     "德莱文",
+     "辛德拉",
+     "玛尔扎哈",
+     "塔里克",
+     "辛德拉"
+    ],
+    "bench": "111111000",
+    "board": "1111"
+   }
+  },
+  {
+   "ms": 3413533,
+   "prediction": {
+    "gold": 32,
+    "visible": true,
+    "phase": "planning",
+    "round": "4-2",
+    "shop": [
+     "韦鲁斯",
+     "_",
+     "阿狸",
+     "拉克丝",
+     "加里奥"
+    ],
+    "bench": "111100010",
+    "board": "1010"
+   }
+  },
+  {
+   "ms": 3473533,
+   "prediction": {
+    "gold": 11,
+    "visible": true,
+    "phase": "combat",
+    "round": "4-2",
+    "shop": [
+     "霞",
+     "_",
+     "阿狸",
+     "盖伦",
+     "伊莉丝"
+    ],
+    "bench": "111000000",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 3538533,
+   "prediction": {
+    "gold": 19,
+    "visible": false,
+    "phase": "combat",
+    "round": "4-3",
+    "shop": null,
+    "bench": "111000000",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2376133,
+   "prediction": {
+    "gold": 4,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "莉莉娅",
+     "凯南",
+     "德莱文",
+     "佐伊",
+     "德莱文"
+    ],
+    "bench": "100010000",
+    "board": "0000"
+   }
+  },
+  {
+   "ms": 2378033,
+   "prediction": {
+    "gold": 4,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "莉莉娅",
+     "凯南",
+     "内瑟斯",
+     "佐伊",
+     "内瑟斯"
+    ],
+    "bench": "100000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2379333,
+   "prediction": {
+    "gold": 4,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "莉莉娅",
+     "凯南",
+     "内瑟斯",
+     "佐伊",
+     "内瑟斯"
+    ],
+    "bench": "101001100",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2379633,
+   "prediction": {
+    "gold": 3,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "莉莉娅",
+     "凯南",
+     "_",
+     "佐伊",
+     "德莱文"
+    ],
+    "bench": "110000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2383033,
+   "prediction": {
+    "gold": 2,
+    "visible": true,
+    "phase": "planning",
+    "round": "1-3",
+    "shop": [
+     "莉莉娅",
+     "凯南",
+     "_",
+     "佐伊",
+     "_"
+    ],
+    "bench": "111000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2508699,
+   "prediction": {
+    "gold": 23,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-1",
+    "shop": [
+     "莉莉娅",
+     "内瑟斯",
+     "拉克丝",
+     "萨勒芬妮",
+     "塔里克"
+    ],
+    "bench": "000000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2509399,
+   "prediction": {
+    "gold": 22,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-1",
+    "shop": [
+     "莉莉娅",
+     "_",
+     "拉克丝",
+     "萨勒芬妮",
+     "塔里克"
+    ],
+    "bench": "100000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2509832,
+   "prediction": {
+    "gold": 21,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-1",
+    "shop": [
+     "莉莉娅",
+     "_",
+     "拉克丝",
+     "萨勒芬妮",
+     "_"
+    ],
+    "bench": "110000000",
+    "board": "0110"
+   }
+  },
+  {
+   "ms": 2512132,
+   "prediction": {
+    "gold": 20,
+    "visible": true,
+    "phase": "combat",
+    "round": "2-1",
+    "shop": [
+     "莉莉娅",
+     "_",
+     "拉克丝",
+     "_",
+     "_"
+    ],
+    "bench": "111000000",
+    "board": "0110"
+   }
+  }
+ ],
+ "shop_breakdown": {
+  "occupied_identity": [
+   64,
+   91,
+   0
+  ],
+  "empty": [
+   21,
+   21,
+   0
+  ]
+ },
+ "grid_truth_prediction": {
+  "00": 155,
+  "11": 11,
+  "01": 1,
+  "10": 1
+ },
+ "paired_action_outcomes": {
+  "wrong_even_with_labels": 7,
+  "both_correct": 1,
+  "pipeline_only_correct": 1
+ },
+ "deploy_destinations": [
+  {
+   "ms": 2376133,
+   "truth": 26,
+   "conditional_prediction": 27
+  }
+ ],
+ "sources_sha256": {
+  "observations-v1.json": "4f56bd41d5a98fec6fd7b8547a465962c440446aa425459afe455cc157c284ed",
+  "phase-train.json": "a15039f3689de6d24f48a0cf01feb5e78433a9a7480a703f819d9bc2cb38c601",
+  "grid-train.json": "4222f164eeaaec4babd5c2ad456add631ec377dd62938e41ad0ebf74f6c738ff",
+  "p3-audit.json": "65e1d5c370d03ab9be18630ba04b251c6bd54c9970f4afcf9b40390c8607b123",
+  "p3-events.json": "a079789a8203d54c36bcf6c6f174d1b66f8edd921936ba829532f95787b74492"
+ }
+}
