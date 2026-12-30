@@ -1,0 +1,19 @@
+{
+  "first": {
+    "cases": 96,
+    "correct_assignment": 28,
+    "rejected": 48,
+    "wrong_assignment": 20
+  },
+  "first_free": {
+    "cases": 96,
+    "correct_assignment": 58,
+    "correct_wait": 12,
+    "wrong_assignment": 26
+  },
+  "goal": {
+    "cases": 96,
+    "correct_assignment": 84,
+    "correct_wait": 12
+  }
+}
