@@ -5,8 +5,13 @@ on:
       mode:
         description: demo 为合成自检；annotated 为已复核的标注数据
         type: choice
-        options: [demo, annotated]
+        options: [demo, annotated, replay_slots]
         default: demo
+      budget:
+        description: 本次 job 的时长上限（分钟）
+        type: choice
+        options: ['10', '30', '60', '120', '240', '360']
+        default: '30'
       previous_run:
         description: 续训填写上一轮成功任务的数字 Run ID 或 backup，首次留空
         type: string
@@ -21,7 +26,7 @@ permissions:
 jobs:
   train:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ fromJSON(inputs.budget) }}
     env:
       MODE: ${{ inputs.mode }}
       PREVIOUS: ${{ inputs.previous_run }}
@@ -46,7 +51,9 @@ jobs:
         run: |
           args=()
           if [[ "$PREVIOUS" == backup ]]; then args+=(--previous data/restore.json); elif [[ -n "$PREVIOUS" ]]; then args+=(--previous previous/checkpoint.json); fi
-          /usr/bin/time -f 'elapsed=%e s peak=%M KiB' python3 scripts/train_policy.py --mode "$MODE" --epochs "$EPOCHS" "${args[@]}"
+          trainer=(scripts/train_policy.py --mode "$MODE")
+          if [[ "$MODE" == replay_slots ]]; then trainer=(scripts/train_slots.py); fi
+          /usr/bin/time -f 'elapsed=%e s peak=%M KiB' python3 "${trainer[@]}" --epochs "$EPOCHS" "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: policy-checkpoint
