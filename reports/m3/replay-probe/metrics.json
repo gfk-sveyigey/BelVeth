@@ -1,0 +1,275 @@
+{
+  "inputs": {
+    "reports/m2/multigame/checkpoint.json": "ab20ce59cf06a9e23b23877536b1b4c9d1b3f336e608870deca8f269c2ddb49b",
+    "reports/m3/wait-revision/checkpoint.json": "6c5f8a9c161adf61cba3e0dce8ece911dab74a3982615cf02d33703645fc888c",
+    "data/m2/p3-events.json": "a079789a8203d54c36bcf6c6f174d1b66f8edd921936ba829532f95787b74492"
+  },
+  "counts": {
+    "oracle": {
+      "correct_buy": 20,
+      "correct_wait": 7,
+      "unscorable": 15
+    },
+    "pipeline": {
+      "correct_buy": 9,
+      "missed_buy": 11,
+      "correct_wait": 5,
+      "wrong_buy": 2,
+      "unscorable": 15
+    }
+  },
+  "probes": [
+    {
+      "ms": 2378033,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2378033,
+      "goal": "凯南",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2378033,
+      "goal": "佐伊",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2378033,
+      "goal": "奥拉夫",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2378033,
+      "goal": "纳尔",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2378033,
+      "goal": "塔里克",
+      "oracle": "correct_wait",
+      "pipeline": "correct_wait"
+    },
+    {
+      "ms": 2378033,
+      "goal": "内瑟斯",
+      "oracle": "correct_wait",
+      "pipeline": "wrong_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "凯南",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "佐伊",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "奥拉夫",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "纳尔",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2379333,
+      "goal": "塔里克",
+      "oracle": "correct_wait",
+      "pipeline": "correct_wait"
+    },
+    {
+      "ms": 2379333,
+      "goal": "内瑟斯",
+      "oracle": "correct_wait",
+      "pipeline": "wrong_buy"
+    },
+    {
+      "ms": 2379633,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379633,
+      "goal": "凯南",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379633,
+      "goal": "佐伊",
+      "oracle": "correct_buy",
+      "pipeline": "correct_buy"
+    },
+    {
+      "ms": 2379633,
+      "goal": "奥拉夫",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2379633,
+      "goal": "纳尔",
+      "oracle": "correct_wait",
+      "pipeline": "correct_wait"
+    },
+    {
+      "ms": 2379633,
+      "goal": "塔里克",
+      "oracle": "correct_wait",
+      "pipeline": "correct_wait"
+    },
+    {
+      "ms": 2379633,
+      "goal": "内瑟斯",
+      "oracle": "correct_wait",
+      "pipeline": "correct_wait"
+    },
+    {
+      "ms": 2508699,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2508699,
+      "goal": "凯南",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2508699,
+      "goal": "佐伊",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2508699,
+      "goal": "奥拉夫",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2508699,
+      "goal": "纳尔",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2508699,
+      "goal": "塔里克",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2508699,
+      "goal": "内瑟斯",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509399,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2509399,
+      "goal": "凯南",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509399,
+      "goal": "佐伊",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509399,
+      "goal": "奥拉夫",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509399,
+      "goal": "纳尔",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509399,
+      "goal": "塔里克",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2509399,
+      "goal": "内瑟斯",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "莉莉娅",
+      "oracle": "correct_buy",
+      "pipeline": "missed_buy"
+    },
+    {
+      "ms": 2509832,
+      "goal": "凯南",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "佐伊",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "奥拉夫",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "纳尔",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "塔里克",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    },
+    {
+      "ms": 2509832,
+      "goal": "内瑟斯",
+      "oracle": "unscorable",
+      "pipeline": "unscorable"
+    }
+  ]
+}
