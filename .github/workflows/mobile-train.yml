@@ -33,6 +33,11 @@ jobs:
       EPOCHS: ${{ inputs.epochs }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image feature dependency
+        run: python3 -m pip install Pillow==11.3.0
       - name: Check inputs and tests
         shell: bash
         run: |
