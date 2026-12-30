@@ -1,0 +1,38 @@
+{
+  "before": {
+    "correct_buy": 9,
+    "missed_buy": 11,
+    "correct_wait": 4,
+    "wrong_buy": 3,
+    "unscorable": 15
+  },
+  "guarded": {
+    "correct_buy": 9,
+    "missed_buy": 11,
+    "correct_wait": 7,
+    "unscorable": 15
+  },
+  "occupied": {
+    "total": 91,
+    "correct_before": 64,
+    "correct_after": 62,
+    "abstained": 18
+  },
+  "training_priorities": {
+    "佐伊": 1,
+    "妮蔻": 1,
+    "瑟提": 2,
+    "吉格斯": 1,
+    "奥拉夫": 6,
+    "莎阿娜": 3,
+    "安妮": 2,
+    "珂尔礼讷": 3,
+    "雷克顿": 1,
+    "萨勒芬妮": 2,
+    "泽丽": 1,
+    "古拉加斯": 1,
+    "加里奥": 1,
+    "金克丝": 1,
+    "纳尔": 3
+  }
+}
