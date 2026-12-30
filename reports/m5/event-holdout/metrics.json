@@ -1,0 +1,70 @@
+{
+  "1075": {
+    "frames": 40,
+    "raw_hits": 0,
+    "events": [],
+    "truth": [],
+    "matched": 0,
+    "missed": 0,
+    "duplicate": 0,
+    "false": 0
+  },
+  "1225": {
+    "frames": 40,
+    "raw_hits": 0,
+    "events": [],
+    "truth": [
+      [
+        "blue",
+        "star",
+        0,
+        0
+      ],
+      [
+        "pink",
+        "star",
+        0,
+        3
+      ],
+      [
+        "pink",
+        "star",
+        6,
+        19
+      ]
+    ],
+    "matched": 0,
+    "missed": 3,
+    "duplicate": 0,
+    "false": 0
+  },
+  "1450": {
+    "frames": 40,
+    "raw_hits": 0,
+    "events": [],
+    "truth": [
+      [
+        "pink",
+        "star",
+        0,
+        5
+      ],
+      [
+        "gold",
+        "star",
+        5,
+        17
+      ],
+      [
+        "gold",
+        "star",
+        28,
+        39
+      ]
+    ],
+    "matched": 0,
+    "missed": 3,
+    "duplicate": 0,
+    "false": 0
+  }
+}

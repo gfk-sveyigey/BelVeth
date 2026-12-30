@@ -33,8 +33,14 @@ def episodes(hits):
     return [e for e in out if e['hits']>=2]
 
 
-def probe(frames):
-    bank=[(crops(frames[t],r),(uid,k,v)) for t,r,uid,k,v in REFS]; hits=[]
+def templates(frames):
+    return [(crops(frames[t],r),(uid,k,v)) for t,r,uid,k,v in REFS]
+
+
+def probe(frames, bank=None):
+    if bank is None:
+        bank = templates(frames)
+    hits=[]
     for im in frames:
         keys=[]
         for r in range(8):
