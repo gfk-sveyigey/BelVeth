@@ -1,0 +1,59 @@
+name: BelVeth 托管训练
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: demo 为合成自检；annotated 为已复核的标注数据
+        type: choice
+        options: [demo, annotated]
+        default: demo
+      previous_run:
+        description: 续训填写上一轮成功任务的数字 Run ID 或 backup，首次留空
+        type: string
+        required: false
+      epochs:
+        description: 本次增加轮数（1–100）
+        type: string
+        default: '3'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode }}
+      PREVIOUS: ${{ inputs.previous_run }}
+      EPOCHS: ${{ inputs.epochs }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inputs and tests
+        shell: bash
+        run: |
+          [[ -z "$PREVIOUS" || "$PREVIOUS" == backup || "$PREVIOUS" =~ ^[0-9]+$ ]] || exit 2
+          [[ "$EPOCHS" =~ ^([1-9][0-9]?|100)$ ]] || exit 2
+          python3 -m unittest discover -s tests
+      - uses: actions/download-artifact@v4
+        if: inputs.previous_run != '' && inputs.previous_run != 'backup'
+        with:
+          name: policy-checkpoint
+          path: previous
+          run-id: ${{ inputs.previous_run }}
+          github-token: ${{ github.token }}
+      - name: Train
+        shell: bash
+        run: |
+          args=()
+          if [[ "$PREVIOUS" == backup ]]; then args+=(--previous data/restore.json); elif [[ -n "$PREVIOUS" ]]; then args+=(--previous previous/checkpoint.json); fi
+          /usr/bin/time -f 'elapsed=%e s peak=%M KiB' python3 scripts/train_policy.py --mode "$MODE" --epochs "$EPOCHS" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: policy-checkpoint
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Training summary
+        run: |
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "续训 Run ID: $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
