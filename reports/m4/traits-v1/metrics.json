@@ -1,0 +1,50 @@
+{
+ "candidate": {
+  "group_success": {
+   "bench_swap": 100,
+   "buy_deploy": 100,
+   "buy_swap": 100,
+   "capacity": 100,
+   "combat": 100,
+   "duplicate": 100,
+   "met": 100,
+   "poor": 100
+  },
+  "invalid": 0,
+  "spent": 200,
+  "success": 800,
+  "total": 800
+ },
+ "initial": {
+  "group_success": {
+   "bench_swap": 0,
+   "buy_deploy": 0,
+   "buy_swap": 0,
+   "capacity": 100,
+   "combat": 100,
+   "duplicate": 0,
+   "met": 100,
+   "poor": 100
+  },
+  "invalid": 0,
+  "spent": 0,
+  "success": 400,
+  "total": 800
+ },
+ "rule": {
+  "group_success": {
+   "bench_swap": 100,
+   "buy_deploy": 100,
+   "buy_swap": 100,
+   "capacity": 100,
+   "combat": 100,
+   "duplicate": 100,
+   "met": 100,
+   "poor": 100
+  },
+  "invalid": 0,
+  "spent": 200,
+  "success": 800,
+  "total": 800
+ }
+}
