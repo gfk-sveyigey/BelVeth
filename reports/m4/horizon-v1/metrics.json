@@ -1,0 +1,33 @@
+{
+ "candidate": {
+  "groups": {
+   "equal": 200,
+   "protect": 200,
+   "shared": 200,
+   "spare": 200,
+   "switch": 200
+  },
+  "optimal": 1000,
+  "paths": {
+   "buy+swap": 100,
+   "wait": 900
+  },
+  "regret_tenths": 0,
+  "total": 1000
+ },
+ "myopic": {
+  "groups": {
+   "equal": 200,
+   "protect": 200,
+   "shared": 200,
+   "spare": 200,
+   "switch": 100
+  },
+  "optimal": 900,
+  "paths": {
+   "wait": 1000
+  },
+  "regret_tenths": 1400,
+  "total": 1000
+ }
+}
