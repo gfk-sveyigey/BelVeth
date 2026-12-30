@@ -1,0 +1,46 @@
+{
+  "frames": 40,
+  "raw_hits": 36,
+  "events": [
+    {
+      "player": "blue",
+      "kind": "level",
+      "detail": "8",
+      "first": 0,
+      "last": 4,
+      "hits": 5
+    },
+    {
+      "player": "teal",
+      "kind": "star",
+      "detail": "约里克:2",
+      "first": 0,
+      "last": 8,
+      "hits": 9
+    },
+    {
+      "player": "pink",
+      "kind": "star",
+      "detail": "布隆:2",
+      "first": 7,
+      "last": 16,
+      "hits": 10
+    },
+    {
+      "player": "bronze",
+      "kind": "star",
+      "detail": "巴德:2",
+      "first": 11,
+      "last": 20,
+      "hits": 10
+    },
+    {
+      "player": "teal",
+      "kind": "star",
+      "detail": "扎克:2",
+      "first": 38,
+      "last": 39,
+      "hits": 2
+    }
+  ]
+}
