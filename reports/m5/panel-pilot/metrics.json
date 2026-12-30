@@ -1,0 +1,338 @@
+{
+  "calibration_second": 2,
+  "seconds_relative_to_clip": true,
+  "records": [
+    {
+      "second": 7,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 12,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 17,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 22,
+      "expected_readable": false,
+      "output": null
+    },
+    {
+      "second": 27,
+      "expected_readable": true,
+      "output": null
+    },
+    {
+      "second": 32,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 37,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 42,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 47,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 52,
+      "expected_readable": true,
+      "output": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          2,
+          100
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "second": 57,
+      "expected_readable": false,
+      "output": null
+    },
+    {
+      "second": 62,
+      "expected_readable": false,
+      "output": null
+    },
+    {
+      "second": 67,
+      "expected_readable": true,
+      "output": null
+    }
+  ],
+  "matched_rows": 64,
+  "expected_rows": 80,
+  "false_readable": 0
+}
