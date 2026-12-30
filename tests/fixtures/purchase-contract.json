@@ -1,0 +1,10 @@
+{
+  "kind": "synthetic_contract_only",
+  "match": "fixture-01",
+  "goal": "target",
+  "cases": [
+    {"name":"confirmed_purchase","version":1,"action_version":1,"gold":4,"cost":3,"expected_action":"buy","receipt":"bought","after_gold":1,"after_bench":["target"]},
+    {"name":"insufficient_gold","version":1,"action_version":1,"gold":2,"cost":3,"expected_action":"wait","receipt":"waited","after_gold":2,"after_bench":[null]},
+    {"name":"stale_purchase","version":2,"action_version":1,"gold":4,"cost":3,"expected_action":"buy","receipt":"stale","after_gold":4,"after_bench":[null]}
+  ]
+}
