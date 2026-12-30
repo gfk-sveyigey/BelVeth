@@ -191,6 +191,50 @@
       "hero_id": null,
       "visibility": "clear",
       "evidence": "侦察时神超小小英雄在场下方、对方单位为红血条；右数第二枚与格雷福斯训练样本外观相近，但没有选中面板或连续动作证据，保留未知。"
+    },
+    {
+      "sample_id": "p3-2371000-398",
+      "part": 3,
+      "pts_ms": 2371000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-2",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench3",
+      "crop_xyxy": [
+        398,
+        454,
+        484,
+        538
+      ],
+      "hero_id": "DA_Senna19",
+      "visibility": "clear",
+      "evidence": "脚下青色选中圈与右栏赛娜面板对应；辅助样本。"
+    },
+    {
+      "sample_id": "p3-2379000-873",
+      "part": 3,
+      "pts_ms": 2379000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-3",
+      "view": "own",
+      "area": "board",
+      "cell": "r4c7",
+      "crop_xyxy": [
+        873,
+        381,
+        942,
+        463
+      ],
+      "hero_id": "DA_Senna19",
+      "visibility": "clear",
+      "evidence": "2371秒面板确认长枪单位；2375–2378秒连续帧见该备战单位上场并调整至右后角，另一枚凯南随后换位。不能由当前商店反推。"
     }
   ]
 }
