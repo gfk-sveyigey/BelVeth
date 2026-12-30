@@ -1,0 +1,46 @@
+{
+ "training_frames": 16,
+ "rows": [
+  {
+   "ms": 2378033,
+   "round": "1-3",
+   "expected": 2,
+   "predicted": null
+  },
+  {
+   "ms": 2379333,
+   "round": "1-3",
+   "expected": 2,
+   "predicted": null
+  },
+  {
+   "ms": 2379633,
+   "round": "1-3",
+   "expected": 2,
+   "predicted": null
+  },
+  {
+   "ms": 2508699,
+   "round": "2-1",
+   "expected": 2,
+   "predicted": null
+  },
+  {
+   "ms": 2509399,
+   "round": "2-1",
+   "expected": 2,
+   "predicted": null
+  },
+  {
+   "ms": 2509832,
+   "round": "2-1",
+   "expected": 2,
+   "predicted": null
+  }
+ ],
+ "correct": 0,
+ "unknown": 6,
+ "wrong": 0,
+ "majority": 2,
+ "baseline_hits": 6
+}
