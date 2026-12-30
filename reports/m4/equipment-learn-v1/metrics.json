@@ -1,0 +1,20 @@
+{
+  "candidate": {
+    "correct_waits": 8,
+    "optimal_assignments": 56,
+    "regret": 0,
+    "total": 64
+  },
+  "first_free": {
+    "correct_waits": 8,
+    "optimal_assignments": 38,
+    "regret": 24,
+    "total": 64
+  },
+  "goal": {
+    "correct_waits": 8,
+    "optimal_assignments": 56,
+    "regret": 0,
+    "total": 64
+  }
+}

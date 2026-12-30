@@ -1,0 +1,15 @@
+{
+  "damage:carry:False": 3.0,
+  "damage:carry:True": -1.0,
+  "damage:guard:False": 1.0,
+  "damage:guard:True": -1.0,
+  "damage:support:False": 2.0,
+  "damage:support:True": -1.0,
+  "defense:carry:False": 1.0,
+  "defense:carry:True": -1.0,
+  "defense:guard:False": 3.0,
+  "defense:guard:True": -1.0,
+  "defense:support:False": 2.0,
+  "defense:support:True": -1.0,
+  "wait": 0.0
+}
