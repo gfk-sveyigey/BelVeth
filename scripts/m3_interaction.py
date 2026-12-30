@@ -59,7 +59,7 @@ def choose(q,s,g,rng=None):
     if rng and rng.random()<0.35:return rng.choice(opts)
     return max(opts,key=lambda ak:q.get(ak[1],0))
 
-def run(q,seed,rng=None,rule=False):
+def run(q,seed,rng=None,rule=False,penalize_detour=False):
     group,g,s=scenario(seed)
     bad=illegal=0
     for i in range(3):
@@ -73,6 +73,9 @@ def run(q,seed,rng=None,rule=False):
         invalid=receipt not in ("bought","deployed","waited")
         illegal+=invalid
         reward=8 if won else (2 if blocked and i==0 else -2) if receipt=="waited" else -3 if wrong or invalid else -1
+        # This short task forbids moving unrelated units just to clear bench space.
+        if penalize_detour and receipt=="deployed" and s.bench[a.slot]!=g:
+            reward=-8
         if rng:
             future=0 if stop else max(q.get(z,0) for _,z in options(n,g))
             q[k]=q.get(k,0)+0.15*(reward+.9*future-q.get(k,0))
