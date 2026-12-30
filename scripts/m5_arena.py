@@ -47,7 +47,11 @@ def policy(s,r,w):
     return 'xp' if s.level<level_target else 'buy'
 
 
-def game(seed,weights,opening):
+def snapshot(s):
+    return dict(gold=s.gold, hp=s.hp, xp=s.xp, line=s.line, cards=s.cards.copy(), streak=s.streak)
+
+
+def game(seed,weights,opening,trace=None):
     rng=random.Random(seed);ss=[Seat(gold=opening,line=rng.randrange(3)) for _ in weights];dead=[]
     for r in range(90):
         alive=[i for i in range(len(ss)) if ss[i].hp>0]
@@ -57,9 +61,13 @@ def game(seed,weights,opening):
         while len(order)>=2:
             i=order.pop(); j=next((k for k in order if k!=ss[i].previous),order[0]);order.remove(j);pairs.append((i,j))
         stale=[s.line for s in ss]
+        if trace is not None: rows={}
         for i in alive:
-            s=ss[i];s.gold+=income(s.gold,s.streak);s.xp+=2
-            act(s,policy(s,r,weights[i]),*draws[i][:2])
+            s=ss[i]
+            if trace is not None: rows[i]={"before":snapshot(s)}
+            s.gold+=income(s.gold,s.streak);s.xp+=2
+            action=policy(s,r,weights[i]);act(s,action,*draws[i][:2])
+            if trace is not None: rows[i].update(action=action,prepared=snapshot(s))
         power=[s.level*3+min(s.cards[s.line],s.level*8)+draws[i][3]*9 for i,s in enumerate(ss)]
         losses={};wins=set()
         for i,j in pairs:
@@ -69,10 +77,16 @@ def game(seed,weights,opening):
         # Odd seat faces a copy; no damage to copied player.
         if order:
             i=order[0];j=next(k for k in alive if k!=i)
+            if trace is not None: rows[i].update(opponent=j,mirror=True)
             if power[i]>=power[j]:wins.add(i)
             else:losses[i]=4+r//3
         for i in wins:ss[i].streak=max(0,ss[i].streak)+1;ss[i].gold+=1
         for i,d in losses.items():ss[i].hp-=d;ss[i].streak=min(0,ss[i].streak)-1
+        if trace is not None:
+            for i,j in pairs:
+                rows[i].update(opponent=j,mirror=False);rows[j].update(opponent=i,mirror=False)
+            for i in alive: rows[i].update(after=snapshot(ss[i]),damage=losses.get(i,0))
+            trace({"round":r+1,"seats":rows})
         dead.extend(sorted((i for i in alive if ss[i].hp<=0),key=lambda i:(ss[i].hp,draws[i][2])))
     survivors=sorted((i for i in range(len(ss)) if ss[i].hp>0),key=lambda i:ss[i].hp)
     if len(survivors)!=1:raise RuntimeError('incomplete lobby')
