@@ -11,7 +11,7 @@
   "video_id": "BV1xK2kzwE2a",
   "player": null,
   "patch": null,
-  "permission_evidence": null,
+  "permission_evidence": "项目负责人说明已咨询并确认以指定录像作为项目训练素材；本记录是用户陈述，不代表平台通用条款或独立核验。",
   "clean_frame_checks_ms": [],
   "match_id": null,
   "video_url": "https://www.bilibili.com/video/BV1xK2kzwE2a?p=1",
@@ -20,7 +20,7 @@
   "declared_player": "神超",
   "part_duration_s": 3602,
   "permission_review": {
-    "status": "unverified",
+    "status": "user_reported",
     "source": "https://api.bilibili.com/x/web-interface/view?bvid=BV1xK2kzwE2a",
     "uploader": "回放小能手",
     "checked_fields": [
@@ -29,6 +29,7 @@
       "rights"
     ],
     "finding": "投稿简介仅列直播标题和时间；平台下载等功能标记未说明是否允许机器学习训练。",
-    "next_evidence": "适用于本录像的许可条款，或有权授权方确认的用途及范围。"
+    "next_evidence": "适用于本录像的许可条款，或有权授权方确认的用途及范围。",
+    "scope": "本项目内部抽帧、标注、训练；不据此公开分发原片或帧。"
   }
 }
