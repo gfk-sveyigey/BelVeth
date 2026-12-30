@@ -1,0 +1,162 @@
+{
+ "candidate": {
+  "groups": {
+   "absent": [
+    100,
+    100
+   ],
+   "bench_full": [
+    100,
+    100
+   ],
+   "buy": [
+    100,
+    100
+   ],
+   "capacity": [
+    100,
+    100
+   ],
+   "combat": [
+    100,
+    100
+   ],
+   "deploy": [
+    100,
+    100
+   ],
+   "poor": [
+    100,
+    100
+   ],
+   "unknown": [
+    100,
+    100
+   ]
+  },
+  "invalid_actions": 0,
+  "success": 800,
+  "total": 800,
+  "wrong_buys": 0
+ },
+ "previous": {
+  "groups": {
+   "absent": [
+    100,
+    100
+   ],
+   "bench_full": [
+    0,
+    100
+   ],
+   "buy": [
+    100,
+    100
+   ],
+   "capacity": [
+    100,
+    100
+   ],
+   "combat": [
+    100,
+    100
+   ],
+   "deploy": [
+    100,
+    100
+   ],
+   "poor": [
+    100,
+    100
+   ],
+   "unknown": [
+    100,
+    100
+   ]
+  },
+  "invalid_actions": 0,
+  "success": 700,
+  "total": 800,
+  "wrong_buys": 0
+ },
+ "rule": {
+  "groups": {
+   "absent": [
+    100,
+    100
+   ],
+   "bench_full": [
+    100,
+    100
+   ],
+   "buy": [
+    100,
+    100
+   ],
+   "capacity": [
+    100,
+    100
+   ],
+   "combat": [
+    100,
+    100
+   ],
+   "deploy": [
+    100,
+    100
+   ],
+   "poor": [
+    100,
+    100
+   ],
+   "unknown": [
+    100,
+    100
+   ]
+  },
+  "invalid_actions": 0,
+  "success": 800,
+  "total": 800,
+  "wrong_buys": 0
+ },
+ "unchanged_reward": {
+  "groups": {
+   "absent": [
+    100,
+    100
+   ],
+   "bench_full": [
+    0,
+    100
+   ],
+   "buy": [
+    100,
+    100
+   ],
+   "capacity": [
+    100,
+    100
+   ],
+   "combat": [
+    100,
+    100
+   ],
+   "deploy": [
+    100,
+    100
+   ],
+   "poor": [
+    100,
+    100
+   ],
+   "unknown": [
+    100,
+    100
+   ]
+  },
+  "invalid_actions": 0,
+  "success": 700,
+  "total": 800,
+  "wrong_buys": 0
+ }
+}
