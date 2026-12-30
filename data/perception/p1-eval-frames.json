@@ -1,0 +1,82 @@
+[
+  {
+    "pts_ms": 523713,
+    "labels": "11111",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 528713,
+    "labels": "11100",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 718713,
+    "labels": null,
+    "shop_visible": false
+  },
+  {
+    "pts_ms": 723712,
+    "labels": null,
+    "shop_visible": false
+  },
+  {
+    "pts_ms": 912379,
+    "labels": "11100",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 917379,
+    "labels": "11100",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1147879,
+    "labels": "11010",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1152879,
+    "labels": "11010",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1386546,
+    "labels": "11011",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1391546,
+    "labels": "11111",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1646777,
+    "labels": null,
+    "shop_visible": false
+  },
+  {
+    "pts_ms": 1651777,
+    "labels": "11111",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1947227,
+    "labels": "11111",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 1952227,
+    "labels": "11111",
+    "shop_visible": true
+  },
+  {
+    "pts_ms": 2248894,
+    "labels": null,
+    "shop_visible": false
+  },
+  {
+    "pts_ms": 2253894,
+    "labels": null,
+    "shop_visible": false
+  }
+]
