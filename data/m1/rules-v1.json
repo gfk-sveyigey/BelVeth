@@ -1,0 +1,11 @@
+{
+  "id": "purchase-contract/1",
+  "scope": "Synthetic interface fixture only; not an official TFT patch dictionary",
+  "layout": "m1-strip/1",
+  "shop_slots": 5,
+  "offer": {"hero": "target", "cost": 3},
+  "unknown": null,
+  "actions": ["buy", "wait"],
+  "receipts": ["bought", "waited", "stale", "unknown_gold"],
+  "gold_pixels": {"unit": 255, "background": 0, "occluded": 127}
+}

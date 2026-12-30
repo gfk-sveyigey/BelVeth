@@ -9,8 +9,16 @@ class SharedContract(unittest.TestCase):
     fixture = json.loads((Path(__file__).parent / "fixtures/purchase-contract.json").read_text())
 
     def state(self, c):
-        return State(c["gold"], (Offer("target", c["cost"]),), (None,), (None,), 1,
+        return State(c["gold"], (Offer("target", c["cost"]),None,None,None,None), (None,), (None,), 1,
                      version=c["version"])
+
+    def test_fixed_frame_without_decision_or_executor(self):
+        from scripts.m1_observe import observe
+        rules=json.loads((Path(__file__).resolve().parents[1]/"data/m1/rules-v1.json").read_text())
+        self.assertEqual(self.fixture["contract"],rules["id"])
+        for c in self.fixture["cases"]:
+            with self.subTest(c["name"]):
+                self.assertEqual(observe(c["frame"],rules),self.state(c))
 
     def test_decision_without_executor(self):
         for c in self.fixture["cases"]:

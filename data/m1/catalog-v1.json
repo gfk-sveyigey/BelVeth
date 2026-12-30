@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "rules": "purchase-contract/1",
+  "splits": {
+    "BV1xK2kzwE2a/P1/group-A": "train"
+  },
+  "videos": {
+    "BV1xK2kzwE2a": "BV1xK2kzwE2a/P1/group-A",
+    "BV1N82rzoEa6": "BV1xK2kzwE2a/P1/group-A"
+  },
+  "assets": [
+    {
+      "path": "data/m0/p1-round-1-4.json",
+      "video": "BV1xK2kzwE2a",
+      "task": "policy",
+      "eligible": false,
+      "sha256": "81f7c3bd62e2bbf420ef12c3561b7e22fb921fa6fd3a01e5d1d4909882d02365"
+    },
+    {
+      "path": "data/perception/m0-slots.csv",
+      "video": "BV1xK2kzwE2a",
+      "task": "slot",
+      "eligible": true,
+      "sha256": "01631258e8b80d19ca96cda59aa91780803f37d00d589e4cae26db0eea4b617b"
+    },
+    {
+      "path": "data/perception/p1-eval.csv",
+      "video": "BV1xK2kzwE2a",
+      "task": "slot",
+      "eligible": true,
+      "sha256": "e513b20ce5229614b13c929c6ce8d1c8c5cf0a1bcbc7c7fe3d424fa71274127b"
+    },
+    {
+      "path": "data/perception/p1-multi-train.csv",
+      "video": "BV1xK2kzwE2a",
+      "task": "slot",
+      "eligible": true,
+      "sha256": "ccfe4b9ac3d3d8bb2717b505ae4cdafc1ea0c9d01c8b1aa5f41a157681392da3"
+    },
+    {
+      "path": "data/perception/p1-multi-test.csv",
+      "video": "BV1xK2kzwE2a",
+      "task": "slot",
+      "eligible": true,
+      "sha256": "c1efb2a25d810eb4abde7369ee1348d463ea39822b573339d02655a1d573155e"
+    }
+  ]
+}
