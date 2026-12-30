@@ -1,0 +1,73 @@
+{
+  "combat_verified": false,
+  "held_out_purchase_checks": [
+    {
+      "delta": 1,
+      "hero": "纳尔",
+      "match": true,
+      "roster": [
+        1
+      ]
+    },
+    {
+      "delta": 1,
+      "hero": "奥拉夫",
+      "match": true,
+      "roster": [
+        1
+      ]
+    },
+    {
+      "delta": 1,
+      "hero": "奥拉夫",
+      "match": true,
+      "roster": [
+        1
+      ]
+    },
+    {
+      "delta": 1,
+      "hero": "塔里克",
+      "match": true,
+      "roster": [
+        1
+      ]
+    },
+    {
+      "delta": 1,
+      "hero": "?",
+      "match": false,
+      "roster": []
+    }
+  ],
+  "patch": "19.2 reference, exact replay build unknown",
+  "shop_visible_cost_counts": {
+    "1": {
+      "1": 18,
+      "2": 3
+    },
+    "2": {
+      "1": 13,
+      "2": 4,
+      "3": 2
+    },
+    "3": {
+      "1": 5,
+      "2": 3,
+      "3": 5,
+      "4": 1
+    },
+    "4": {
+      "1": 3,
+      "2": 5,
+      "3": 10,
+      "4": 7
+    },
+    "5": {
+      "1": 1,
+      "2": 6,
+      "3": 2,
+      "4": 2
+    }
+  }
+}
