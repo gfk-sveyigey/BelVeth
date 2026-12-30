@@ -1,0 +1,406 @@
+{
+  "sampled_frames": 152,
+  "scene_resets": 2,
+  "candidates": [
+    {
+      "before_ms": 435125,
+      "after_ms": 435625,
+      "action": "board_move_to_bench",
+      "source": {
+        "area": "board",
+        "xy": [
+          416,
+          224
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          401,
+          328
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 435250,
+      "after_ms": 435750,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          416,
+          224
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          483,
+          250
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 435375,
+      "after_ms": 435875,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          416,
+          224
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          505,
+          182
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 435500,
+      "after_ms": 436000,
+      "action": "bench_move_to_board",
+      "source": {
+        "area": "bench",
+        "xy": [
+          398,
+          340
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          508,
+          172
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 435750,
+      "after_ms": 436250,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          483,
+          250
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          507,
+          184
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438125,
+      "after_ms": 438625,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          422,
+          228
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          393,
+          223
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438375,
+      "after_ms": 438875,
+      "action": "unresolved_displacement",
+      "source": {
+        "area": "bench",
+        "xy": [
+          344,
+          344
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          289,
+          332
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438500,
+      "after_ms": 439000,
+      "action": "unresolved_displacement",
+      "source": {
+        "area": "board",
+        "xy": [
+          403,
+          224
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          343,
+          340
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438500,
+      "after_ms": 439000,
+      "action": "unresolved_displacement",
+      "source": {
+        "area": "bench",
+        "xy": [
+          290,
+          340
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          395,
+          224
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438625,
+      "after_ms": 439125,
+      "action": "bench_bench_swap",
+      "source": {
+        "area": "bench",
+        "xy": [
+          290,
+          340
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          343,
+          340
+        ]
+      },
+      "direction": "unordered"
+    },
+    {
+      "before_ms": 438875,
+      "after_ms": 439375,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          395,
+          224
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          417,
+          222
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 438875,
+      "after_ms": 439375,
+      "action": "bench_move_to_empty",
+      "source": {
+        "area": "bench",
+        "xy": [
+          295,
+          340
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          343,
+          340
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 440500,
+      "after_ms": 441000,
+      "action": "bench_board_swap",
+      "source": {
+        "area": "board",
+        "xy": [
+          507,
+          184
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          290,
+          340
+        ]
+      },
+      "direction": "unordered"
+    },
+    {
+      "before_ms": 440625,
+      "after_ms": 441125,
+      "action": "unresolved_displacement",
+      "source": {
+        "area": "board",
+        "xy": [
+          485,
+          180
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          509,
+          177
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 440625,
+      "after_ms": 441125,
+      "action": "board_move_to_bench",
+      "source": {
+        "area": "board",
+        "xy": [
+          507,
+          184
+        ]
+      },
+      "target": {
+        "area": "bench",
+        "xy": [
+          290,
+          340
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 440750,
+      "after_ms": 441250,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          490,
+          176
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          419,
+          216
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 440875,
+      "after_ms": 441375,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          504,
+          176
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          551,
+          282
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 441000,
+      "after_ms": 441500,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          510,
+          174
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          444,
+          216
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 441250,
+      "after_ms": 441750,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          419,
+          216
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          547,
+          288
+        ]
+      },
+      "direction": "observed"
+    },
+    {
+      "before_ms": 446375,
+      "after_ms": 446875,
+      "action": "board_move_to_empty",
+      "source": {
+        "area": "board",
+        "xy": [
+          640,
+          280
+        ]
+      },
+      "target": {
+        "area": "board",
+        "xy": [
+          605,
+          289
+        ]
+      },
+      "direction": "observed"
+    }
+  ]
+}

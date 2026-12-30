@@ -1,0 +1,268 @@
+{
+  "train": {
+    "windows": 5,
+    "hits": 3,
+    "extra": 2,
+    "rows": [
+      {
+        "match": "BV1xK2kzwE2a-P1-observed-game-A",
+        "before_ms": 438546,
+        "after_ms": 439146,
+        "expected": "bench_bench_swap",
+        "predictions": [
+          {
+            "action": "bench_bench_swap",
+            "source": {
+              "area": "bench",
+              "xy": [
+                290,
+                340
+              ]
+            },
+            "target": {
+              "area": "bench",
+              "xy": [
+                343,
+                340
+              ]
+            },
+            "direction": "unordered"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      },
+      {
+        "match": "BV1xK2kzwE2a-P1-observed-game-A",
+        "before_ms": 440046,
+        "after_ms": 441046,
+        "expected": "bench_board_swap",
+        "predictions": [
+          {
+            "action": "board_move_to_bench",
+            "source": {
+              "area": "board",
+              "xy": [
+                433,
+                218
+              ]
+            },
+            "target": {
+              "area": "bench",
+              "xy": [
+                290,
+                340
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": false,
+        "extra": 1
+      },
+      {
+        "match": "BV1xK2kzwE2a-P1-observed-game-A",
+        "before_ms": 441046,
+        "after_ms": 441846,
+        "expected": "board_move_to_empty",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                510,
+                174
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                547,
+                288
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      },
+      {
+        "match": "honglian-30",
+        "before_ms": 952200,
+        "after_ms": 952625,
+        "expected": "board_board_swap",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                348,
+                181
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                454,
+                181
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": false,
+        "extra": 1
+      },
+      {
+        "match": "honglian-30",
+        "before_ms": 952700,
+        "after_ms": 953325,
+        "expected": "grid_no_net_move",
+        "predictions": [
+          {
+            "action": "grid_no_net_move",
+            "source": {
+              "area": "board",
+              "xy": [
+                455,
+                177
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                455,
+                177
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      }
+    ]
+  },
+  "holdout": {
+    "windows": 4,
+    "hits": 3,
+    "extra": 1,
+    "rows": [
+      {
+        "match": "honglian-29",
+        "before_ms": 929183,
+        "after_ms": 929903,
+        "expected": "board_move_to_empty",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                248,
+                268
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                603,
+                266
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      },
+      {
+        "match": "honglian-29",
+        "before_ms": 929903,
+        "after_ms": 930303,
+        "expected": "board_move_to_empty",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                309,
+                292
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                543,
+                292
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      },
+      {
+        "match": "honglian-29",
+        "before_ms": 930303,
+        "after_ms": 930703,
+        "expected": "board_move_to_empty",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                370,
+                212
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                480,
+                212
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": true,
+        "extra": 0
+      },
+      {
+        "match": "honglian-29",
+        "before_ms": 930303,
+        "after_ms": 931303,
+        "expected": "board_move_to_empty",
+        "predictions": [
+          {
+            "action": "board_move_to_empty",
+            "source": {
+              "area": "board",
+              "xy": [
+                370,
+                212
+              ]
+            },
+            "target": {
+              "area": "board",
+              "xy": [
+                480,
+                212
+              ]
+            },
+            "direction": "observed"
+          }
+        ],
+        "hit": false,
+        "extra": 1
+      }
+    ]
+  }
+}
