@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "bvid": "BV1xK2kzwE2a",
+  "patch": "19.2",
+  "patch_basis": "data/m0/source.json；非热修号直读",
+  "matches": {
+    "1": {
+      "match_id": "BV1xK2kzwE2a-P1-observed-game-A",
+      "cid": 44911495424,
+      "split": "train"
+    },
+    "3": {
+      "match_id": "BV1xK2kzwE2a-P3-2345s-game",
+      "cid": 44914967461,
+      "split": "holdout"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "p1-412546-575",
+      "part": 1,
+      "pts_ms": 412546,
+      "frame_size": [
+        852,
+        480
+      ],
+      "round": "1-3",
+      "view": "own",
+      "area": "board",
+      "cell": "r4c7",
+      "crop_xyxy": [
+        575,
+        271,
+        620,
+        309
+      ],
+      "hero_id": "DA_Taric19",
+      "visibility": "clear",
+      "evidence": "411046ms 右后格有选中光圈，面板读为塔里克；到取样时面板关闭、该单位未移格。"
+    },
+    {
+      "sample_id": "p1-437046-486",
+      "part": 1,
+      "pts_ms": 437046,
+      "frame_size": [
+        852,
+        480
+      ],
+      "round": "1-4",
+      "view": "own",
+      "area": "board",
+      "cell": "r1c6",
+      "crop_xyxy": [
+        486,
+        165,
+        525,
+        204
+      ],
+      "hero_id": "DA_Camille19",
+      "visibility": "clear",
+      "evidence": "data/m0/p1-round-1-4.json：独立复标确认第2商店槽购买卡蜜尔，跟踪新单位上场至右前格。仅用于建标签。"
+    },
+    {
+      "sample_id": "p1-445046-218",
+      "part": 1,
+      "pts_ms": 445046,
+      "frame_size": [
+        852,
+        480
+      ],
+      "round": "1-4",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench2",
+      "crop_xyxy": [
+        218,
+        325,
+        258,
+        360
+      ],
+      "hero_id": "DA_Lillia19",
+      "visibility": "clear",
+      "evidence": "本帧右侧面板莉莉娅，左起第二槽有青色选中光圈；辅助样本，不计为场上英雄。"
+    },
+    {
+      "sample_id": "p1-445046-515",
+      "part": 1,
+      "pts_ms": 445046,
+      "frame_size": [
+        852,
+        480
+      ],
+      "round": "1-4",
+      "view": "own",
+      "area": "board",
+      "cell": "r4c6",
+      "crop_xyxy": [
+        515,
+        271,
+        563,
+        310
+      ],
+      "hero_id": null,
+      "visibility": "clear",
+      "evidence": "与右邻相似；没有该格独立身份依据，不能复制右邻标签。"
+    },
+    {
+      "sample_id": "p1-1597000-659",
+      "part": 1,
+      "pts_ms": 1597000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        659,
+        160,
+        701,
+        222
+      ],
+      "hero_id": "DA_Graves19",
+      "visibility": "partial",
+      "evidence": "1597300ms 面板格雷福斯的两件装备与目标红血条下图标对应；前一帧同位置同棋盘。相邻单位局部重叠。"
+    },
+    {
+      "sample_id": "p1-1621300-655",
+      "part": 1,
+      "pts_ms": 1621300,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        655,
+        163,
+        710,
+        219
+      ],
+      "hero_id": "DA_Yorick19",
+      "visibility": "partial",
+      "evidence": "本帧面板约里克，银色、青金两枚装备图标与目标血条下逐一对应，非最前方三件装单位。"
+    },
+    {
+      "sample_id": "p3-2346000-810",
+      "part": 3,
+      "pts_ms": 2346000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-2",
+      "view": "own",
+      "area": "board",
+      "cell": "r1c7",
+      "crop_xyxy": [
+        810,
+        255,
+        864,
+        306
+      ],
+      "hero_id": "DA_Kennen19",
+      "visibility": "clear",
+      "evidence": "2345000ms 己方唯一单位脚下亮圈，面板凯南；移至右前格时仍为1/1，无换人。"
+    },
+    {
+      "sample_id": "p3-3495000-774",
+      "part": 3,
+      "pts_ms": 3495000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        774,
+        201,
+        817,
+        262
+      ],
+      "hero_id": null,
+      "visibility": "clear",
+      "evidence": "侦察时神超小小英雄在场下方、对方单位为红血条；右数第二枚与格雷福斯训练样本外观相近，但没有选中面板或连续动作证据，保留未知。"
+    }
+  ]
+}
