@@ -16,7 +16,7 @@
   ],
   "observations": "同一棋盘皮肤下可见备战席与底部商店，后两格预览的商店外观与前两格不同；主播摄像头和二维码固定在下方两角。",
   "limits": "近似时间窗，可能跨回合。孤立缩略帧不能证明购买或上场，也不能排除帧间出现弹幕。",
-  "next_check": "核实连续画面的阶段、视角、商店刷新及操作前后状态；未经证实不生成动作标签。",
+  "next_check": "已由完整连续片段取代缩略图候选，见 p1-round-1-4.json。",
   "continuous_video_check": {
     "start_seconds": 410.546,
     "last_frame_seconds": 445.512688,
@@ -24,5 +24,12 @@
     "width": 852,
     "height": 480,
     "audio": false
+  },
+  "reviewed_clip": {
+    "first_pts_ms": 410546,
+    "last_pts_ms": 480513,
+    "sha256": "027f0d67669e56e05a51d5986abb7e0b607496bcfc39cec61ac7ace8e97dc4d7",
+    "ffmpeg_input": "无音频视频轨，保留 P1 原始 PTS",
+    "private_local_only": true
   }
 }

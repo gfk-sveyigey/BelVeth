@@ -8,6 +8,8 @@ from scripts.check_source import missing
 
 
 def extract(source, clip, split):
+    if source.get("ruleset_verified") is False:
+        raise ValueError("unverified replay ruleset: annotation only")
     if missing(source) or clip.get("status") != "reviewed":
         raise ValueError("source checklist incomplete or clip not reviewed")
     if (clip.get("match_id"), clip.get("perspective_player")) != (source["match_id"], source["player"]):

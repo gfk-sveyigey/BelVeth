@@ -9,11 +9,16 @@
     "60second"
   ],
   "video_id": "BV1xK2kzwE2a",
-  "player": null,
-  "patch": null,
+  "player": "神超",
+  "patch": "19.2",
   "permission_evidence": "项目负责人说明已咨询并确认以指定录像作为项目训练素材；本记录是用户陈述，不代表平台通用条款或独立核验。",
-  "clean_frame_checks_ms": [],
-  "match_id": null,
+  "clean_frame_checks_ms": [
+    432713,
+    435546,
+    437046,
+    453546
+  ],
+  "match_id": "BV1xK2kzwE2a-P1-observed-game-A",
   "video_url": "https://www.bilibili.com/video/BV1xK2kzwE2a?p=1",
   "title": "【直播回放/神超】2026年12月30日 云弈杯两点场",
   "selected_part": 1,
@@ -31,5 +36,12 @@
     "finding": "投稿简介仅列直播标题和时间；平台下载等功能标记未说明是否允许机器学习训练。",
     "next_evidence": "适用于本录像的许可条款，或有权授权方确认的用途及范围。",
     "scope": "本项目内部抽帧、标注、训练；不据此公开分发原片或帧。"
-  }
+  },
+  "player_evidence": "投稿标题指名神超；同局载入画面左上高亮玩家名神超，小小英雄外观与购买阶段己方角色一致。",
+  "patch_review": "官方 19.2 描述 Prismatic Tour；赛事画面中可读的卡蜜尔羁绊为皮尔特沃夫／主宰，不足以确认赛事使用同一玩法或规则表。19.2 仅作用户指定的当期客户端参考，未核实赛事热修或模式。",
+  "clean_scope": "仅限本次复标窗口的抽查；未见滚动弹幕，左下二维码、右下摄像头和界面提示遮挡需按区域处理。",
+  "patch_basis": "负责人说明录像使用当期最新版；2026-12-30 查 Riot TFT 官方补丁列表首条为 19.2，公告发布时间 12-15，含 12-18 期中更新。非录像内直读。",
+  "patch_reference": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2",
+  "ruleset_verified": false,
+  "source_variant": "同 UP 的同日另一个 BV1N82rzoEa6 标题明确为弹幕版；本次只使用 BV1xK2kzwE2a 的视频轨，不加载独立弹幕。"
 }

@@ -1,17 +1,121 @@
 {
-  "status": "first_pass_pending_independent_review",
+  "status": "reviewed",
   "video_id": "BV1xK2kzwE2a",
   "match_id": "BV1xK2kzwE2a-P1-observed-game-A",
   "round": "1-4",
-  "perspective_player": "神超（投稿标题标注）",
-  "events": [{
-    "before_ms": 434379,
-    "before": {"gold": 2, "free_bench": true, "shop": [{"cost":1},{"hero":"卡蜜尔","cost":2},{"cost":1},{"cost":2},{"cost":1}], "bench": null, "board": null, "capacity": 3},
-    "observed_action": "buy",
-    "logical_target": 1,
-    "after_ms": 435546,
-    "after_evidence": "同一 1-4 回合，第 2 槽卡蜜尔消失，另外四槽的牌保持原位；金币从 2 降至 0，备战席原空位出现单位。其余卡牌变灰不是消失。",
-    "unknown_reason": null
-  }],
-  "reviewer_disagreements": []
+  "perspective_player": "神超",
+  "events": [
+    {
+      "before_ms": 434379,
+      "before": {
+        "gold": 2,
+        "free_bench": true,
+        "shop": [
+          {
+            "cost": 1
+          },
+          {
+            "hero": "卡蜜尔",
+            "cost": 2
+          },
+          {
+            "cost": 1
+          },
+          {
+            "cost": 2
+          },
+          {
+            "cost": 1
+          }
+        ],
+        "bench": null,
+        "board": null,
+        "capacity": 3,
+        "deployed_count": 2
+      },
+      "observed_action": "buy",
+      "logical_target": 1,
+      "after_ms": 435546,
+      "after_evidence": "同一 1-4 回合，第 2 槽卡蜜尔消失，另外四槽的牌保持原位；金币从 2 降至 0，备战席原空位出现单位。其余卡牌变灰不是消失。",
+      "unknown_reason": null,
+      "after": {
+        "gold": 0,
+        "shop_slot_empty": 1,
+        "bench_slot_occupied": 4,
+        "deployed_count": 2
+      }
+    },
+    {
+      "before_ms": 435546,
+      "after_ms": 437046,
+      "observed_action": "deploy",
+      "hero": "卡蜜尔",
+      "logical_target": {
+        "from_bench_zero_based": 4,
+        "to_board_approx_xy": [
+          505,
+          175
+        ],
+        "image_size": [
+          852,
+          480
+        ],
+        "hex_index": null
+      },
+      "before": {
+        "gold": 0,
+        "capacity": 3,
+        "deployed_count": 2
+      },
+      "after": {
+        "gold": 0,
+        "capacity": 3,
+        "deployed_count": 3
+      },
+      "after_evidence": "连续帧可见刚购入的棋子离开备战席，出现拖动格网，棋子在己方前排右侧落位，人口 2/3 → 3/3。",
+      "unknown_reason": null
+    }
+  ],
+  "reviewer_disagreements": [],
+  "language": "zh-CN",
+  "part": 1,
+  "cid": 44911495424,
+  "coverage": {
+    "window_ms": [
+      431500,
+      454000
+    ],
+    "start_transition_ms": [
+      432046,
+      432546
+    ],
+    "close_transition_ms": [
+      451796,
+      452796
+    ],
+    "combat_banner_ms": [
+      453046,
+      453546
+    ],
+    "label_policy": "覆盖上一阶段末至战斗横幅；记录可证实的购买和上场，不把鼠标悬停、未明移动或静止时段当成等待标签。"
+  },
+  "unlabelled": [
+    "后续还出现调位、悬停及面板变化；没有足够证据确认操作对象的事件不生成示范标签。"
+  ],
+  "review": {
+    "method": "经授权的独立代理盲标；不提供初标、答案或其他接触表，只提供无声片段与原片 PTS。",
+    "elapsed_seconds": 47,
+    "agreement": [
+      "阶段 1-4",
+      "卡蜜尔／第 2 槽／2 金币降至 0",
+      "备战席第 5 位 → 己方棋盘，2/3 → 3/3"
+    ],
+    "resolved": [
+      "复标者报告近似秒数；保留原片前后证据帧区间，不当作点击时刻。"
+    ],
+    "limits": [
+      "未读出精确补丁或目标格编号",
+      "人脸和二维码属直播固定覆盖层，不能据此宣称全局无弹幕"
+    ]
+  }
 }
