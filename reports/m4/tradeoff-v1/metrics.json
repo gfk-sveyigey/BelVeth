@@ -1,0 +1,54 @@
+{
+ "candidate": {
+  "groups": {
+   "equal": 200,
+   "protect": 200,
+   "shared": 200,
+   "spare": 200,
+   "switch": 200
+  },
+  "old_trait_lost": 200,
+  "optimal": 1000,
+  "swaps": 600,
+  "total": 1000
+ },
+ "single_trait_rule": {
+  "groups": {
+   "equal": 0,
+   "protect": 0,
+   "shared": 200,
+   "spare": 99,
+   "switch": 200
+  },
+  "old_trait_lost": 701,
+  "optimal": 499,
+  "swaps": 1000,
+  "total": 1000
+ },
+ "two_trait_oracle": {
+  "groups": {
+   "equal": 200,
+   "protect": 200,
+   "shared": 200,
+   "spare": 200,
+   "switch": 200
+  },
+  "old_trait_lost": 200,
+  "optimal": 1000,
+  "swaps": 600,
+  "total": 1000
+ },
+ "wait": {
+  "groups": {
+   "equal": 200,
+   "protect": 200,
+   "shared": 0,
+   "spare": 0,
+   "switch": 0
+  },
+  "old_trait_lost": 0,
+  "optimal": 400,
+  "swaps": 0,
+  "total": 1000
+ }
+}
