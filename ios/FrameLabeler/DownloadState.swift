@@ -29,6 +29,7 @@ struct VideoDownload: Codable, Equatable, Identifiable {
     var candidates = [URL]()
     var nextCandidate = 0
     var refreshCount = 0
+    var hasPublished = false
     var issue: String?
     var filename: String?
     var updated = Date()

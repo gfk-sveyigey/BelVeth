@@ -79,4 +79,16 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
         capture("09-accessibility-largest-text")
     }
+    func testLiveActivityDisplaySample() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-fixture", "--ui-activity-sample"]
+        app.launch()
+        XCTAssertTrue(app.buttons["open-frame-list"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 3)
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 2)
+        capture("10-activitykit-display-sample-home")
+        // The sample has a 20-second lifetime; app recovery also removes unknown activities.
+        app.activate()
+    }
 }

@@ -104,6 +104,14 @@ struct LabelerView: View {
             }
         }
         .onReceive(store.$library) { library in downloads.syncOwners(library) }
+        .task {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--ui-activity-sample") {
+                try? await Task.sleep(for: .seconds(1))
+                await DownloadActivities.showEvidenceSample()
+            }
+            #endif
+        }
         .onOpenURL { url in
             guard url.scheme == "belveth-labeler", url.host == "download",
                   let id = UUID(uuidString: url.lastPathComponent), let job = downloads.ledger.jobs[id],

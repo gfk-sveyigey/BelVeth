@@ -5,6 +5,7 @@ import Foundation
 final class DownloadActivities {
     private var pending: ([VideoDownload], Bool)?
     private var running = false
+    private var waiters = [CheckedContinuation<Void, Never>]()
     private var requested: Set<String> {
         get { Set(UserDefaults.standard.stringArray(forKey: "download-activity-requests-v1") ?? []) }
         set { UserDefaults.standard.set(Array(newValue), forKey: "download-activity-requests-v1") }
@@ -15,12 +16,20 @@ final class DownloadActivities {
         guard !running else { return }
         running = true
         Task {
-            defer { running = false }
+            defer {
+                running = false
+                let finished = waiters; waiters = []
+                for waiter in finished { waiter.resume() }
+            }
             while let (jobs, mayStart) = pending {
                 pending = nil
                 await synchronize(jobs, mayStart: mayStart)
             }
         }
+    }
+    func flush() async {
+        guard running else { return }
+        await withCheckedContinuation { waiters.append($0) }
     }
     private func content(_ job: VideoDownload) -> ActivityContent<DownloadActivityAttributes.ContentState> {
         ActivityContent(state: .init(phase: job.phase.title, received: job.received,
@@ -55,4 +64,24 @@ final class DownloadActivities {
             }
         }
     }
+    #if DEBUG
+    static func showEvidenceSample() async {
+        // Explicitly marked display data; this checks the actual WidgetKit/ActivityKit
+        // rendering on Simulator and is never used as evidence of a network transfer.
+        let id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+        for existing in Activity<DownloadActivityAttributes>.activities where existing.attributes.downloadID == id {
+            await existing.end(nil, dismissalPolicy: .immediate)
+        }
+        do {
+            let state = DownloadActivityAttributes.ContentState(phase: "展示样例", received: 25_000_000,
+                                                                 expected: 100_000_000, updated: Date())
+            let activity = try Activity.request(attributes: DownloadActivityAttributes(downloadID: id, part: 1),
+                                                content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(15)), pushType: nil)
+            Task {
+                try? await Task.sleep(for: .seconds(20))
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
+        } catch { print("ActivityKit Simulator evidence unavailable: \(error.localizedDescription)") }
+    }
+    #endif
 }

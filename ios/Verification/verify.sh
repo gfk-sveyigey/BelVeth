@@ -16,4 +16,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
     swiftc "$ios_dir/FrameLabeler/Contract.swift" "$ios_dir/FrameLabeler/FrameEditing.swift" "$ios_dir/FrameLabeler/Redirects.swift" \
         "$ios_dir/FrameLabeler/Video.swift" "$ios_dir/Verification/VerifyDecode.swift" -o "$test_dir/verify-decode"
     "$test_dir/verify-decode" "$ios_dir/Verification/Fixtures"
+    swiftc "$ios_dir/FrameLabeler/Contract.swift" "$ios_dir/FrameLabeler/FrameEditing.swift" \
+        "$ios_dir/FrameLabeler/BackgroundTransport.swift" "$ios_dir/Verification/VerifyTransferStorage.swift" -o "$test_dir/verify-transfer"
+    "$test_dir/verify-transfer"
 fi

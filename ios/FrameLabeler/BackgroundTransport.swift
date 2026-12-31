@@ -22,6 +22,7 @@ final class BackgroundTransport: NSObject, URLSessionDownloadDelegate, @unchecke
     static let identifier = "org.belveth.FrameLabeler.video-downloads.v1"
     let directory: URL
     let onEvent: @MainActor (TransferEvent) -> Void
+    let onFinished: @MainActor (@escaping () -> Void) -> Void
     private var metrics = [UUID: Int]() // Serial delegate queue only.
     private let completionLock = NSLock()
     private var backgroundCompletion: (() -> Void)?
@@ -41,9 +42,11 @@ final class BackgroundTransport: NSObject, URLSessionDownloadDelegate, @unchecke
         return URLSession(configuration: config, delegate: self, delegateQueue: queue)
     }()
 
-    init(directory: URL, onEvent: @escaping @MainActor (TransferEvent) -> Void) {
+    init(directory: URL, onEvent: @escaping @MainActor (TransferEvent) -> Void,
+         onFinished: @escaping @MainActor (@escaping () -> Void) -> Void) {
         self.directory = directory
         self.onEvent = onEvent
+        self.onFinished = onFinished
         super.init()
     }
 
@@ -60,7 +63,7 @@ final class BackgroundTransport: NSObject, URLSessionDownloadDelegate, @unchecke
         completionLock.unlock()
         reconnect()
     }
-    func stagedURL(_ attempt: UUID) -> URL { directory.appending(path: attempt.uuidString + ".download") }
+    func stagedURL(_ attempt: UUID) -> URL { directory.appending(path: attempt.uuidString + ".mp4") }
     func receiptURL(_ attempt: UUID) -> URL { directory.appending(path: attempt.uuidString + ".json") }
     func receipt(_ attempt: UUID) -> TransferReceipt? {
         guard let data = try? Data(contentsOf: receiptURL(attempt)) else { return nil }
@@ -138,6 +141,6 @@ final class BackgroundTransport: NSObject, URLSessionDownloadDelegate, @unchecke
         let completion = backgroundCompletion
         backgroundCompletion = nil
         completionLock.unlock()
-        DispatchQueue.main.async { completion?() }
+        if let completion { DispatchQueue.main.async { self.onFinished(completion) } }
     }
 }

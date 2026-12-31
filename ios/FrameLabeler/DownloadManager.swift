@@ -15,9 +15,12 @@ final class DownloadManager: ObservableObject {
     private var recovering = false
     private var lastProgressSave = Date.distantPast
     private var lastActivityUpdate = Date.distantPast
-    private lazy var transport = BackgroundTransport(directory: directory.appending(path: "incoming")) { [weak self] event in
+    private lazy var transport = BackgroundTransport(directory: directory.appending(path: "incoming"), onEvent: { [weak self] event in
         self?.receive(event)
-    }
+    }, onFinished: { [weak self] completion in
+        guard let self else { completion(); return }
+        self.finishBackgroundBatch(completion)
+    })
     private var ledgerURL: URL { directory.appending(path: "downloads-v1.json") }
 
     init(directory: URL = URL.applicationSupportDirectory.appending(path: "FrameLabeler/Downloads")) {
@@ -72,6 +75,7 @@ final class DownloadManager: ObservableObject {
         guard change(id, { job in
             job.phase = .resolving; job.issue = nil; job.attempt = nil; job.sessionTaskID = nil
             job.received = 0; job.expected = nil; job.candidates = []; job.nextCandidate = 0; job.refreshCount = 0
+            job.hasPublished = false
         }) else { return }
         if let old {
             Task { for task in await transport.allTasks() where task.taskDescription == old.uuidString { task.cancel() } }
@@ -161,14 +165,13 @@ final class DownloadManager: ObservableObject {
                 while let job = ledger.jobs[id], job.phase.active {
                     try Task.checkCancellation()
                     if job.nextCandidate >= job.candidates.count {
-                        if !job.candidates.isEmpty || job.refreshCount > 0 {
+                        if job.hasPublished {
                             guard job.refreshCount < 1 else { throw LabelError(job.issue ?? "候选视频轨均不可用。请重试或绑定本地视频。") }
                             guard change(id, { $0.refreshCount += 1 }) else { return }
                         }
                         let urls = try await bili.publishedVideoURLs(bvid: bvid, cid: cid)
                         try Task.checkCancellation()
-                        guard !urls.isEmpty else { throw LabelError("播放 API 未提供合格的独立 AVC 轨。") }
-                        guard change(id, { $0.candidates = urls; $0.nextCandidate = 0 }) else { return }
+                        guard change(id, { $0.candidates = urls; $0.nextCandidate = 0; $0.hasPublished = true }) else { return }
                     }
                     guard let next = ledger.jobs[id], next.nextCandidate < next.candidates.count else { continue }
                     let candidate = next.candidates[next.nextCandidate]
@@ -290,5 +293,15 @@ final class DownloadManager: ObservableObject {
     }
     private func updateActivities() {
         activities.reconcile(Array(ledger.jobs.values), mayStart: UIApplication.shared.applicationState == .active)
+    }
+    private func finishBackgroundBatch(_ completion: @escaping () -> Void) {
+        // Files/receipts are already durable. Finish current local verification and
+        // ActivityKit updates before releasing the system's background event window.
+        Task {
+            let validators = work.filter { ledger.jobs[$0.key]?.phase == .verifying }.map(\.value)
+            for validator in validators { await validator.value }
+            await activities.flush()
+            completion()
+        }
     }
 }
