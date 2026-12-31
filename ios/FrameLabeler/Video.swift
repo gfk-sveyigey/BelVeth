@@ -155,11 +155,16 @@ final class Bilibili {
             ($0.height ?? 0, $0.bandwidth ?? 0) > ($1.height ?? 0, $1.bandwidth ?? 0)
         } ?? []
         var seen = Set<URL>()
-        let urls = tracks.flatMap { track in
-            ([track.baseUrl ?? track.base_url ?? ""] + (track.backupUrl ?? track.backup_url ?? []))
-                .compactMap { URL(string: $0) }
-        }.filter {
-            BilibiliHosts.secure($0) && $0.host.map(PublicMediaHost.eligibleName) == true && seen.insert($0).inserted
+        var urls = [URL]()
+        for track in tracks {
+            let primary = track.baseUrl ?? track.base_url ?? ""
+            let backups = track.backupUrl ?? track.backup_url ?? []
+            for address in [primary] + backups {
+                guard let url = URL(string: address), BilibiliHosts.secure(url),
+                      let host = url.host, PublicMediaHost.eligibleName(host),
+                      seen.insert(url).inserted else { continue }
+                urls.append(url)
+            }
         }
         guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
         var lastError: Error = LabelError("独立视频轨不可用。")
@@ -183,7 +188,7 @@ final class Bilibili {
             catch {
                 try Task.checkCancellation()
                 if let failure = redirects.failure {
-                    if failure.reason == .insecureTransport { downgrade = failure }
+                    if failure.reason == RedirectFailure.Reason.insecureTransport { downgrade = failure }
                     else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                     if failure.canTryBackup { continue }
                     throw reportedError(lastError)
@@ -198,7 +203,7 @@ final class Bilibili {
             }
             defer { try? FileManager.default.removeItem(at: temporary) }
             if let failure = redirects.finalFailure(for: response) {
-                if failure.reason == .insecureTransport { downgrade = failure }
+                if failure.reason == RedirectFailure.Reason.insecureTransport { downgrade = failure }
                 else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                 if failure.canTryBackup { continue }
                 throw reportedError(lastError)
