@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-import CoreTransferable
 import UniformTypeIdentifiers
 
 @main
@@ -13,6 +12,11 @@ struct FrameLabelerApp: App {
 struct LabelerView: View {
     @StateObject private var store = LabelStore()
     @State private var fileType: ImportKind?
+    @State private var retryKind: ImportKind?
+    @State private var showingTasks = false
+    @State private var exporting = false
+    @State private var exportTask: TaskFile?
+    @State private var unitPosition: UnitPosition?
     @State private var creating = false
     @State private var attaching = false
     @State private var zoom: UIImage?
@@ -30,7 +34,7 @@ struct LabelerView: View {
                     } actions: {
                         Button("导入任务 JSON") { fileType = .task }
                             .buttonStyle(.borderedProminent)
-                        Button("打开本地示例") { store.loadExample() }
+                        Button("新建任务") { creating = true }
                             .buttonStyle(.bordered)
                     }
                 }
@@ -42,18 +46,11 @@ struct LabelerView: View {
                     Menu {
                         Button("新建任务", systemImage: "plus") { creating = true }
                         Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
-                        Button("打开本地示例", systemImage: "film") { store.loadExample() }
                         if store.workspace != nil {
                             Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: "folder") { attaching = true }
                                 .disabled(!store.canAttach)
                         }
-                        if !store.library.workspaces.isEmpty {
-                            Menu("切换任务") {
-                                ForEach(store.library.workspaces.keys.sorted(), id: \.self) { id in
-                                    Button(id) { store.switchTo(id) }
-                                }
-                            }
-                        }
+                        Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
                     } label: {
                         Label("任务操作", systemImage: "ellipsis.circle")
                     }
@@ -61,21 +58,61 @@ struct LabelerView: View {
                 }
                 if let task = store.workspace?.task {
                     ToolbarItem(placement: .topBarLeading) {
-                        ShareLink(item: ExportedTask(task: task), preview: SharePreview("逐帧标注 JSON"))
-                            .accessibilityLabel("分享或存储 JSON")
+                        Button("导出 JSON", systemImage: "square.and.arrow.up") {
+                            exportTask = task
+                            exporting = true
+                        }
+                        .disabled(store.importing)
+                        .accessibilityLabel("导出标注 JSON 到文件")
                     }
                 }
             }
-            .overlay(alignment: .bottom) {
+            .safeAreaInset(edge: .top) {
                 if store.importing {
-                    ProgressView("正在准备任务或视频…")
-                        .padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
-                        .padding()
+                    ProgressView("正在准备任务或视频…").padding()
+                }
+                if let retryKind, !store.importing, store.issue == nil {
+                    Button("重试导入", systemImage: "arrow.clockwise") { fileType = retryKind }
+                        .buttonStyle(.bordered)
+                        .padding(8)
                 }
             }
-            .fileImporter(isPresented: Binding(get: { fileType != nil }, set: { if !$0 { fileType = nil } }),
-                          allowedContentTypes: fileType == .video ? [.movie, .mpeg4Movie, .quickTimeMovie] : [.json],
-                          onCompletion: importHandler(fileType))
+            .navigationDestination(isPresented: $showingTasks) {
+                TaskListView(store: store)
+            }
+            .sheet(item: $fileType) { kind in
+                DocumentPicker(types: kind == .video ? [.movie, .mpeg4Movie, .quickTimeMovie] : [.json]) { url in
+                    fileType = nil
+                    retryKind = nil
+                    guard let url else { return }
+                    retryKind = kind
+                    if kind == .video { store.attach(url) } else { store.importTask(url) }
+                }
+            }
+            .onChange(of: store.importing) { _, importing in
+                if !importing && store.issue == nil { retryKind = nil }
+            }
+            .fileExporter(isPresented: $exporting,
+                          document: exportTask.map { TaskDocument(task: $0) },
+                          contentType: .json, defaultFilename: "frame-labels-v\(exportTask?.schema_version ?? 1).json") { result in
+                defer { exportTask = nil }
+                switch result {
+                case .success:
+                    if let exportTask { store.recordExport(exportTask) }
+                case .failure(let error):
+                    store.issue = "无法导出 JSON。\(error.localizedDescription)"
+                }
+            }
+            .sheet(item: $unitPosition) { position in
+                UnitPicker(position: position, current: store.mark?.labels?.units?[position.region][position.key]) { mark in
+                    guard store.request?.id == position.frameID else { return }
+                    store.update { labels in
+                        var units = labels.units ?? UnitLabels()
+                        units[position.region][position.key] = mark
+                        labels.units = units.isEmpty ? nil : units
+                    }
+                }
+            }
             .confirmationDialog("绑定授权原视频", isPresented: $attaching, titleVisibility: .visible) {
                 Button("选择视频文件") { fileType = .video }
             } message: {
@@ -89,17 +126,6 @@ struct LabelerView: View {
                 Button("好", role: .cancel) { store.issue = nil }
             } message: {
                 Text(store.issue ?? "")
-            }
-        }
-    }
-
-    private func importHandler(_ kind: ImportKind?) -> (Result<URL, Error>) -> Void {
-        { result in
-            switch result {
-            case .success(let url):
-                if kind == .video { store.attach(url) } else { store.importTask(url) }
-            case .failure(let error):
-                store.issue = error.localizedDescription
             }
         }
     }
@@ -167,6 +193,27 @@ struct LabelerView: View {
                         }
                     }
                 }
+                Section("棋子 · 可选") {
+                    ForEach(UnitRegion.allCases) { region in
+                        let marks = labels.units?[region] ?? [:]
+                        DisclosureGroup("\(region.title) · 已标 \(marks.count) 处") {
+                            if region == .board {
+                                picker("棋盘归属", Choices.owner, selection(labels.owners["board"] ?? "unknown") { $0.owners["board"] = $1 })
+                                Text("标注画面下侧四行。由上向下排，从画面左侧数列。")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                            ForEach(0..<region.count, id: \.self) { index in
+                                let position = UnitPosition(region: region, index: index, frameID: request.id)
+                                Button {
+                                    unitPosition = position
+                                } label: {
+                                    LabeledContent(position.title, value: UnitRoster.display(marks[position.key]))
+                                }
+                                .accessibilityHint("打开棋子标注")
+                            }
+                        }
+                    }
+                }
             }
             .disabled(store.frame == nil)
             Section {
@@ -177,18 +224,16 @@ struct LabelerView: View {
                     .disabled(store.mark?.disposition == "skipped")
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            HStack {
-                Button { store.navigate(to: workspace.index - 1) } label: {
-                    Label("上一张", systemImage: "chevron.left").frame(minHeight: 44)
-                }.disabled(workspace.index == 0)
-                Spacer(minLength: 12)
-                Button { store.navigate(to: workspace.index + 1) } label: {
-                    Label("下一张", systemImage: "chevron.right").labelStyle(.titleAndIcon).frame(minHeight: 44)
-                }.disabled(workspace.index + 1 >= workspace.task.frames.count)
+        .toolbar {
+            ToolbarItem(placement: .bottomBar) {
+                Button("上一张", systemImage: "chevron.left") { store.navigate(to: workspace.index - 1) }
+                    .disabled(workspace.index == 0 || store.importing)
             }
-            .padding(.horizontal, 20)
-            .background(.bar)
+            ToolbarSpacer(.flexible, placement: .bottomBar)
+            ToolbarItem(placement: .bottomBar) {
+                Button("下一张", systemImage: "chevron.right") { store.navigate(to: workspace.index + 1) }
+                    .disabled(workspace.index + 1 >= workspace.task.frames.count || store.importing)
+            }
         }
     }
 
@@ -212,7 +257,7 @@ struct LabelerView: View {
             }
             Button("缩放查看原帧", systemImage: "arrow.up.left.and.arrow.down.right") { zoom = frame.image }
         } else if store.loading {
-            ProgressView("正在读取原帧…")
+            ProgressView(store.frameStage)
         } else if let error = store.frameIssue {
             Label(error, systemImage: "exclamationmark.triangle")
             Button("重试取帧") { store.refresh() }
@@ -237,19 +282,24 @@ struct LabelerView: View {
         }
     }
 
-    private enum ImportKind { case task, video }
+    private enum ImportKind: String, Identifiable {
+        case task, video
+        var id: String { rawValue }
+    }
 }
 
-struct ExportedTask: Transferable {
+struct TaskDocument: FileDocument {
+    static let readableContentTypes: [UTType] = [.json]
     var task: TaskFile
 
-    static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(exportedContentType: .json) { item in
-            let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let url = directory.appending(path: "frame-labels-v1.json")
-            try item.task.json().write(to: url, options: .atomic)
-            return SentTransferredFile(url)
-        }
+    init(task: TaskFile) { self.task = task }
+
+    init(configuration: ReadConfiguration) throws {
+        guard let data = configuration.file.regularFileContents else { throw LabelError("无法读取 JSON。") }
+        task = try JSONDecoder().decode(TaskFile.self, from: data).validated()
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: try task.json())
     }
 }

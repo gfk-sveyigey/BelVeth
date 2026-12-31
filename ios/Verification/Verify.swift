@@ -9,7 +9,7 @@ struct Verify {
     static func main() throws {
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let decoder = JSONDecoder()
-        for name in ["local-task.json", "authorized-bilibili-task.json"] {
+        for name in ["authorized-bilibili-task.json", "authorized-qitu-task.json"] {
             let original = try decoder.decode(TaskFile.self, from: Data(contentsOf: directory.appendingPathComponent(name))).validated()
             var edited = original
             let first = original.frames[0]
@@ -29,6 +29,42 @@ struct Verify {
             try require(imported.frames == original.frames, "Source, part, requested time or frame ID changed.")
             try require(imported.results?.count == 2, "Missing distinction between skipped and pending.")
 
+            try require(imported.results?[first.id]?.labels?.units == nil, "Scene-only v1 grew unit labels.")
+            var sparse = UnitLabels()
+            sparse[.board]["1,7"] = UnitMark(state: "known", champion_id: "DA_19_Ahri", patch: "19.2")
+            sparse[.bench]["3"] = UnitMark(state: "occupied_unknown")
+            sparse[.shop]["5"] = UnitMark(state: "hidden")
+            var v2 = edited
+            v2.schema_version = 2
+            v2.results?[first.id]?.labels?.units = sparse
+            let restored = try decoder.decode(TaskFile.self, from: v2.json()).validated()
+            try require(restored == v2, "Sparse annotations changed after round trip.")
+            try require(restored.results?[first.id]?.labels?.units?[.board]["1,6"] == nil,
+                        "Unmarked positions became truth.")
+            v2.results?[first.id]?.labels?.units?[.shop]["5"] = UnitMark(state: "empty")
+            v2.results?[first.id]?.labels?.units?[.bench]["3"] = nil
+            let corrected = try decoder.decode(TaskFile.self, from: v2.json()).validated()
+            try require(corrected == v2 && corrected.results?[first.id]?.labels?.units?.bench == nil,
+                        "Editing did not preserve empty versus unannotated.")
+            var wrongPosition = v2
+            wrongPosition.results?[first.id]?.labels?.units?[.shop]["6"] = UnitMark(state: "empty")
+            try require((try? wrongPosition.validated()) == nil, "An out-of-range shop slot was accepted.")
+
+            var library = WorkspaceLibrary(selected: "remove", workspaces: [
+                "remove": Workspace(task: edited, videos: ["x": .init(filename: "delete.mp4", displayName: "delete"),
+                                                           "y": .init(filename: "shared.mp4", displayName: "shared")]),
+                "keep": Workspace(task: original, videos: ["y": .init(filename: "shared.mp4", displayName: "shared")])
+            ])
+            try require(library.workspaces["remove"]!.hasUnexported, "New results not marked unexported.")
+            library.workspaces["remove"]!.lastExportedResults = edited.results
+            try require(!library.workspaces["remove"]!.hasUnexported, "Exported snapshot remains unexported.")
+            let unused = library.remove("remove")
+            let reloaded = try decoder.decode(WorkspaceLibrary.self, from: JSONEncoder().encode(library))
+            try require(unused == ["delete.mp4"] && reloaded.selected == "keep" && reloaded.workspaces.count == 1,
+                        "Delete changed another task or retained the deleted selection.")
+            _ = library.remove("keep")
+            try require(library.selected == nil && library.workspaces.isEmpty, "Deleting the last task did not clear selection.")
+
             var invalid = edited
             invalid.frames.append(first)
             try require((try? invalid.validated()) == nil, "Duplicate ID was accepted.")
@@ -38,7 +74,7 @@ struct Verify {
             invalid = edited
             invalid.results?[first.id]?.labels?.view = "invalid"
             try require((try? invalid.validated()) == nil, "Invalid label was accepted.")
-            print("\(name): imported, labeled, skipped, exported, reimported")
+            print("\(name): v1 scene-only import/export, v2 sparse unit edit/restore, task delete and cache isolation")
         }
     }
 }

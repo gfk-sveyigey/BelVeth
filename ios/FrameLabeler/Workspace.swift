@@ -1,22 +1,7 @@
 import AVFoundation
 import Foundation
+import CryptoKit
 import SwiftUI
-
-struct LocalVideo: Codable {
-    var filename: String
-    var displayName: String
-}
-
-struct Workspace: Codable {
-    var task: TaskFile
-    var index = 0
-    var videos = [String: LocalVideo]()
-}
-
-struct WorkspaceLibrary: Codable {
-    var selected: String?
-    var workspaces = [String: Workspace]()
-}
 
 @MainActor
 final class LabelStore: ObservableObject {
@@ -28,6 +13,7 @@ final class LabelStore: ObservableObject {
     @Published var issue: String?
     @Published var frameIssue: String?
     @Published var status: String?
+    @Published private(set) var frameStage = "正在读取原帧…"
 
     private let bili = Bilibili()
     private let directory = URL.applicationSupportDirectory.appending(path: "FrameLabeler", directoryHint: .isDirectory)
@@ -108,25 +94,81 @@ final class LabelStore: ObservableObject {
     }
 
     func importTask(_ url: URL) {
-        do {
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            try activate(JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: url)))
-        } catch {
-            issue = "无法导入任务。\(error.localizedDescription)"
+        guard !importing else { return }
+        importing = true
+        Task {
+            defer { importing = false }
+            do {
+                let task = try await Task.detached {
+                    try Self.readScoped(url) { local in
+                        try JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: local))
+                    }
+                }.value
+                try activate(task)
+            } catch {
+                issue = "无法导入任务。请核对 JSON 格式和文件权限后重试。\(error.localizedDescription)"
+            }
         }
     }
 
-    func loadExample() {
-        do {
-            guard let json = Bundle.main.url(forResource: "local-task", withExtension: "json"),
-                  let video = Bundle.main.url(forResource: "local-fixture", withExtension: "mp4") else {
-                throw LabelError("工程缺少样例文件。")
-            }
-            try activate(JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: json)))
-            if local == nil { attach(video) }
-        } catch {
-            issue = "无法打开本地样例。\(error.localizedDescription)"
+    private nonisolated static func readScoped<T>(_ url: URL, read: (URL) throws -> T) throws -> T {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        var coordinationError: NSError?
+        var result: Result<T, Error>?
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) {
+            local in result = Result { try read(local) }
+        }
+        if let coordinationError { throw coordinationError }
+        guard let result else { throw LabelError("文件供应商没有提供可读文件。") }
+        return try result.get()
+    }
+
+    private func remoteDirectory(_ id: String) -> URL {
+        let key = SHA256.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined()
+        return directory.appending(path: "remote-\(key)", directoryHint: .isDirectory)
+    }
+
+    func recordExport(_ task: TaskFile) {
+        guard var workspace = library.workspaces[task.task_id] else { return }
+        workspace.lastExportedResults = task.results
+        var changed = library
+        changed.workspaces[task.task_id] = workspace
+        do { try save(changed) }
+        catch { issue = "文件已导出，但无法写入本机导出记录。\(error.localizedDescription)" }
+    }
+
+    func removeTask(_ id: String) {
+        guard !importing, let removed = library.workspaces[id] else { return }
+        let wasSelected = library.selected == id
+        var changed = library
+        let unused = changed.remove(id)
+        do { try save(changed) }
+        catch {
+            issue = "无法删除任务。\(error.localizedDescription)"
+            return
+        }
+        if wasSelected {
+            online = false
+            refresh()
+        }
+        let legacyCIDs = Set(removed.task.frames.compactMap { $0.source.cid ?? removed.task.results?[$0.id]?.cid })
+        let remainingFrames = changed.workspaces.values.flatMap { workspace in
+            workspace.task.frames.map { ($0.source.bvid, $0.source.cid ?? workspace.task.results?[$0.id]?.cid) }
+        }
+        let legacyUnused = legacyCIDs.filter { cid in
+            !remainingFrames.contains { $0.0 != nil && ($0.1 == nil || $0.1 == cid) }
+        }
+        let safeLocalFiles = unused.filter {
+            let file = URL(fileURLWithPath: $0)
+            return $0 == file.lastPathComponent && UUID(uuidString: file.deletingPathExtension().lastPathComponent) != nil
+        }
+        let files = safeLocalFiles.map { directory.appending(path: $0) }
+            + legacyUnused.map { directory.appending(path: "video-\($0).mp4") }
+            + [remoteDirectory(id)]
+        for file in files where FileManager.default.fileExists(atPath: file.path) {
+            do { try FileManager.default.removeItem(at: file) }
+            catch { issue = "任务已删除，但部分缓存未能清理。\(error.localizedDescription)" }
         }
     }
 
@@ -159,9 +201,9 @@ final class LabelStore: ObservableObject {
             defer { importing = false }
             do {
                 try await Task.detached(priority: .userInitiated) {
-                    let scoped = source.startAccessingSecurityScopedResource()
-                    defer { if scoped { source.stopAccessingSecurityScopedResource() } }
-                    try FileManager.default.copyItem(at: source, to: target)
+                    try Self.readScoped(source) { local in
+                        try FileManager.default.copyItem(at: local, to: target)
+                    }
                     let tracks = try await AVURLAsset(url: target).loadTracks(withMediaType: .video)
                     guard tracks.count == 1 else { throw LabelError("文件需要一条主视频轨。") }
                 }.value
@@ -210,6 +252,7 @@ final class LabelStore: ObservableObject {
         if video == nil && (request.source.bvid == nil || !online) { return }
 
         loading = true
+        frameStage = video == nil ? "正在查询 B站分 P…" : "正在解码原帧…"
         renderTask = Task {
             defer { if token == renderToken { loading = false } }
             do {
@@ -224,9 +267,12 @@ final class LabelStore: ObservableObject {
                         throw LabelError("B站当前 CID 与任务记录不同。请核对分 P。")
                     }
                     cid = resolved
-                    path = directory.appending(path: "video-\(resolved).mp4")
+                    let cache = remoteDirectory(workspace.task.task_id)
+                    try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+                    path = cache.appending(path: "video-\(resolved).mp4")
                     try Task.checkCancellation()
                     if !FileManager.default.fileExists(atPath: path.path) {
+                        frameStage = "正在获取公开独立视频轨…"
                         let staging = directory.appending(path: UUID().uuidString + ".mp4")
                         defer { try? FileManager.default.removeItem(at: staging) }
                         try await bili.downloadVideo(bvid: bvid, cid: resolved, to: staging)
@@ -238,7 +284,10 @@ final class LabelStore: ObservableObject {
                 } else {
                     return
                 }
-                let decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid, videoOnly: video == nil)
+                frameStage = "正在解码原帧…"
+                let decoded: DecodedFrame
+                do { decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid, videoOnly: video == nil) }
+                catch { throw LabelError("视频解码失败：\(error.localizedDescription)") }
                 guard token == renderToken, !Task.isCancelled else { return }
                 if let previous = mark?.evidence {
                     let original = CMTime(value: previous.value, timescale: previous.timescale)
@@ -274,6 +323,7 @@ final class LabelStore: ObservableObject {
         var results = workspace.task.results ?? [:]
         results[request.id] = mark
         workspace.task.results = results
+        if mark.labels?.units != nil { workspace.task.schema_version = 2 }
         do {
             try save(workspace)
             status = mark.disposition == "skipped" ? "已保存跳过" : "已自动保存"

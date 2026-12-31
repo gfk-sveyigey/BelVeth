@@ -42,6 +42,75 @@ struct Labels: Codable, Equatable {
     var visibility = [String: String]()
     var overlays = [String]()
     var overlay_status = "unknown"
+    var units: UnitLabels?
+}
+
+enum UnitRegion: String, CaseIterable, Identifiable {
+    case board, bench, shop
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .board: "棋盘"
+        case .bench: "备战席"
+        case .shop: "商店"
+        }
+    }
+    var count: Int {
+        switch self {
+        case .board: 28
+        case .bench: 9
+        case .shop: 5
+        }
+    }
+    func title(at position: Int) -> String {
+        self == .board ? "第 \(position / 7 + 1) 行 · 第 \(position % 7 + 1) 列" : "第 \(position + 1) 槽"
+    }
+    func key(at position: Int) -> String {
+        self == .board ? "\(position / 7 + 1),\(position % 7 + 1)" : String(position + 1)
+    }
+}
+
+struct UnitMark: Codable, Equatable {
+    var state: String
+    var champion_id: String?
+    var patch: String?
+
+    var valid: Bool {
+        if state == "known" { return champion_id?.isEmpty == false && patch?.isEmpty == false }
+        return ["empty", "occupied_unknown", "hidden"].contains(state) && champion_id == nil && patch == nil
+    }
+}
+
+struct UnitLabels: Codable, Equatable {
+    var board: [String: UnitMark]?
+    var bench: [String: UnitMark]?
+    var shop: [String: UnitMark]?
+
+    subscript(region: UnitRegion) -> [String: UnitMark] {
+        get {
+            switch region {
+            case .board: board ?? [:]
+            case .bench: bench ?? [:]
+            case .shop: shop ?? [:]
+            }
+        }
+        set {
+            let marks = newValue.isEmpty ? nil : newValue
+            switch region {
+            case .board: board = marks
+            case .bench: bench = marks
+            case .shop: shop = marks
+            }
+        }
+    }
+
+    var isEmpty: Bool { UnitRegion.allCases.allSatisfy { self[$0].isEmpty } }
+    var valid: Bool {
+        UnitRegion.allCases.allSatisfy { region in
+            let keys = Set((0..<region.count).map { region.key(at: $0) })
+            return self[region].allSatisfy { keys.contains($0.key) && $0.value.valid }
+        }
+    }
 }
 
 struct Mark: Codable, Equatable {
@@ -58,9 +127,9 @@ struct TaskFile: Codable, Equatable {
     var results: [String: Mark]?
 
     func validated() throws -> Self {
-        guard schema_version == 1, !task_id.isEmpty, !frames.isEmpty,
+        guard [1, 2].contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
               Set(frames.map(\.id)).count == frames.count else {
-            throw LabelError("需要版本 1、任务 ID 和至少一个帧 ID 不重复的时间戳。")
+            throw LabelError("需要版本 1 或 2、任务 ID 和至少一个帧 ID 不重复的时间戳。")
         }
         var cids = [String: Int64]()
         for frame in frames {
@@ -97,7 +166,8 @@ struct TaskFile: Codable, Equatable {
                     throw LabelError("帧 \(id) 的实际时间或尺寸无效。")
                 }
             }
-            if let labels = mark.labels, !Choices.valid(labels) {
+            if let labels = mark.labels, !Choices.valid(labels) ||
+                (labels.units.map { schema_version != 2 || !$0.valid } ?? false) {
                 throw LabelError("帧 \(id) 包含未知标签代码。")
             }
         }
@@ -140,5 +210,33 @@ enum Choices {
             labels.overlays.allSatisfy { contains(overlays, $0) } &&
             labels.owners.allSatisfy { contains(regions, $0.key) && contains(owner, $0.value) } &&
             labels.visibility.allSatisfy { contains(regions, $0.key) && contains(visibility, $0.value) }
+    }
+}
+
+struct LocalVideo: Codable {
+    var filename: String
+    var displayName: String
+}
+
+struct Workspace: Codable {
+    var task: TaskFile
+    var index = 0
+    var lastExportedResults: [String: Mark]?
+    var hasUnexported: Bool {
+        let current = task.results ?? [:]
+        return !current.isEmpty && current != (lastExportedResults ?? [:])
+    }
+    var videos = [String: LocalVideo]()
+}
+
+struct WorkspaceLibrary: Codable {
+    var selected: String?
+    var workspaces = [String: Workspace]()
+
+    mutating func remove(_ id: String) -> Set<String> {
+        guard let removed = workspaces.removeValue(forKey: id) else { return [] }
+        if selected == id { selected = workspaces.keys.sorted().first }
+        let retained = Set(workspaces.values.flatMap { $0.videos.values.map(\.filename) })
+        return Set(removed.videos.values.map(\.filename)).subtracting(retained)
     }
 }

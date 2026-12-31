@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 struct NewTaskView: View {
     @Environment(\.dismiss) private var dismiss
@@ -148,5 +149,184 @@ struct ZoomableImage: UIViewRepresentable {
             let binding = parent.$magnification
             DispatchQueue.main.async { binding.wrappedValue = scrollView.zoomScale }
         }
+    }
+}
+
+struct DocumentPicker: UIViewControllerRepresentable {
+    let types: [UTType]
+    let completion: (URL?) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(completion: completion) }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let controller = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: false)
+        controller.delegate = context.coordinator
+        controller.allowsMultipleSelection = false
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let completion: (URL?) -> Void
+
+        init(completion: @escaping (URL?) -> Void) { self.completion = completion }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            completion(urls.first)
+        }
+
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { completion(nil) }
+    }
+}
+
+struct TaskListView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var store: LabelStore
+    @State private var deleting: String?
+
+    var body: some View {
+        List {
+            ForEach(store.library.workspaces.keys.sorted(), id: \.self) { id in
+                if let workspace = store.library.workspaces[id] {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Button {
+                            store.switchTo(id)
+                            if store.library.selected == id { dismiss() }
+                        } label: {
+                            VStack(alignment: .leading) {
+                                Text(workspace.task.frames.first?.source.title ?? id).font(.headline)
+                                Text(id).font(.footnote).foregroundStyle(.secondary)
+                                if store.library.selected == id {
+                                    Label("当前任务", systemImage: "checkmark")
+                                        .font(.footnote).foregroundStyle(.secondary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        }
+                        .buttonStyle(.plain)
+                        Button("删除任务", systemImage: "trash", role: .destructive) { deleting = id }
+                            .buttonStyle(.borderless)
+                            .frame(minHeight: 44)
+                            .accessibilityHint("先查看标注导出状态并确认删除")
+                    }
+                }
+            }
+        }
+        .overlay {
+            if store.library.workspaces.isEmpty {
+                ContentUnavailableView("没有任务", systemImage: "list.bullet")
+            }
+        }
+        .navigationTitle("任务列表")
+        .alert("删除此任务？", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+               presenting: deleting) { id in
+            Button("删除", role: .destructive) { store.removeTask(id) }
+            Button("取消", role: .cancel) {}
+        } message: { id in
+            let warning = store.library.workspaces[id]?.hasUnexported == true
+                ? "此任务有未导出的标注。删除后无法恢复。"
+                : "此任务没有未导出的标注。"
+            Text("\(warning) 将移除此任务与其本机缓存。")
+        }
+    }
+}
+
+struct UnitPosition: Identifiable {
+    let region: UnitRegion
+    let index: Int
+    let frameID: String
+    var key: String { region.key(at: index) }
+    var title: String { region.title(at: index) }
+    var id: String { "\(frameID)-\(region.rawValue)-\(key)" }
+}
+
+struct UnitRoster: Decodable {
+    struct Champion: Decodable, Identifiable {
+        let id: String
+        let name: String
+    }
+
+    let patch: String
+    let units: [Champion]
+
+    static let bundled: UnitRoster? = {
+        guard let url = Bundle.main.url(forResource: "roster-19.2", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(UnitRoster.self, from: data)
+    }()
+
+    static let statuses = [("empty", "明确为空"), ("occupied_unknown", "占用 · 身份未知"), ("hidden", "不可见")]
+
+    static func display(_ mark: UnitMark?) -> String {
+        guard let mark else { return "未标注" }
+        if mark.state == "known" {
+            if let roster = bundled, roster.patch == mark.patch,
+               let champion = roster.units.first(where: { $0.id == mark.champion_id }) {
+                return champion.name
+            }
+            return mark.champion_id ?? "身份未知"
+        }
+        return statuses.first { $0.0 == mark.state }?.1 ?? "未知"
+    }
+}
+
+struct UnitPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+    let position: UnitPosition
+    let current: UnitMark?
+    let choose: (UnitMark?) -> Void
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if search.isEmpty {
+                    Section("位置状态") {
+                        LabeledContent("当前标注", value: UnitRoster.display(current))
+                        ForEach(UnitRoster.statuses, id: \.0) { state, label in
+                            Button(label) { set(UnitMark(state: state)) }
+                        }
+                        if current != nil {
+                            Button("恢复为未标注", role: .destructive) { set(nil) }
+                        }
+                    }
+                }
+
+                if let roster = UnitRoster.bundled {
+                    Section("中文棋子名册 · 补丁 \(roster.patch)") {
+                        let matches = roster.units.filter {
+                            search.isEmpty || $0.name.localizedStandardContains(search) || $0.id.localizedStandardContains(search)
+                        }
+                        if matches.isEmpty { Text("未找到棋子").foregroundStyle(.secondary) }
+                        ForEach(matches) { champion in
+                            Button {
+                                set(UnitMark(state: "known", champion_id: champion.id, patch: roster.patch))
+                            } label: {
+                                VStack(alignment: .leading) {
+                                    Text(champion.name)
+                                    Text(champion.id).font(.footnote).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Section { Text("棋子名册不可用，仍可记录位置状态。") }
+                }
+            }
+            .searchable(text: $search, prompt: "搜索中文名或 ID")
+            .navigationTitle("\(position.region.title) · \(position.title)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func set(_ mark: UnitMark?) {
+        choose(mark)
+        dismiss()
     }
 }

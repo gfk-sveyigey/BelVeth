@@ -17,7 +17,8 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
     }()
 
     private static func videoHost(_ host: String) -> Bool {
-        host.hasSuffix(".bilivideo.com") || host.hasSuffix(".bilivideo.cn")
+        host.hasSuffix(".bilivideo.com") || host.hasSuffix(".bilivideo.cn") ||
+            host == "upos-hz-mirrorakam.akamaized.net"
     }
 
     private func valid(_ url: URL, allowsHost: (String) -> Bool) -> Bool {
@@ -47,11 +48,21 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
         return request
     }
 
-    private func check(_ response: URLResponse) throws {
-        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            throw LabelError("B站请求失败（HTTP \(status)）。请检查链接、访问权限，或导入授权视频。")
+    private func check(_ response: URLResponse, stage: String) throws {
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard status == 200 else {
+            throw LabelError("\(stage)失败（HTTP \(status)）。请核对公开访问权限，或导入授权视频。")
         }
+    }
+
+    private func networkFailure(_ error: Error, stage: String) -> Error {
+        if Task.isCancelled { return CancellationError() }
+        return LabelError("网络连接失败（\(stage)）：\(error.localizedDescription)")
+    }
+
+    private func metadata(_ request: URLRequest, stage: String) async throws -> (Data, URLResponse) {
+        do { return try await session.data(for: request) }
+        catch { throw networkFailure(error, stage: stage) }
     }
 
     func resolve(_ input: String, part override: Int?) async throws -> Clip {
@@ -61,8 +72,8 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
             throw LabelError("请输入 B站 HTTPS 视频链接、b23.tv 短链接或 BV 号。")
         }
         if url.host == "b23.tv" {
-            let (_, response) = try await session.data(for: request(url, method: "HEAD"))
-            try check(response)
+            let (_, response) = try await metadata(request(url, method: "HEAD"), stage: "B站短链接")
+            try check(response, stage: "B站短链接")
             guard let resolved = response.url else { throw LabelError("无法解析短链接。") }
             url = resolved
         }
@@ -95,6 +106,8 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
                 var mimeType: String?
                 var mime_type: String?
                 var codecs: String?
+                var backupUrl: [String]?
+                var backup_url: [String]?
                 var bandwidth: Int?
                 var height: Int?
             }
@@ -110,11 +123,14 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
         components.path = path
         components.queryItems = query
         guard let url = components.url else { throw LabelError("无法构造 B站请求。") }
-        let (data, response) = try await session.data(for: request(url))
-        try check(response)
-        let envelope = try JSONDecoder().decode(Envelope<Payload>.self, from: data)
+        let stage = path == "/x/web-interface/view" ? "B站 API · 分 P 信息" : "B站 API · 播放信息"
+        let (data, response) = try await metadata(request(url), stage: stage)
+        try check(response, stage: stage)
+        guard let envelope = try? JSONDecoder().decode(Envelope<Payload>.self, from: data) else {
+            throw LabelError("\(stage)响应格式不受支持。")
+        }
         guard envelope.code == 0, let payload = envelope.data else {
-            throw LabelError("B站未提供公开数据（代码 \(envelope.code)）。请核对权限或导入授权视频。")
+            throw LabelError("\(stage)未提供公开数据（代码 \(envelope.code)）。请核对权限或导入授权视频。")
         }
         return payload
     }
@@ -138,17 +154,49 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
         }.sorted {
             ($0.height ?? 0, $0.bandwidth ?? 0) > ($1.height ?? 0, $1.bandwidth ?? 0)
         } ?? []
-        let url = tracks.compactMap { URL(string: $0.baseUrl ?? $0.base_url ?? "") }
-            .first { valid($0, allowsHost: Self.videoHost) }
-        guard let url else { throw LabelError("该分 P 未提供可用的独立 AVC 视频轨。请导入授权视频。") }
-        let (temporary, response) = try await session.download(for: request(url))
-        defer { try? FileManager.default.removeItem(at: temporary) }
-        try check(response)
-        guard ["video/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
-            throw LabelError("服务器返回的内容不是预期的视频轨。")
+        var seen = Set<URL>()
+        let urls = tracks.flatMap { track in
+            let candidates = ([track.baseUrl ?? track.base_url ?? ""] + (track.backupUrl ?? track.backup_url ?? []))
+                .compactMap { URL(string: $0) }
+            // Prefer the provider's own CDN for each representation when both mirrors are public.
+            return candidates.filter { $0.host != "upos-hz-mirrorakam.akamaized.net" } +
+                candidates.filter { $0.host == "upos-hz-mirrorakam.akamaized.net" }
+        }.filter {
+            valid($0, allowsHost: Self.videoHost) && seen.insert($0).inserted
         }
-        try Task.checkCancellation()
-        try FileManager.default.moveItem(at: temporary, to: target)
+        guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
+        var lastError: Error = LabelError("独立视频轨不可用。")
+        for url in urls {
+            var download = request(url)
+            download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
+            let temporary: URL
+            let response: URLResponse
+            do { (temporary, response) = try await session.download(for: download) }
+            catch {
+                try Task.checkCancellation()
+                if let error = error as? URLError,
+                   [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+                    .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .appTransportSecurityRequiresSecureConnection].contains(error.code) {
+                    throw networkFailure(error, stage: "独立视频轨")
+                }
+                lastError = networkFailure(error, stage: "独立视频轨")
+                continue
+            }
+            defer { try? FileManager.default.removeItem(at: temporary) }
+            let status = (response as? HTTPURLResponse)?.statusCode
+            if status == 404 || (status.map { (500...599).contains($0) } ?? false) {
+                lastError = LabelError("视频轨下载失败（HTTP \(status ?? 0)）。")
+                continue
+            }
+            try check(response, stage: "独立视频轨下载")
+            guard ["video/mp4", "application/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
+                throw LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。")
+            }
+            try Task.checkCancellation()
+            try FileManager.default.moveItem(at: temporary, to: target)
+            return
+        }
+        throw lastError
     }
 }
 
