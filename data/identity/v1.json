@@ -788,6 +788,54 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 1212750,
       "evidence": "右侧两星艾克面板；对手前排最右无装备单位脚下有青色选中圈，鼠标停在其身上。裁图保留原画面鼠标，不含面板。"
+    },
+    {
+      "sample_id": "p2-843750-716",
+      "part": 2,
+      "pts_ms": 843750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        716,
+        100,
+        768,
+        154
+      ],
+      "hero_id": "DA_Pyke19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 843750,
+      "evidence": "843460ms 鼠标移向远端右后排；843750ms 光标下该单位脚下出现青圈，派克面板的绿、橙双装备与头顶顺序一致。开战横幅边缘遮挡，保留为部分可见。"
+    },
+    {
+      "sample_id": "p2-1196250-587",
+      "part": 2,
+      "pts_ms": 1196250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        587,
+        82,
+        633,
+        149
+      ],
+      "hero_id": "DA_Rakan19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 1196250,
+      "evidence": "洛面板和后排目标脚下青圈同帧，鼠标在该单位身上；前排两枚虽同装备却均无选中圈，因此不裁前排。背后及右侧单位局部重叠。"
     }
   ]
 }

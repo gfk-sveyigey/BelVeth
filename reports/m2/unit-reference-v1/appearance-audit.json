@@ -612,6 +612,36 @@
         "DA_Syndra19",
         "DA_Katarina19"
       ]
+    },
+    {
+      "sample": "p2-843750-716",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Pyke19",
+      "rank": 1,
+      "top5": [
+        "DA_Pyke19",
+        "DA_Varus19",
+        "DA_Locke19",
+        "DA_Thresh19",
+        "DA_Kennen19"
+      ]
+    },
+    {
+      "sample": "p2-1196250-587",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Rakan19",
+      "rank": 18,
+      "top5": [
+        "DA_Tristana19",
+        "DA_Seraphine19_Indie",
+        "DA_Gragas19",
+        "DA_Yuumi19",
+        "DA_Garen19"
+      ]
     }
   ]
 }

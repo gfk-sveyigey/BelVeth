@@ -508,5 +508,35 @@
       "DA_Zeri19"
     ],
     "rank": 3
+  },
+  {
+    "sample": "p2-843750-716",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Pyke19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Vi19",
+      "DA_Camille19",
+      "DA_Senna19",
+      "DA_DrMundo19"
+    ],
+    "rank": 6
+  },
+  {
+    "sample": "p2-1196250-587",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Rakan19",
+    "top5": [
+      "DA_Jhin19",
+      "DA_BaronNashor19",
+      "DA_Draven19",
+      "DA_Yorick19",
+      "DA_Malzahar19"
+    ],
+    "rank": 29
   }
 ]
