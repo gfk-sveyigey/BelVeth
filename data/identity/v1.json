@@ -1419,6 +1419,31 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 3198250,
       "evidence": "神超己方野怪回合结束后，场上左上无装棋子脚底青圈及光标与一星700/700凯南面板同屏；底边备战席分开。"
+    },
+    {
+      "sample_id": "d30-p8-880000-522",
+      "part": 8,
+      "match_key": "30P8D",
+      "pts_ms": 880000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-1",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        520,
+        205,
+        610,
+        350
+      ],
+      "hero_id": "DA_Katarina19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 880000,
+      "evidence": "30日P8己方棋盘，右侧实名面板读作卡特琳娜，棋盘中央选中圈及鼠标指向同一短发双刃单位，三名上阵单位分离可见。"
     }
   ]
 }

@@ -838,5 +838,20 @@
       "DA_Senna19"
     ],
     "rank": 38
+  },
+  {
+    "sample": "d30-p8-880000-522",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Katarina19",
+    "top5": [
+      "DA_Aurora19",
+      "DA_Lux19",
+      "DA_Shyvana19",
+      "DA_Lulu19",
+      "DA_Yunara19"
+    ],
+    "rank": 44
   }
 ]

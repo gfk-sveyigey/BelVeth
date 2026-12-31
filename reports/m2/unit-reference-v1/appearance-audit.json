@@ -942,6 +942,21 @@
         "DA_Varus19",
         "DA_Mel19"
       ]
+    },
+    {
+      "sample": "d30-p8-880000-522",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Katarina19",
+      "rank": 21,
+      "top5": [
+        "DA_Lulu19",
+        "DA_Yunara19",
+        "DA_Aurora19",
+        "DA_Yone19",
+        "DA_Gwen19"
+      ]
     }
   ]
 }
