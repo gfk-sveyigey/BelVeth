@@ -191,20 +191,38 @@ final class LabelStore: ObservableObject {
                 guard tracks.count == 1, playable else {
                     throw LabelError("副本需要一条系统可读的主视频轨。")
                 }
-                var changed = workspace
-                changed.videos[request.source.key] = LocalVideo(filename: target.lastPathComponent, displayName: source.lastPathComponent)
-                try save(changed)
+                let replacement = LocalVideo(filename: target.lastPathComponent, displayName: source.lastPathComponent)
+                try changeBinding(replacement, taskID: workspace.task.task_id, clipKey: request.source.key)
                 uncommitted = nil
-                if let replaced = workspace.videos[request.source.key],
-                   !library.workspaces.values.contains(where: { item in
-                       item.videos.values.contains { $0.filename == replaced.filename }
-                   }) {
-                    try? FileManager.default.removeItem(at: directory.appending(path: replaced.filename))
-                }
-                refresh()
             } catch {
                 if let uncommitted { try? FileManager.default.removeItem(at: uncommitted) }
                 issue = "无法导入视频副本。请确认文件已下载到设备、可正常播放且有足够空间，再重试。\(error.localizedDescription)"
+            }
+        }
+    }
+
+    func detach() {
+        guard !importing, local != nil, let workspace, let request else { return }
+        do {
+            try changeBinding(nil, taskID: workspace.task.task_id, clipKey: request.source.key)
+        } catch {
+            issue = "无法解绑本地视频。\(error.localizedDescription)"
+        }
+    }
+
+    private func changeBinding(_ video: LocalVideo?, taskID: String, clipKey: String) throws {
+        var changed = library
+        let unused = try changed.setVideo(video, taskID: taskID, clipKey: clipKey)
+        try save(changed)
+        // Cancel any older decode and clear its preview before releasing the previous copy.
+        online = false
+        refresh()
+        if let unused {
+            let file = URL(fileURLWithPath: unused)
+            if unused == file.lastPathComponent,
+               UUID(uuidString: file.deletingPathExtension().lastPathComponent) != nil {
+                do { try FileManager.default.removeItem(at: directory.appending(path: unused)) }
+                catch { issue = "绑定已更新，但旧视频副本未能清理。\(error.localizedDescription)" }
             }
         }
     }
@@ -281,9 +299,8 @@ final class LabelStore: ObservableObject {
                     let original = CMTime(value: previous.value, timescale: previous.timescale)
                     let current = CMTime(value: decoded.evidence.value, timescale: decoded.evidence.timescale)
                     guard CMTimeCompare(original, current) == 0,
-                          previous.width == decoded.evidence.width, previous.height == decoded.evidence.height,
-                          previous.pixel_sha256 == decoded.evidence.pixel_sha256 else {
-                        throw LabelError("当前帧的时间、画幅或像素与已保存证据不同。请核对原始片源。")
+                          previous.matchesPixelsAndSize(decoded.evidence) else {
+                        throw LabelError("当前副本的帧与已标注的时间、画幅或像素不符。原标签已保留，请换回对应原片后改标。")
                     }
                 }
                 frame = decoded

@@ -34,7 +34,7 @@ struct RedirectFailure: Error, Equatable {
         case .unavailable: summary = "没有可用的重定向目标"
         case .loop: summary = "重定向循环或超过跳转次数"
         }
-        return "HTTP \(status)，\(summary)（\(origin) → \(destination)）。"
+        return "HTTP \(status) · \(summary)\n来源主机 \(origin)\n目标主机 \(destination)"
     }
 }
 

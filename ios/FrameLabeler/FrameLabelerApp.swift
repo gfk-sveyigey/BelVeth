@@ -17,6 +17,7 @@ struct LabelerView: View {
     @State private var exporting = false
     @State private var exportTask: TaskFile?
     @State private var unitPosition: UnitPosition?
+    @State private var confirmingDetach = false
     @State private var creating = false
     @State private var zoom: UIImage?
 
@@ -118,6 +119,12 @@ struct LabelerView: View {
             .sheet(isPresented: $creating) { NewTaskView(store: store) }
             .fullScreenCover(isPresented: Binding(get: { zoom != nil }, set: { if !$0 { zoom = nil } })) {
                 if let zoom { ZoomScreen(image: zoom) }
+            }
+            .alert("解绑当前分 P 的本地视频？", isPresented: $confirmingDetach) {
+                Button("解绑", role: .destructive) { store.detach() }
+                Button("取消", role: .cancel) {}
+            } message: {
+                Text("任务和已有标签会保留。本机导入的视频副本将移除。")
             }
             .alert("操作未完成", isPresented: Binding(get: { store.issue != nil }, set: { if !$0 { store.issue = nil } })) {
                 Button("好", role: .cancel) { store.issue = nil }
@@ -265,10 +272,15 @@ struct LabelerView: View {
             ProgressView(store.frameStage)
         } else if let error = store.frameIssue {
             Label(error, systemImage: "exclamationmark.triangle")
+            Button("复制取帧诊断", systemImage: "doc.on.doc") {
+                UIPasteboard.general.string = error
+            }
             Button("重试取帧") { store.refresh() }
         }
         if let local = store.local {
-            LabeledContent("本地视频", value: local.displayName)
+            LabeledContent("本地视频 · P\(request.source.part)", value: local.displayName)
+            Button("换绑本地视频", systemImage: "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
+            Button("解绑本地视频", systemImage: "link.badge.minus", role: .destructive) { confirmingDetach = true }
         } else if store.canAttach {
             Button("绑定本地视频", systemImage: "folder") { fileType = .video }
                 .accessibilityHint("导入对应来源及分 P 的完整授权视频副本")

@@ -30,6 +30,10 @@ struct Evidence: Codable, Equatable {
     var height: Int
     var pixel_sha256: String
     var pts_ms: Double { Double(value) * 1000 / Double(timescale) }
+
+    func matchesPixelsAndSize(_ other: Evidence) -> Bool {
+        width == other.width && height == other.height && pixel_sha256 == other.pixel_sha256
+    }
 }
 
 struct Labels: Codable, Equatable {
@@ -238,6 +242,20 @@ struct Workspace: Codable {
 struct WorkspaceLibrary: Codable {
     var selected: String?
     var workspaces = [String: Workspace]()
+
+    mutating func setVideo(_ replacement: LocalVideo?, taskID: String, clipKey: String) throws -> String? {
+        guard var workspace = workspaces[taskID],
+              workspace.task.frames.contains(where: { $0.source.key == clipKey }) else {
+            throw LabelError("当前任务已没有这个分 P。")
+        }
+        let previous = workspace.videos[clipKey]
+        workspace.videos[clipKey] = replacement
+        workspaces[taskID] = workspace
+        guard let previous, !workspaces.values.contains(where: { item in
+            item.videos.values.contains { $0.filename == previous.filename }
+        }) else { return nil }
+        return previous.filename
+    }
 
     mutating func remove(_ id: String) -> Set<String> {
         guard let removed = workspaces.removeValue(forKey: id) else { return [] }

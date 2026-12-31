@@ -35,13 +35,21 @@ final class Bilibili {
             default: detail = "请求失败"
             }
             let host = response.url?.host ?? "未知站点"
+            if (300...399).contains(status), let http = response as? HTTPURLResponse {
+                let location = http.value(forHTTPHeaderField: "Location")
+                let target = location.flatMap { URL(string: $0, relativeTo: http.url)?.absoluteURL.host }
+                let failure = RedirectFailure(reason: target == nil ? .unavailable : .untrusted,
+                                              status: status, origin: host, destination: target ?? "无目标")
+                throw LabelError("\(stage) · \(failure.message)")
+            }
             throw LabelError("\(stage) · \(detail)（HTTP \(status)，\(host)）。请核对公开访问权限，或导入授权视频。")
         }
     }
 
     private func networkFailure(_ error: Error, stage: String) -> Error {
         if Task.isCancelled { return CancellationError() }
-        return LabelError("网络连接失败（\(stage)）：\(error.localizedDescription)")
+        let code = (error as NSError).code
+        return LabelError("网络连接失败（\(stage)，错误代码 \(code)）。请检查网络后重试。")
     }
 
     private func metadata(_ request: URLRequest, stage: String) async throws -> (Data, URLResponse) {

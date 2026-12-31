@@ -34,6 +34,10 @@ enum VerifyRedirects {
             ("https://upos-sz-mirrorcosov.bilivideo.com/verify", .access),
             ("http://upos-sz-mirrorcosov.bilivideo.com/track.m4s", .untrusted),
             ("https://another.akamaized.net/track.m4s", .untrusted),
+            ("https://upos-hz-mirrorakam.akamaized.net.example.org/track.m4s?token=hidden", .untrusted),
+            ("https://bilivideo.com.example.org/track.m4s", .untrusted),
+            ("https://fakebilivideo.com/track.m4s", .untrusted),
+            ("https://upos-sz-mirrorcosov.bilivideo.com:444/track.m4s", .untrusted),
             ("https://person:secret@upos-sz-mirrorcosov.bilivideo.com/track.m4s", .untrusted)
         ]
         for (target, reason) in rejections {
@@ -45,6 +49,17 @@ enum VerifyRedirects {
                                policy.failure?.message.contains("secret") == false,
                                "Redirect report exposed query or credentials.")
         }
+        let unknown = BilibiliRedirects(request)
+        _ = unknown.redirected(from: response, proposed: URL(string: "https://invalid.example/track.m4s?token=hidden"))
+        let diagnostic = unknown.failure?.message ?? ""
+        try Verify.require(diagnostic.contains("HTTP 302") && diagnostic.contains(primary.host!) &&
+                           diagnostic.contains("invalid.example") && !diagnostic.contains("track.m4s"),
+                           "Diagnostic omitted hosts/status or disclosed a signed path.")
+        let reverseResponse = HTTPURLResponse(url: mirror, statusCode: 302, httpVersion: "HTTP/1.1",
+                                              headerFields: ["Location": primary.absoluteString])!
+        let reverse = BilibiliRedirects(URLRequest(url: mirror))
+        try Verify.require(reverse.redirected(from: reverseResponse, proposed: primary)?.url == primary,
+                           "Confirmed CDN cross-domain redirect did not work in reverse.")
         let missing = BilibiliRedirects(request)
         try Verify.require(missing.redirected(from: response, proposed: nil) == nil &&
                            missing.failure?.canTryBackup == true, "Missing location blocked backup.")
