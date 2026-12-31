@@ -747,6 +747,96 @@
         "DA_Leona19",
         "DA_Olaf19"
       ]
+    },
+    {
+      "sample": "d29-p1-1828000-804",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Evelynn19",
+      "rank": 2,
+      "top5": [
+        "DA_Kayle19",
+        "DA_Evelynn19",
+        "DA_Yorick19",
+        "DA_Olaf19",
+        "DA_Mordekaiser19"
+      ]
+    },
+    {
+      "sample": "d29-p2-2254750-616",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Lucian19",
+      "rank": 75,
+      "top5": [
+        "DA_Lulu19",
+        "DA_Yorick19",
+        "DA_Mel19",
+        "DA_Mordekaiser19",
+        "DA_Olaf19"
+      ]
+    },
+    {
+      "sample": "d29-p2-2276000-693",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Yuumi19",
+      "rank": 40,
+      "top5": [
+        "DA_Qiyana19",
+        "DA_Tibbers19",
+        "DA_Kayn19",
+        "DA_Evelynn19",
+        "DA_Draven19"
+      ]
+    },
+    {
+      "sample": "d29-p2-3254000-697",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Kennen19",
+      "rank": 3,
+      "top5": [
+        "DA_Rell19",
+        "DA_Amumu19",
+        "DA_Kennen19",
+        "DA_Sona19",
+        "DA_Mel19"
+      ]
+    },
+    {
+      "sample": "p4-463250-381",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Zeri19",
+      "rank": 26,
+      "top5": [
+        "DA_Lulu19",
+        "DA_Qiyana19",
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_Varus19"
+      ]
+    },
+    {
+      "sample": "p4-3090250-429",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Mordekaiser19",
+      "rank": 9,
+      "top5": [
+        "DA_Rell19",
+        "DA_Yorick19",
+        "DA_19_Ahri",
+        "DA_Nidalee19",
+        "DA_Senna19"
+      ]
     }
   ]
 }

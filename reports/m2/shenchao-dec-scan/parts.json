@@ -1,0 +1,172 @@
+[
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 1,
+    "cid": 44883182124,
+    "duration_s": 3601,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 9,
+    "unverified_boxes": 8310
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 2,
+    "cid": 44884887527,
+    "duration_s": 3602,
+    "preview_tiles": 581,
+    "panel_candidate_tiles": 25,
+    "unverified_boxes": 8973
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 3,
+    "cid": 44886593177,
+    "duration_s": 3603,
+    "preview_tiles": 579,
+    "panel_candidate_tiles": 8,
+    "unverified_boxes": 5139
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 4,
+    "cid": 44888361131,
+    "duration_s": 3602,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 13,
+    "unverified_boxes": 5157
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 5,
+    "cid": 44890130229,
+    "duration_s": 3601,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 10,
+    "unverified_boxes": 6060
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 6,
+    "cid": 44891900080,
+    "duration_s": 3602,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 10,
+    "unverified_boxes": 5162
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 7,
+    "cid": 44893602369,
+    "duration_s": 3604,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 9,
+    "unverified_boxes": 8986
+  },
+  {
+    "day": 29,
+    "bvid": "BV1Gh2KzuEWq",
+    "page": 8,
+    "cid": 44894322919,
+    "duration_s": 1488,
+    "preview_tiles": 240,
+    "panel_candidate_tiles": 2,
+    "unverified_boxes": 4427
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 1,
+    "cid": 44911495424,
+    "duration_s": 3602,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 13,
+    "unverified_boxes": 5107
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 2,
+    "cid": 44913197078,
+    "duration_s": 3604,
+    "preview_tiles": 579,
+    "panel_candidate_tiles": 5,
+    "unverified_boxes": 3607
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 3,
+    "cid": 44914967461,
+    "duration_s": 3602,
+    "preview_tiles": 580,
+    "panel_candidate_tiles": 12,
+    "unverified_boxes": 3158
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 4,
+    "cid": 44916738375,
+    "duration_s": 3604,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 11,
+    "unverified_boxes": 6185
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 5,
+    "cid": 44918440199,
+    "duration_s": 3602,
+    "preview_tiles": 579,
+    "panel_candidate_tiles": 11,
+    "unverified_boxes": 9216
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 6,
+    "cid": 44920143946,
+    "duration_s": 3604,
+    "preview_tiles": 578,
+    "panel_candidate_tiles": 13,
+    "unverified_boxes": 11856
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 7,
+    "cid": 44921785194,
+    "duration_s": 3602,
+    "preview_tiles": 579,
+    "panel_candidate_tiles": 9,
+    "unverified_boxes": 10477
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 8,
+    "cid": 44923488000,
+    "duration_s": 3604,
+    "preview_tiles": 579,
+    "panel_candidate_tiles": 7,
+    "unverified_boxes": 9897
+  },
+  {
+    "day": 30,
+    "bvid": "BV1xK2kzwE2a",
+    "page": 9,
+    "cid": 44924014315,
+    "duration_s": 1211,
+    "preview_tiles": 196,
+    "panel_candidate_tiles": 2,
+    "unverified_boxes": 4284
+  }
+]

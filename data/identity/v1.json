@@ -31,6 +31,39 @@
       "cid": 44913197078,
       "split": "holdout",
       "basis": "P2 1212750ms 为 6-6，1398250ms 已重新开始 1-2；后段 2-5、3-4 单独成局，不沿用 P2 前段局号。"
+    },
+    "29A": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-29A",
+      "cid": 44883182124,
+      "split": "train",
+      "basis": "29日OB开发组；不作为30日独立留出。视角相对被跟随玩家。"
+    },
+    "29B": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-29B",
+      "cid": 44884887527,
+      "split": "train",
+      "basis": "29日OB开发组；不作为30日独立留出。视角相对被跟随玩家。"
+    },
+    "29C": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-29C",
+      "cid": 44884887527,
+      "split": "train",
+      "basis": "29日OB开发组；不作为30日独立留出。视角相对被跟随玩家。"
+    },
+    "4A": {
+      "cid": 44916738375,
+      "match_id": "BV1xK2kzwE2a-P4-4A",
+      "split": "holdout",
+      "basis": "P4早段为C组、晚段直播为D组；全P保守留出，不将分组数当独立场数。"
+    },
+    "4B": {
+      "cid": 44916738375,
+      "match_id": "BV1xK2kzwE2a-P4-4B",
+      "split": "holdout",
+      "basis": "P4早段为C组、晚段直播为D组；全P保守留出，不将分组数当独立场数。"
     }
   },
   "samples": [
@@ -1016,6 +1049,156 @@
       "evidence_kind": "panel_unique_items",
       "evidence_pts_ms": 3385250,
       "evidence": "侦察阿陈时光标在前排左侧持桶单位身上。古拉加斯面板三星且三件装备图标与该单位头顶图标逐一吻合。"
+    },
+    {
+      "sample_id": "d29-p1-1828000-804",
+      "part": 1,
+      "match_key": "29A",
+      "pts_ms": 1828000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-2",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        804,
+        150,
+        849,
+        214
+      ],
+      "hero_id": "DA_Evelynn19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 1828000,
+      "evidence": "OB侦察，伊芙琳三星面板的三件装备图标与靠右、古拉加斯身后的红衣单位三枚图标顺序相同，脚下青圈；与邻人部分重叠。"
+    },
+    {
+      "sample_id": "d29-p2-2254750-616",
+      "part": 2,
+      "match_key": "29B",
+      "pts_ms": 2254750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-6",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        616,
+        399,
+        675,
+        465
+      ],
+      "hero_id": "DA_Lucian19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 2254750,
+      "evidence": "OB所跟玩家弃徒的己方战斗画面，后排无装备持枪单位脚下青圈，卢锡安面板两星无装备。"
+    },
+    {
+      "sample_id": "d29-p2-2276000-693",
+      "part": 2,
+      "match_key": "29B",
+      "pts_ms": 2276000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-7",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        693,
+        400,
+        756,
+        450
+      ],
+      "hero_id": "DA_Yuumi19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 2271250,
+      "evidence": "回合切换时读取悠米的双装备面板；单位回到棋盘后，后排仅此猫形单位携带相同顺序的徽记、斗篷图标。面板打开当帧未当作场上图。"
+    },
+    {
+      "sample_id": "d29-p2-3254000-697",
+      "part": 2,
+      "match_key": "29C",
+      "pts_ms": 3254000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        697,
+        209,
+        739,
+        259
+      ],
+      "hero_id": "DA_Kennen19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 3254000,
+      "evidence": "OB所跟玩家侦察一歪，凯南面板二星无装，前排三枚中左侧小型单位脚下青圈，保留负例比较。"
+    },
+    {
+      "sample_id": "p4-463250-381",
+      "part": 4,
+      "match_key": "4A",
+      "pts_ms": 463250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        381,
+        79,
+        432,
+        142
+      ],
+      "hero_id": "DA_Zeri19",
+      "visibility": "partial",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 463250,
+      "evidence": "后排左端单位脚下亮格，鼠标指向该单位；泽丽面板三件装备顺序与其头顶一致，不用前一帧史密奇的面板标此单位。"
+    },
+    {
+      "sample_id": "p4-3090250-429",
+      "part": 4,
+      "match_key": "4B",
+      "pts_ms": 3090250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-5",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        429,
+        75,
+        498,
+        153
+      ],
+      "hero_id": "DA_Mordekaiser19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 3090250,
+      "evidence": "面板的橙刃、紫甲、白色时钟三枚图标与后排左部重甲单位头顶图标及顺序吻合；前排左侧虽也持巨武器但装备不同。"
     }
   ]
 }

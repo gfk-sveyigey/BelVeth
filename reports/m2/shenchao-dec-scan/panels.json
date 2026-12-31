@@ -1,0 +1,797 @@
+[
+  {
+    "part": "29-01",
+    "inspected_tiles": 578,
+    "last_seek_s": 3597,
+    "panel_candidates": [
+      {
+        "tile": 242,
+        "seek_s": 1504
+      },
+      {
+        "tile": 293,
+        "seek_s": 1822
+      },
+      {
+        "tile": 294,
+        "seek_s": 1829
+      },
+      {
+        "tile": 295,
+        "seek_s": 1834
+      },
+      {
+        "tile": 329,
+        "seek_s": 2047
+      },
+      {
+        "tile": 330,
+        "seek_s": 2054
+      },
+      {
+        "tile": 331,
+        "seek_s": 2059
+      },
+      {
+        "tile": 337,
+        "seek_s": 2097
+      },
+      {
+        "tile": 463,
+        "seek_s": 2884
+      }
+    ]
+  },
+  {
+    "part": "29-02",
+    "inspected_tiles": 581,
+    "last_seek_s": 3599,
+    "panel_candidates": [
+      {
+        "tile": 69,
+        "seek_s": 425
+      },
+      {
+        "tile": 98,
+        "seek_s": 605
+      },
+      {
+        "tile": 149,
+        "seek_s": 924
+      },
+      {
+        "tile": 150,
+        "seek_s": 930
+      },
+      {
+        "tile": 151,
+        "seek_s": 937
+      },
+      {
+        "tile": 234,
+        "seek_s": 1451
+      },
+      {
+        "tile": 248,
+        "seek_s": 1537
+      },
+      {
+        "tile": 249,
+        "seek_s": 1542
+      },
+      {
+        "tile": 250,
+        "seek_s": 1550
+      },
+      {
+        "tile": 251,
+        "seek_s": 1555
+      },
+      {
+        "tile": 252,
+        "seek_s": 1562
+      },
+      {
+        "tile": 267,
+        "seek_s": 1655
+      },
+      {
+        "tile": 305,
+        "seek_s": 1891
+      },
+      {
+        "tile": 346,
+        "seek_s": 2147
+      },
+      {
+        "tile": 347,
+        "seek_s": 2154
+      },
+      {
+        "tile": 361,
+        "seek_s": 2241
+      },
+      {
+        "tile": 365,
+        "seek_s": 2266
+      },
+      {
+        "tile": 423,
+        "seek_s": 2626
+      },
+      {
+        "tile": 457,
+        "seek_s": 2838
+      },
+      {
+        "tile": 458,
+        "seek_s": 2845
+      },
+      {
+        "tile": 459,
+        "seek_s": 2851
+      },
+      {
+        "tile": 464,
+        "seek_s": 2883
+      },
+      {
+        "tile": 523,
+        "seek_s": 3249
+      },
+      {
+        "tile": 530,
+        "seek_s": 3291
+      },
+      {
+        "tile": 572,
+        "seek_s": 3550
+      }
+    ]
+  },
+  {
+    "part": "29-03",
+    "inspected_tiles": 579,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 31,
+        "seek_s": 187
+      },
+      {
+        "tile": 66,
+        "seek_s": 404
+      },
+      {
+        "tile": 67,
+        "seek_s": 411
+      },
+      {
+        "tile": 68,
+        "seek_s": 416
+      },
+      {
+        "tile": 69,
+        "seek_s": 423
+      },
+      {
+        "tile": 105,
+        "seek_s": 645
+      },
+      {
+        "tile": 154,
+        "seek_s": 953
+      },
+      {
+        "tile": 191,
+        "seek_s": 1181
+      }
+    ]
+  },
+  {
+    "part": "29-04",
+    "inspected_tiles": 578,
+    "last_seek_s": 3599,
+    "panel_candidates": [
+      {
+        "tile": 141,
+        "seek_s": 872
+      },
+      {
+        "tile": 201,
+        "seek_s": 1252
+      },
+      {
+        "tile": 255,
+        "seek_s": 1589
+      },
+      {
+        "tile": 278,
+        "seek_s": 1732
+      },
+      {
+        "tile": 288,
+        "seek_s": 1795
+      },
+      {
+        "tile": 362,
+        "seek_s": 2254
+      },
+      {
+        "tile": 372,
+        "seek_s": 2317
+      },
+      {
+        "tile": 413,
+        "seek_s": 2574
+      },
+      {
+        "tile": 473,
+        "seek_s": 2949
+      },
+      {
+        "tile": 480,
+        "seek_s": 2994
+      },
+      {
+        "tile": 491,
+        "seek_s": 3061
+      },
+      {
+        "tile": 542,
+        "seek_s": 3381
+      },
+      {
+        "tile": 573,
+        "seek_s": 3574
+      }
+    ]
+  },
+  {
+    "part": "29-05",
+    "inspected_tiles": 578,
+    "last_seek_s": 3596,
+    "panel_candidates": [
+      {
+        "tile": 19,
+        "seek_s": 112
+      },
+      {
+        "tile": 73,
+        "seek_s": 450
+      },
+      {
+        "tile": 289,
+        "seek_s": 1797
+      },
+      {
+        "tile": 298,
+        "seek_s": 1854
+      },
+      {
+        "tile": 309,
+        "seek_s": 1922
+      },
+      {
+        "tile": 311,
+        "seek_s": 1934
+      },
+      {
+        "tile": 349,
+        "seek_s": 2172
+      },
+      {
+        "tile": 362,
+        "seek_s": 2254
+      },
+      {
+        "tile": 386,
+        "seek_s": 2401
+      },
+      {
+        "tile": 518,
+        "seek_s": 3226
+      }
+    ]
+  },
+  {
+    "part": "29-06",
+    "inspected_tiles": 578,
+    "last_seek_s": 3600,
+    "panel_candidates": [
+      {
+        "tile": 34,
+        "seek_s": 205
+      },
+      {
+        "tile": 36,
+        "seek_s": 217
+      },
+      {
+        "tile": 105,
+        "seek_s": 650
+      },
+      {
+        "tile": 142,
+        "seek_s": 880
+      },
+      {
+        "tile": 291,
+        "seek_s": 1812
+      },
+      {
+        "tile": 363,
+        "seek_s": 2262
+      },
+      {
+        "tile": 468,
+        "seek_s": 2917
+      },
+      {
+        "tile": 485,
+        "seek_s": 3025
+      },
+      {
+        "tile": 530,
+        "seek_s": 3305
+      },
+      {
+        "tile": 533,
+        "seek_s": 3325
+      }
+    ]
+  },
+  {
+    "part": "29-07",
+    "inspected_tiles": 578,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 12,
+        "seek_s": 69
+      },
+      {
+        "tile": 21,
+        "seek_s": 123
+      },
+      {
+        "tile": 29,
+        "seek_s": 173
+      },
+      {
+        "tile": 44,
+        "seek_s": 266
+      },
+      {
+        "tile": 75,
+        "seek_s": 458
+      },
+      {
+        "tile": 196,
+        "seek_s": 1215
+      },
+      {
+        "tile": 340,
+        "seek_s": 2115
+      },
+      {
+        "tile": 497,
+        "seek_s": 3095
+      },
+      {
+        "tile": 576,
+        "seek_s": 3590
+      }
+    ]
+  },
+  {
+    "part": "29-08",
+    "inspected_tiles": 240,
+    "last_seek_s": 1483,
+    "panel_candidates": [
+      {
+        "tile": 43,
+        "seek_s": 262
+      },
+      {
+        "tile": 143,
+        "seek_s": 883
+      }
+    ]
+  },
+  {
+    "part": "30-01",
+    "inspected_tiles": 578,
+    "last_seek_s": 3596,
+    "panel_candidates": [
+      {
+        "tile": 88,
+        "seek_s": 544
+      },
+      {
+        "tile": 190,
+        "seek_s": 1182
+      },
+      {
+        "tile": 228,
+        "seek_s": 1417
+      },
+      {
+        "tile": 260,
+        "seek_s": 1617
+      },
+      {
+        "tile": 315,
+        "seek_s": 1962
+      },
+      {
+        "tile": 334,
+        "seek_s": 2080
+      },
+      {
+        "tile": 362,
+        "seek_s": 2255
+      },
+      {
+        "tile": 383,
+        "seek_s": 2387
+      },
+      {
+        "tile": 435,
+        "seek_s": 2712
+      },
+      {
+        "tile": 467,
+        "seek_s": 2912
+      },
+      {
+        "tile": 471,
+        "seek_s": 2937
+      },
+      {
+        "tile": 479,
+        "seek_s": 2987
+      },
+      {
+        "tile": 542,
+        "seek_s": 3379
+      }
+    ]
+  },
+  {
+    "part": "30-02",
+    "inspected_tiles": 579,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 137,
+        "seek_s": 845
+      },
+      {
+        "tile": 192,
+        "seek_s": 1187
+      },
+      {
+        "tile": 237,
+        "seek_s": 1466
+      },
+      {
+        "tile": 267,
+        "seek_s": 1654
+      },
+      {
+        "tile": 340,
+        "seek_s": 2108
+      }
+    ]
+  },
+  {
+    "part": "30-03",
+    "inspected_tiles": 580,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 14,
+        "seek_s": 79
+      },
+      {
+        "tile": 20,
+        "seek_s": 116
+      },
+      {
+        "tile": 58,
+        "seek_s": 354
+      },
+      {
+        "tile": 202,
+        "seek_s": 1251
+      },
+      {
+        "tile": 280,
+        "seek_s": 1737
+      },
+      {
+        "tile": 341,
+        "seek_s": 2117
+      },
+      {
+        "tile": 407,
+        "seek_s": 2526
+      },
+      {
+        "tile": 433,
+        "seek_s": 2688
+      },
+      {
+        "tile": 450,
+        "seek_s": 2795
+      },
+      {
+        "tile": 461,
+        "seek_s": 2863
+      },
+      {
+        "tile": 466,
+        "seek_s": 2895
+      },
+      {
+        "tile": 534,
+        "seek_s": 3313
+      }
+    ]
+  },
+  {
+    "part": "30-04",
+    "inspected_tiles": 578,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 41,
+        "seek_s": 250
+      },
+      {
+        "tile": 74,
+        "seek_s": 457
+      },
+      {
+        "tile": 338,
+        "seek_s": 2104
+      },
+      {
+        "tile": 356,
+        "seek_s": 2216
+      },
+      {
+        "tile": 357,
+        "seek_s": 2223
+      },
+      {
+        "tile": 374,
+        "seek_s": 2329
+      },
+      {
+        "tile": 490,
+        "seek_s": 3053
+      },
+      {
+        "tile": 495,
+        "seek_s": 3083
+      },
+      {
+        "tile": 499,
+        "seek_s": 3108
+      },
+      {
+        "tile": 514,
+        "seek_s": 3203
+      },
+      {
+        "tile": 557,
+        "seek_s": 3470
+      }
+    ]
+  },
+  {
+    "part": "30-05",
+    "inspected_tiles": 579,
+    "last_seek_s": 3595,
+    "panel_candidates": [
+      {
+        "tile": 69,
+        "seek_s": 422
+      },
+      {
+        "tile": 84,
+        "seek_s": 516
+      },
+      {
+        "tile": 136,
+        "seek_s": 837
+      },
+      {
+        "tile": 190,
+        "seek_s": 1175
+      },
+      {
+        "tile": 271,
+        "seek_s": 1680
+      },
+      {
+        "tile": 407,
+        "seek_s": 2530
+      },
+      {
+        "tile": 459,
+        "seek_s": 2851
+      },
+      {
+        "tile": 488,
+        "seek_s": 3033
+      },
+      {
+        "tile": 490,
+        "seek_s": 3045
+      },
+      {
+        "tile": 515,
+        "seek_s": 3201
+      },
+      {
+        "tile": 548,
+        "seek_s": 3408
+      }
+    ]
+  },
+  {
+    "part": "30-06",
+    "inspected_tiles": 578,
+    "last_seek_s": 3600,
+    "panel_candidates": [
+      {
+        "tile": 54,
+        "seek_s": 332
+      },
+      {
+        "tile": 71,
+        "seek_s": 437
+      },
+      {
+        "tile": 101,
+        "seek_s": 625
+      },
+      {
+        "tile": 102,
+        "seek_s": 632
+      },
+      {
+        "tile": 103,
+        "seek_s": 637
+      },
+      {
+        "tile": 107,
+        "seek_s": 662
+      },
+      {
+        "tile": 224,
+        "seek_s": 1394
+      },
+      {
+        "tile": 364,
+        "seek_s": 2269
+      },
+      {
+        "tile": 397,
+        "seek_s": 2475
+      },
+      {
+        "tile": 398,
+        "seek_s": 2482
+      },
+      {
+        "tile": 476,
+        "seek_s": 2969
+      },
+      {
+        "tile": 545,
+        "seek_s": 3400
+      },
+      {
+        "tile": 546,
+        "seek_s": 3407
+      }
+    ]
+  },
+  {
+    "part": "30-07",
+    "inspected_tiles": 579,
+    "last_seek_s": 3600,
+    "panel_candidates": [
+      {
+        "tile": 31,
+        "seek_s": 185
+      },
+      {
+        "tile": 36,
+        "seek_s": 216
+      },
+      {
+        "tile": 55,
+        "seek_s": 334
+      },
+      {
+        "tile": 93,
+        "seek_s": 572
+      },
+      {
+        "tile": 103,
+        "seek_s": 634
+      },
+      {
+        "tile": 228,
+        "seek_s": 1413
+      },
+      {
+        "tile": 437,
+        "seek_s": 2720
+      },
+      {
+        "tile": 481,
+        "seek_s": 2995
+      },
+      {
+        "tile": 539,
+        "seek_s": 3355
+      }
+    ]
+  },
+  {
+    "part": "30-08",
+    "inspected_tiles": 579,
+    "last_seek_s": 3600,
+    "panel_candidates": [
+      {
+        "tile": 81,
+        "seek_s": 500
+      },
+      {
+        "tile": 141,
+        "seek_s": 875
+      },
+      {
+        "tile": 142,
+        "seek_s": 882
+      },
+      {
+        "tile": 387,
+        "seek_s": 2412
+      },
+      {
+        "tile": 513,
+        "seek_s": 3195
+      },
+      {
+        "tile": 541,
+        "seek_s": 3369
+      },
+      {
+        "tile": 573,
+        "seek_s": 3569
+      }
+    ]
+  },
+  {
+    "part": "30-09",
+    "inspected_tiles": 196,
+    "last_seek_s": 1209,
+    "panel_candidates": [
+      {
+        "tile": 19,
+        "seek_s": 112
+      },
+      {
+        "tile": 163,
+        "seek_s": 1009
+      }
+    ]
+  }
+]

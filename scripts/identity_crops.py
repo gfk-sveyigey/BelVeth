@@ -10,9 +10,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def export(source, part, origin_ms, start_ms, end_ms, width):
+def export(source, part, origin_ms, start_ms, end_ms, width, bvid=None):
     manifest = json.loads((ROOT / 'data/identity/v1.json').read_text())
     rows = [r for r in manifest['samples'] if r['part'] == part and
+            manifest['matches'][r.get('match_key', str(part))].get('bvid', manifest['bvid']) == (bvid or manifest['bvid']) and
             r['frame_size'][0] == width and start_ms <= r['pts_ms'] <= end_ms]
     if not rows:
         raise ValueError('No matching manifest samples')
@@ -35,6 +36,7 @@ def export(source, part, origin_ms, start_ms, end_ms, width):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', type=Path)
+    p.add_argument('--bvid', help='Source BV; defaults to the original manifest BV')
     for name in ('part', 'origin_ms', 'start_ms', 'end_ms', 'width'):
         p.add_argument(name, type=int)
     print(export(**vars(p.parse_args())))

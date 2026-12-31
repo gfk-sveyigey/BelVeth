@@ -643,5 +643,95 @@
       "DA_Shyvana19"
     ],
     "rank": 1
+  },
+  {
+    "sample": "d29-p1-1828000-804",
+    "split": "train",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Evelynn19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Evelynn19",
+      "DA_19_Ahri",
+      "DA_BaronNashor19",
+      "DA_Viego19"
+    ],
+    "rank": 2
+  },
+  {
+    "sample": "d29-p2-2254750-616",
+    "split": "train",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Lucian19",
+    "top5": [
+      "DA_Rell19",
+      "DA_Amumu19",
+      "DA_Mel19",
+      "DA_Senna19",
+      "DA_DrMundo19"
+    ],
+    "rank": 33
+  },
+  {
+    "sample": "d29-p2-2276000-693",
+    "split": "train",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Yuumi19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Qiyana19",
+      "DA_Aphelios19",
+      "DA_Katarina19",
+      "DA_Garen19"
+    ],
+    "rank": 29
+  },
+  {
+    "sample": "d29-p2-3254000-697",
+    "split": "train",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Kennen19",
+    "top5": [
+      "DA_Rell19",
+      "DA_Karthus19",
+      "DA_Mel19",
+      "DA_Senna19",
+      "DA_Smeech19"
+    ],
+    "rank": 24
+  },
+  {
+    "sample": "p4-463250-381",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Zeri19",
+    "top5": [
+      "DA_Shyvana19",
+      "DA_Amumu19",
+      "DA_Zeri19",
+      "DA_Aurora19",
+      "DA_Vi19"
+    ],
+    "rank": 3
+  },
+  {
+    "sample": "p4-3090250-429",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Mordekaiser19",
+    "top5": [
+      "DA_Rell19",
+      "DA_Amumu19",
+      "DA_Senna19",
+      "DA_Karthus19",
+      "DA_Yorick19"
+    ],
+    "rank": 12
   }
 ]
