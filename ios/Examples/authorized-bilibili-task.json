@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "authorized-bv1x-p1-v1",
+  "frames": [
+    {
+      "frame_id": "authorized-bv1x-p1-v1-432713",
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "cid": 44911495424,
+        "part": 1
+      },
+      "time_ms": 432713
+    },
+    {
+      "frame_id": "authorized-bv1x-p1-v1-435546",
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "cid": 44911495424,
+        "part": 1
+      },
+      "time_ms": 435546
+    },
+    {
+      "frame_id": "authorized-bv1x-p1-v1-437046",
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "cid": 44911495424,
+        "part": 1
+      },
+      "time_ms": 437046
+    },
+    {
+      "frame_id": "authorized-bv1x-p1-v1-453546",
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "cid": 44911495424,
+        "part": 1
+      },
+      "time_ms": 453546
+    }
+  ]
+}

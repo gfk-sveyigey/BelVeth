@@ -1,0 +1,284 @@
+import AVFoundation
+import Foundation
+import SwiftUI
+
+struct LocalVideo: Codable {
+    var filename: String
+    var displayName: String
+}
+
+struct Workspace: Codable {
+    var task: TaskFile
+    var index = 0
+    var videos = [String: LocalVideo]()
+}
+
+struct WorkspaceLibrary: Codable {
+    var selected: String?
+    var workspaces = [String: Workspace]()
+}
+
+@MainActor
+final class LabelStore: ObservableObject {
+    @Published private(set) var library = WorkspaceLibrary()
+    @Published private(set) var frame: DecodedFrame?
+    @Published private(set) var loading = false
+    @Published private(set) var importing = false
+    @Published private(set) var online = false
+    @Published var issue: String?
+    @Published var frameIssue: String?
+    @Published var status: String?
+
+    private let bili = Bilibili()
+    private let directory = URL.applicationSupportDirectory.appending(path: "FrameLabeler", directoryHint: .isDirectory)
+    private var stateURL: URL { directory.appending(path: "workspace-v1.json") }
+    private var renderTask: Task<Void, Never>?
+    private var renderToken = UUID()
+
+    var workspace: Workspace? { library.selected.flatMap { library.workspaces[$0] } }
+    var request: FrameRequest? { workspace.map { $0.task.frames[$0.index] } }
+    var mark: Mark? {
+        guard let request else { return nil }
+        return workspace?.task.results?[request.id]
+    }
+    var local: LocalVideo? { request.flatMap { workspace?.videos[$0.source.key] } }
+    var canAttach: Bool {
+        request != nil && !importing
+    }
+
+    init() {
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            if FileManager.default.fileExists(atPath: stateURL.path) {
+                let saved = try JSONDecoder().decode(WorkspaceLibrary.self, from: Data(contentsOf: stateURL))
+                for (id, workspace) in saved.workspaces {
+                    _ = try workspace.task.validated()
+                    guard id == workspace.task.task_id, workspace.task.frames.indices.contains(workspace.index) else {
+                        throw LabelError("工作记录中的任务或位置无效。")
+                    }
+                }
+                library = saved
+            }
+        } catch {
+            issue = "无法恢复本机工作记录。\(error.localizedDescription)"
+        }
+        refresh()
+    }
+
+    private func save(_ changed: WorkspaceLibrary) throws {
+        try JSONEncoder().encode(changed).write(to: stateURL, options: .atomic)
+        library = changed
+    }
+
+    private func save(_ workspace: Workspace) throws {
+        var changed = library
+        changed.selected = workspace.task.task_id
+        changed.workspaces[workspace.task.task_id] = workspace
+        try save(changed)
+    }
+
+    func activate(_ task: TaskFile) throws {
+        let task = try task.validated()
+        if let previous = library.workspaces[task.task_id] {
+            guard previous.task.frames == task.frames else {
+                throw LabelError("该任务 ID 已对应另一份帧清单。请换一个 task_id。")
+            }
+            guard task.results?.isEmpty != false || previous.task.results == task.results else {
+                throw LabelError("本机已有同名任务。导入不同版本时，请在文件里更换 task_id。")
+            }
+            try save(previous)
+        } else {
+            try save(Workspace(task: task))
+        }
+        online = false
+        status = nil
+        refresh()
+    }
+
+    func switchTo(_ id: String) {
+        guard let previous = library.workspaces[id] else { return }
+        do {
+            try save(previous)
+            online = false
+            status = nil
+            refresh()
+        } catch {
+            issue = "切换任务失败。\(error.localizedDescription)"
+        }
+    }
+
+    func importTask(_ url: URL) {
+        do {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            try activate(JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: url)))
+        } catch {
+            issue = "无法导入任务。\(error.localizedDescription)"
+        }
+    }
+
+    func loadExample() {
+        do {
+            guard let json = Bundle.main.url(forResource: "local-task", withExtension: "json"),
+                  let video = Bundle.main.url(forResource: "local-fixture", withExtension: "mp4") else {
+                throw LabelError("工程缺少样例文件。")
+            }
+            try activate(JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: json)))
+            if local == nil { attach(video) }
+        } catch {
+            issue = "无法打开本地样例。\(error.localizedDescription)"
+        }
+    }
+
+    func create(link: String, part: Int?, times: [Int64]) async throws {
+        importing = true
+        defer { importing = false }
+        let clip: Clip
+        if link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            clip = Clip(bvid: nil, cid: nil, part: part ?? 1, local_id: "本地视频")
+        } else {
+            clip = try await bili.resolve(link, part: part)
+        }
+        let frames = times.enumerated().map { index, time in
+            FrameRequest(frame_id: "frame-\(index + 1)", source: clip, time_ms: time)
+        }
+        try activate(TaskFile(task_id: UUID().uuidString, frames: frames))
+        if clip.bvid != nil { enableOnline() }
+    }
+
+    func attach(_ source: URL) {
+        guard !importing, canAttach, let workspace, let request else { return }
+        guard ["mp4", "mov", "m4v"].contains(source.pathExtension.lowercased()) else {
+            issue = "请选择 MP4、MOV 或 M4V 视频。"
+            return
+        }
+        importing = true
+        let filename = UUID().uuidString + "." + source.pathExtension.lowercased()
+        let target = directory.appending(path: filename)
+        Task {
+            defer { importing = false }
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    let scoped = source.startAccessingSecurityScopedResource()
+                    defer { if scoped { source.stopAccessingSecurityScopedResource() } }
+                    try FileManager.default.copyItem(at: source, to: target)
+                    let tracks = try await AVURLAsset(url: target).loadTracks(withMediaType: .video)
+                    guard tracks.count == 1 else { throw LabelError("文件需要一条主视频轨。") }
+                }.value
+                var changed = workspace
+                changed.videos[request.source.key] = LocalVideo(filename: filename, displayName: source.lastPathComponent)
+                try save(changed)
+                if let replaced = workspace.videos[request.source.key] {
+                    try? FileManager.default.removeItem(at: directory.appending(path: replaced.filename))
+                }
+                refresh()
+            } catch {
+                try? FileManager.default.removeItem(at: target)
+                issue = "未能绑定本地视频。\(error.localizedDescription)"
+            }
+        }
+    }
+
+    func navigate(to index: Int) {
+        guard !importing, var workspace, workspace.task.frames.indices.contains(index) else { return }
+        workspace.index = index
+        do {
+            try save(workspace)
+            refresh()
+        } catch {
+            issue = "无法保存当前位置。\(error.localizedDescription)"
+        }
+    }
+
+    func enableOnline() {
+        online = true
+        refresh()
+    }
+
+    func refresh() {
+        renderTask?.cancel()
+        renderToken = UUID()
+        let token = renderToken
+        frame = nil
+        frameIssue = nil
+        status = nil
+        loading = false
+        guard let request, let workspace else { return }
+        let video = local
+        let expectedCID = request.source.cid ?? workspace.task.frames.lazy
+            .filter { $0.source.key == request.source.key }.compactMap { $0.source.cid ?? workspace.task.results?[$0.id]?.cid }.first
+        if video == nil && (request.source.bvid == nil || !online) { return }
+
+        loading = true
+        renderTask = Task {
+            defer { if token == renderToken { loading = false } }
+            do {
+                let path: URL
+                let cid: Int64?
+                if let video {
+                    cid = expectedCID
+                    path = directory.appending(path: video.filename)
+                } else if let bvid = request.source.bvid {
+                    let resolved = try await bili.cid(bvid: bvid, part: request.source.part)
+                    guard expectedCID == nil || expectedCID == resolved else {
+                        throw LabelError("B站当前 CID 与任务记录不同。请核对分 P。")
+                    }
+                    cid = resolved
+                    path = directory.appending(path: "video-\(resolved).mp4")
+                    try Task.checkCancellation()
+                    if !FileManager.default.fileExists(atPath: path.path) {
+                        let staging = directory.appending(path: UUID().uuidString + ".mp4")
+                        defer { try? FileManager.default.removeItem(at: staging) }
+                        try await bili.downloadVideo(bvid: bvid, cid: resolved, to: staging)
+                        try Task.checkCancellation()
+                        if !FileManager.default.fileExists(atPath: path.path) {
+                            try FileManager.default.moveItem(at: staging, to: path)
+                        }
+                    }
+                } else {
+                    return
+                }
+                let decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid, videoOnly: video == nil)
+                guard token == renderToken, !Task.isCancelled else { return }
+                if let previous = mark?.evidence {
+                    let original = CMTime(value: previous.value, timescale: previous.timescale)
+                    let current = CMTime(value: decoded.evidence.value, timescale: decoded.evidence.timescale)
+                    guard CMTimeCompare(original, current) == 0,
+                          previous.width == decoded.evidence.width, previous.height == decoded.evidence.height,
+                          previous.pixel_sha256 == decoded.evidence.pixel_sha256 else {
+                        throw LabelError("当前帧的时间、画幅或像素与已保存证据不同。请核对原始片源。")
+                    }
+                }
+                frame = decoded
+            } catch {
+                guard token == renderToken, !Task.isCancelled else { return }
+                frameIssue = "取帧失败。\(error.localizedDescription)"
+            }
+        }
+    }
+
+    func update(_ edit: (inout Labels) -> Void) {
+        guard let frame else { return }
+        var labels = mark?.labels ?? Labels()
+        edit(&labels)
+        writeMark(Mark(disposition: "labeled", cid: frame.cid ?? request?.source.cid, evidence: frame.evidence, labels: labels))
+    }
+
+    func skip() {
+        writeMark(Mark(disposition: "skipped", cid: frame?.cid ?? mark?.cid ?? request?.source.cid,
+                       evidence: frame?.evidence ?? mark?.evidence, labels: nil))
+    }
+
+    private func writeMark(_ mark: Mark) {
+        guard var workspace, let request, !importing else { return }
+        var results = workspace.task.results ?? [:]
+        results[request.id] = mark
+        workspace.task.results = results
+        do {
+            try save(workspace)
+            status = mark.disposition == "skipped" ? "已保存跳过" : "已自动保存"
+        } catch {
+            issue = "标注未保存。\(error.localizedDescription)"
+        }
+    }
+}
