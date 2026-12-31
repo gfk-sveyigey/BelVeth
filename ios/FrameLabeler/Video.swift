@@ -2,7 +2,6 @@ import AVFoundation
 import CoreGraphics
 import CryptoKit
 import Foundation
-import UIKit
 
 final class Bilibili {
     private lazy var session: URLSession = {
@@ -236,13 +235,14 @@ final class Bilibili {
 }
 
 struct DecodedFrame {
-    var image: UIImage
+    var image: CGImage
     var evidence: Evidence
     var cid: Int64?
 }
 
 enum FrameDecoder {
-    static func decode(_ url: URL, at ms: Int64, cid: Int64?, videoOnly: Bool) async throws -> DecodedFrame {
+    static func decode(_ url: URL, at ms: Int64, cid: Int64?, videoOnly: Bool,
+                       previewAt: Int64? = nil, restore: Evidence? = nil) async throws -> DecodedFrame {
         let asset = AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
         let videos = try await asset.loadTracks(withMediaType: .video)
         guard videos.count == 1, let track = videos.first else {
@@ -253,29 +253,65 @@ enum FrameDecoder {
             guard audio.isEmpty else { throw LabelError("远程轨含音频，无法用于抽帧。") }
         }
         let range = try await track.load(.timeRange)
-        let seek = CMTime(value: ms, timescale: 1000)
-        guard CMTimeCompare(seek, range.start) >= 0, CMTimeCompare(seek, range.end) < 0 else {
-            throw LabelError("请求时间超出视频轨范围。请检查分 P 和完整片源。")
+        let target = restore.map { CMTime(value: $0.value, timescale: $0.timescale) } ??
+            CMTime(value: previewAt ?? ms, timescale: 1000)
+        guard range.start.isNumeric, range.end.isNumeric, range.duration.seconds > 0 else {
+            throw LabelError("无法确认视频轨时间轴。")
         }
+        guard CMTimeCompare(target, range.start) >= 0, CMTimeCompare(target, range.end) < 0 else {
+            let start = (range.start.seconds * 1000).formatted(.number.precision(.fractionLength(3)))
+            let end = (range.end.seconds * 1000).formatted(.number.precision(.fractionLength(3)))
+            throw LabelError("时间超出视频轨范围（\(start) 至 \(end) 毫秒）。请检查轨道起点、剪切或重封装偏移。")
+        }
+        let fps = Double(try await track.load(.nominalFrameRate))
+        let automatic = Evidence.automaticTolerance(fps: fps)
+        let window = restore != nil ? 0 : (previewAt == nil ? automatic : 2000.0)
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
         generator.apertureMode = .encodedPixels
-        let tolerance = CMTime(value: 25, timescale: 1000)
-        generator.requestedTimeToleranceBefore = tolerance
-        generator.requestedTimeToleranceAfter = tolerance
-        let decoded = try await withTaskCancellationHandler {
-            try await generator.image(at: seek)
-        } onCancel: {
-            generator.cancelAllCGImageGeneration()
+        func image(within limit: Double) async throws -> (image: CGImage, actualTime: CMTime) {
+            let tolerance = CMTime(seconds: limit / 1000, preferredTimescale: 1_000_000)
+            generator.requestedTimeToleranceBefore = tolerance
+            generator.requestedTimeToleranceAfter = tolerance
+            return try await withTaskCancellationHandler {
+                try await generator.image(at: target)
+            } onCancel: {
+                generator.cancelAllCGImageGeneration()
+            }
+        }
+
+        let decoded: (image: CGImage, actualTime: CMTime)
+        do {
+            if previewAt != nil, restore == nil {
+                if let nearby = try? await image(within: automatic),
+                   nearby.actualTime.isNumeric,
+                   abs((nearby.actualTime.seconds - target.seconds) * 1000) <= automatic + 0.001 {
+                    decoded = nearby
+                } else {
+                    try Task.checkCancellation()
+                    decoded = try await image(within: window)
+                }
+            } else {
+                decoded = try await image(within: window)
+            }
+        } catch {
+            try Task.checkCancellation()
+            throw LabelError("解码未返回图像。可核对容器时间轴或预览其它时间。\(error.localizedDescription)")
         }
         try Task.checkCancellation()
         let pts = decoded.actualTime
-        guard pts.isNumeric, pts.epoch == 0, pts.timescale > 0, CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0,
-              abs(pts.seconds * 1000 - Double(ms)) <= 25.001 else {
-            throw LabelError("附近没有可核实的帧（允许偏差 25 毫秒）。请调整时间戳。")
+        guard pts.isNumeric, pts.epoch == 0, pts.timescale > 0,
+              CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0 else {
+            throw LabelError("解码器返回的实际帧时间不在视频轨内。")
+        }
+        let offset = pts.seconds * 1000 - Double(ms)
+        let windowAnchor = target.seconds * 1000
+        guard abs(pts.seconds * 1000 - windowAnchor) <= window + 0.001 else {
+            throw LabelError("实际 PTS 为 \(pts.seconds * 1000) 毫秒，与预览或请求位置的偏差超过 \(window) 毫秒。请手动调整预览时间。")
         }
         let width = decoded.image.width
         let height = decoded.image.height
+        guard width > 0, height > 0 else { throw LabelError("解码器返回无效像素尺寸。") }
         guard let bitmap = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                      bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
@@ -285,9 +321,12 @@ enum FrameDecoder {
         bitmap.draw(decoded.image, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
         let digest = SHA256.hash(data: Data(bytes: pixels, count: width * height * 4))
             .map { String(format: "%02x", $0) }.joined()
-        return DecodedFrame(image: UIImage(cgImage: decoded.image),
+        let selection = restore?.selection ?? (previewAt == nil ? "nearest" : "manual")
+        return DecodedFrame(image: decoded.image,
                             evidence: Evidence(value: pts.value, timescale: pts.timescale,
-                                               width: width, height: height, pixel_sha256: digest),
+                                               width: width, height: height, pixel_sha256: digest,
+                                               selection: selection, delta_ms: offset,
+                                               tolerance_ms: selection == "nearest" ? (restore?.tolerance_ms ?? automatic) : nil),
                             cid: cid)
     }
 }

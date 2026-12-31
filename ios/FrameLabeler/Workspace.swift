@@ -7,6 +7,8 @@ import SwiftUI
 final class LabelStore: ObservableObject {
     @Published private(set) var library = WorkspaceLibrary()
     @Published private(set) var frame: DecodedFrame?
+    @Published private(set) var candidate: DecodedFrame?
+    @Published private(set) var replacingFrame = false
     @Published private(set) var loading = false
     @Published private(set) var importing = false
     @Published private(set) var online = false
@@ -243,11 +245,29 @@ final class LabelStore: ObservableObject {
         refresh()
     }
 
-    func refresh() {
+    var editingLabels: Labels? { replacingFrame ? nil : mark?.labels }
+
+    func confirmCandidate() {
+        guard let candidate else { return }
+        replacingFrame = mark?.evidence.map { !sameFrame(candidate.evidence, $0) } ?? false
+        frame = candidate
+        self.candidate = nil
+        frameIssue = nil
+    }
+
+    private func sameFrame(_ current: Evidence, _ previous: Evidence) -> Bool {
+        let original = CMTime(value: previous.value, timescale: previous.timescale)
+        let actual = CMTime(value: current.value, timescale: current.timescale)
+        return CMTimeCompare(original, actual) == 0 && previous.matchesPixelsAndSize(current)
+    }
+
+    func refresh(previewAt: Int64? = nil) {
         renderTask?.cancel()
         renderToken = UUID()
         let token = renderToken
         frame = nil
+        candidate = nil
+        replacingFrame = false
         frameIssue = nil
         status = nil
         loading = false
@@ -291,17 +311,18 @@ final class LabelStore: ObservableObject {
                     return
                 }
                 frameStage = "正在解码原帧…"
-                let decoded: DecodedFrame
-                do { decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid, videoOnly: video == nil) }
-                catch { throw LabelError("视频解码失败：\(error.localizedDescription)") }
+                let saved = mark?.evidence
+                let decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid,
+                                                            videoOnly: video == nil, previewAt: previewAt,
+                                                            restore: previewAt == nil ? saved : nil)
                 guard token == renderToken, !Task.isCancelled else { return }
-                if let previous = mark?.evidence {
-                    let original = CMTime(value: previous.value, timescale: previous.timescale)
-                    let current = CMTime(value: decoded.evidence.value, timescale: decoded.evidence.timescale)
-                    guard CMTimeCompare(original, current) == 0,
-                          previous.matchesPixelsAndSize(decoded.evidence) else {
-                        throw LabelError("当前副本的帧与已标注的时间、画幅或像素不符。原标签已保留，请换回对应原片后改标。")
-                    }
+                if previewAt != nil {
+                    candidate = decoded
+                    return
+                }
+                if let saved, !sameFrame(decoded.evidence, saved) {
+                    frameIssue = "实际帧与已标注的时间、画幅或像素不同。请核对片源或查看人工预览。"
+                    return
                 }
                 frame = decoded
             } catch {
@@ -313,7 +334,7 @@ final class LabelStore: ObservableObject {
 
     func update(_ edit: (inout Labels) -> Void) {
         guard let frame else { return }
-        var labels = mark?.labels ?? Labels()
+        var labels = editingLabels ?? Labels()
         edit(&labels)
         writeMark(Mark(disposition: "labeled", cid: frame.cid ?? request?.source.cid, evidence: frame.evidence, labels: labels))
     }
@@ -329,8 +350,10 @@ final class LabelStore: ObservableObject {
         results[request.id] = mark
         workspace.task.results = results
         workspace.task.schema_version = max(workspace.task.schema_version, mark.labels?.requiredSchema ?? 1)
+        if mark.evidence?.selection != nil { workspace.task.schema_version = 5 }
         do {
             try save(workspace)
+            replacingFrame = false
             status = mark.disposition == "skipped" ? "已保存跳过" : "已自动保存"
         } catch {
             issue = "标注未保存。\(error.localizedDescription)"

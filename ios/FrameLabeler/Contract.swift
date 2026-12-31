@@ -29,11 +29,30 @@ struct Evidence: Codable, Equatable {
     var width: Int
     var height: Int
     var pixel_sha256: String
+    var selection: String?
+    var delta_ms: Double?
+    var tolerance_ms: Double?
     var pts_ms: Double { Double(value) * 1000 / Double(timescale) }
 
     func matchesPixelsAndSize(_ other: Evidence) -> Bool {
         width == other.width && height == other.height && pixel_sha256 == other.pixel_sha256
     }
+    func validTiming(request: Int64, schema: Int) -> Bool {
+        let deviation = pts_ms - Double(request)
+        guard let selection else { return delta_ms == nil && tolerance_ms == nil && abs(deviation) <= 25.001 }
+        guard schema >= 5, let delta_ms, abs(delta_ms - deviation) <= 0.001 else { return false }
+        switch selection {
+        case "nearest": return tolerance_ms.map { $0 >= 25 && $0 <= 50 && abs(deviation) <= $0 + 0.001 } == true
+        case "manual": return tolerance_ms == nil
+        default: return false
+        }
+    }
+
+    static func automaticTolerance(fps: Double) -> Double {
+        guard fps.isFinite, fps > 0 else { return 25 }
+        return min(50, max(25, 1000 / fps))
+    }
+
 }
 
 struct Labels: Codable, Equatable {
@@ -142,9 +161,9 @@ struct TaskFile: Codable, Equatable {
     var results: [String: Mark]?
 
     func validated() throws -> Self {
-        guard (1...4).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
+        guard (1...5).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
               Set(frames.map(\.id)).count == frames.count else {
-            throw LabelError("需要版本 1 至 4、任务 ID 和至少一个帧 ID 不重复的时间戳。")
+            throw LabelError("需要版本 1 至 5、任务 ID 和至少一个帧 ID 不重复的时间戳。")
         }
         var cids = [String: Int64]()
         for frame in frames {
@@ -177,7 +196,7 @@ struct TaskFile: Codable, Equatable {
                 guard evidence.timescale > 0, evidence.width > 0, evidence.height > 0,
                       evidence.pixel_sha256.count == 64,
                       evidence.pixel_sha256.allSatisfy({ "0123456789abcdef".contains($0) }),
-                      abs(evidence.pts_ms - Double(frame.time_ms)) <= 25.001 else {
+                      evidence.validTiming(request: frame.time_ms, schema: schema_version) else {
                     throw LabelError("帧 \(id) 的实际时间或尺寸无效。")
                 }
             }

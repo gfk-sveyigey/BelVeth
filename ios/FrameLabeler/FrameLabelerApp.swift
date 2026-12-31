@@ -20,6 +20,9 @@ struct LabelerView: View {
     @State private var observationEdit: ObservationEdit?
     @State private var confirmingDetach = false
     @State private var creating = false
+    @State private var enteringPreview = false
+    @State private var previewTime = ""
+    @State private var confirmingCandidate = false
     @State private var zoom: UIImage?
 
     var body: some View {
@@ -123,7 +126,7 @@ struct LabelerView: View {
                 }
             }
             .sheet(item: $unitPosition) { position in
-                UnitPicker(position: position, current: store.mark?.labels?.units?[position.region][position.key]) { mark in
+                UnitPicker(position: position, current: store.editingLabels?.units?[position.region][position.key]) { mark in
                     guard store.request?.id == position.frameID else { return }
                     store.update { labels in
                         var units = labels.units ?? UnitLabels()
@@ -142,6 +145,22 @@ struct LabelerView: View {
             } message: {
                 Text("任务和已有标签会保留。本机导入的视频副本将移除。")
             }
+            .alert("预览指定时间", isPresented: $enteringPreview) {
+                TextField("毫秒", text: $previewTime).keyboardType(.numberPad)
+                Button("预览", systemImage: "eye") {
+                    if let ms = Int64(previewTime), (0...604_800_000).contains(ms) { store.refresh(previewAt: ms) }
+                    else { store.issue = "请输入有效的非负整数毫秒时间。" }
+                }
+                Button("取消", systemImage: "xmark", role: .cancel) {}
+            } message: {
+                Text("按当前文件的容器时间轴输入毫秒值。")
+            }
+            .alert("使用这张人工选帧？", isPresented: $confirmingCandidate) {
+                Button("使用此帧", systemImage: "checkmark") { store.confirmCandidate() }
+                Button("取消", systemImage: "xmark", role: .cancel) {}
+            } message: {
+                Text("导出会标记为人工选帧。若画面与已有标注对应的原帧不同，新标注从空白开始，保存时替换旧标注。")
+            }
             .alert("操作未完成", isPresented: Binding(get: { store.issue != nil }, set: { if !$0 { store.issue = nil } })) {
                 Button("好", systemImage: "checkmark", role: .cancel) { store.issue = nil }
             } message: {
@@ -151,7 +170,7 @@ struct LabelerView: View {
     }
 
     private func editor(_ workspace: Workspace, _ request: FrameRequest) -> some View {
-        let labels = store.mark?.labels ?? Labels()
+        let labels = store.editingLabels ?? Labels()
         let complete = workspace.task.results?.count ?? 0
         return Form {
             Section {
@@ -252,7 +271,7 @@ struct LabelerView: View {
             }
             .disabled(store.frame == nil)
             Section {
-                if store.mark?.labels == nil, store.frame != nil {
+                if store.editingLabels == nil, store.frame != nil {
                     Button("保存当前标签", systemImage: "checkmark") { store.update { _ in } }
                 }
                 Button("跳过此帧", systemImage: "forward.end") { store.skip() }
@@ -277,11 +296,12 @@ struct LabelerView: View {
         if let cid = store.frame?.cid ?? request.source.cid ?? store.mark?.cid {
             LabeledContent("CID", value: String(cid))
         }
-        if let frame = store.frame {
+        if let frame = store.frame ?? store.candidate {
+            let picture = UIImage(cgImage: frame.image)
             Button {
-                zoom = frame.image
+                zoom = picture
             } label: {
-                Image(uiImage: frame.image).resizable().scaledToFit()
+                Image(uiImage: picture).resizable().scaledToFit()
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .bottomTrailing) {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
@@ -297,12 +317,26 @@ struct LabelerView: View {
                 Text("\(frame.evidence.pts_ms.formatted(.number.precision(.fractionLength(3)))) 毫秒")
                     .monospacedDigit()
             }
-            Button("缩放查看原帧", systemImage: "arrow.up.left.and.arrow.down.right") { zoom = frame.image }
+            let deviation = frame.evidence.pts_ms - Double(request.time_ms)
+            LabeledContent("与请求时间偏差", value: "\(deviation.formatted(.number.precision(.fractionLength(3)))) 毫秒")
+            if store.candidate != nil {
+                Label("人工预览 · 尚未选用", systemImage: "eye")
+                Button("选用预览帧", systemImage: "checkmark") { confirmingCandidate = true }
+            } else if frame.evidence.selection == "manual" {
+                Label("人工选帧", systemImage: "hand.tap")
+            }
+            Button("缩放查看原帧", systemImage: "arrow.up.left.and.arrow.down.right") { zoom = picture }
         } else if store.loading {
             ProgressView(store.frameStage)
         } else if let error = store.frameIssue {
             Label(error, systemImage: "exclamationmark.triangle")
             Button("重试取帧", systemImage: "arrow.clockwise") { store.refresh() }
+        }
+        if store.local != nil && !store.loading {
+            Button("人工预览时间", systemImage: "clock") {
+                previewTime = String(request.time_ms)
+                enteringPreview = true
+            }
         }
         if let local = store.local {
             LabeledContent("本地视频 · P\(request.source.part)", value: local.displayName)

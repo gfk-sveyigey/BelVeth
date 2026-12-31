@@ -21,6 +21,12 @@ SwiftUI 工具用于从授权录像抽取单帧并标注场景。任务、视频
 - 取帧失败时可直接重试。DNS 失败会按主机显示无地址记录、超时、临时故障或非公网地址等原因。单条轨失败后继续尝试其余候选。如果候选用尽，App 会重新请求公开播放信息一次。重定向错误显示 HTTP 状态以及来源和目标主机名。 如果 302 的目标链接使用 HTTP，App 会拦截并尝试播放 API 提供的合格 HTTPS 备用轨。没有可用备用轨时，可导入授权本地视频。
 - 为本地视频建立新任务时留空链接。选择你自己的授权视频。App 会把 JSON 或视频复制到应用容器并验证。绑定成功后，视频副本会保留到下次启动。同名文件各自有独立副本；大视频需预留磁盘空间。B站首次读某分 P 会缓存整条静音视频轨，长录像需要相应网络时间和可用磁盘空间。从公开播放 API 返回的独立 AVC 视频轨可重定向到公网 HTTPS 域名，最多五跳，保留系统 TLS 验证与公网 DNS 检查。页面和 API 请求仍遵守单独的站点规则。循环、缺少目标或服务器暂时不可用时可尝试 API 提供的备用轨。登录、验证或不可信目标会停止并显示状态与站点。
 
+## 本地视频时间轴
+
+自动取帧按容器呈现时间请求，核对轨道实际范围。自动容差取约一帧，限定在 25–50 毫秒；帧率未知时用 25 毫秒。若重封装、编辑列表或可变帧率导致更大偏差，可点「人工预览时间」，输入该文件时间轴上的毫秒位置，查看后明确选用。人工选帧不会自动继承不同画面上的已有标签。
+
+版本 5 的 `evidence.selection` 区分自动候选 `nearest` 和 `manual`，`delta_ms` 为实际 PTS 减请求时间，`tolerance_ms` 仅用于自动候选。需要严格同帧的评分应排除人工选帧，并根据实际 PTS 和画面证据选择分母。
+
 ## JSON 与逐帧评分
 
 任务仍可导入 `schema_version: 1` 的清单和已有标注。添加棋子标签后，导出至少为版本 2。使用新增的画面场景或边界时，导出至少为版本 3；添加可见信息时升级到版本 4。最小输入示例见[弃徒x 时间戳任务](Examples/authorized-qitu-task.json)。
@@ -32,7 +38,7 @@ SwiftUI 工具用于从授权录像抽取单帧并标注场景。任务、视频
 | `frames[].time_ms` | 分 P 内请求时间，整数毫秒。 |
 | `results[frame_id].disposition` | `labeled` 或 `skipped`。无对应键时为未处理。 |
 | `results[frame_id].cid` | 可用时记录实际核对过的 CID。离线绑定时保留任务提供的 CID。 |
-| `results[frame_id].evidence` | `value / timescale` 为实际 PTS 秒数，乘 1000 得毫秒。另有原帧 `width`、`height` 与解码像素 `pixel_sha256`。标注要求实际 PTS 距请求最多 25 毫秒，跳过解码失败的帧时可无证据。 |
+| `results[frame_id].evidence` | `value / timescale` 为实际 PTS 秒数，乘 1000 得毫秒。另有原帧 `width`、`height` 与解码像素 `pixel_sha256`。v1–v4 记录使用旧 25 毫秒约束；v5 另存取帧方式、偏差和自动容差。跳过解码失败的帧时可无证据。 |
 | `results[frame_id].labels` | `match`、`boundary`、`game_state`、`phase`、`view`、`owners`、`visibility`、`overlay_status` 和 `overlays`。 |
 
 评分以 `frame_id` 关联任务和预测，核对来源、分 P 及实际 PTS。场景代码沿用分局数据的 `prep`、`combat`、`own`、`scout`、`post_elimination`、`external_ob` 等。六区键为 `top`、`economy`、`shop`、`board`、`bench`、`sidebar`，对应分局标注的 `owners` 和 `visibility`。新单帧契约中的 HUD 归属在这里对应 `owners.economy`。按字段对照评分，缺失区域键和 `unknown` 都保留为未知，`not_applicable` 表示不适用，`skipped` 排除在标签分母之外。叠加层按集合比较，仅 `overlay_status: known` 且空数组表示确认无叠加；`partial` 表示已列项可确认、其余未核清。局号空字符串表示未知。

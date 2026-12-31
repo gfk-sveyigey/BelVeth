@@ -26,6 +26,21 @@ struct Verify {
                 first.id: Mark(disposition: "labeled", cid: first.source.cid, evidence: evidence, labels: labels),
                 second.id: Mark(disposition: "skipped", cid: second.source.cid, evidence: nil, labels: nil)
             ]
+            var v5 = edited
+            v5.schema_version = 5
+            v5.results?[first.id]?.evidence?.value += 40
+            v5.results?[first.id]?.evidence?.selection = "nearest"
+            v5.results?[first.id]?.evidence?.delta_ms = 40
+            v5.results?[first.id]?.evidence?.tolerance_ms = Evidence.automaticTolerance(fps: 24)
+            let recovered = try decoder.decode(TaskFile.self, from: v5.json()).validated()
+            try require(recovered == v5, "An automatically selected frame outside the old 25 ms bound was lost.")
+            v5.results?[first.id]?.evidence?.value += 1000
+            v5.results?[first.id]?.evidence?.delta_ms = 1040
+            try require((try? v5.validated()) == nil, "Far automatic PTS was accepted.")
+            v5.results?[first.id]?.evidence?.selection = "manual"
+            v5.results?[first.id]?.evidence?.tolerance_ms = nil
+            let manual = try decoder.decode(TaskFile.self, from: v5.json()).validated()
+            try require(manual == v5, "Manual PTS provenance was lost in v5.")
             let imported = try decoder.decode(TaskFile.self, from: edited.json()).validated()
             try require(imported == edited, "Task or result changed after JSON round trip.")
             try require(imported.frames == original.frames, "Source, part, requested time or frame ID changed.")
