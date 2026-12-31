@@ -4,8 +4,7 @@ import CryptoKit
 import Foundation
 import UIKit
 
-final class Bilibili: NSObject, URLSessionTaskDelegate {
-    private let pageHosts: Set<String> = ["b23.tv", "www.bilibili.com", "m.bilibili.com", "bilibili.com", "api.bilibili.com"]
+final class Bilibili {
     private lazy var session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false
@@ -13,35 +12,13 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
         configuration.urlCredentialStorage = nil
         configuration.timeoutIntervalForRequest = 35
         configuration.timeoutIntervalForResource = 900
-        return URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+        return URLSession(configuration: configuration)
     }()
-
-    private static func videoHost(_ host: String) -> Bool {
-        host.hasSuffix(".bilivideo.com") || host.hasSuffix(".bilivideo.cn") ||
-            host == "upos-hz-mirrorakam.akamaized.net"
-    }
-
-    private func valid(_ url: URL, allowsHost: (String) -> Bool) -> Bool {
-        url.scheme == "https" && url.user == nil && url.password == nil &&
-            (url.port == nil || url.port == 443) && url.host.map(allowsHost) == true
-    }
-
-    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
-                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
-        guard let start = task.originalRequest?.url?.host, let end = request.url else {
-            completionHandler(nil)
-            return
-        }
-        let allowed = valid(end) { host in
-            start == "b23.tv" ? self.pageHosts.contains(host) :
-                (Self.videoHost(start) ? Self.videoHost(host) : start == host)
-        }
-        completionHandler(allowed ? request : nil)
-    }
 
     private func request(_ url: URL, method: String = "GET") -> URLRequest {
         var request = URLRequest(url: url)
         request.httpMethod = method
+        request.httpShouldHandleCookies = false
         request.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile Safari/604.1",
                          forHTTPHeaderField: "User-Agent")
         request.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
@@ -51,7 +28,14 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
     private func check(_ response: URLResponse, stage: String) throws {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200 else {
-            throw LabelError("\(stage)失败（HTTP \(status)）。请核对公开访问权限，或导入授权视频。")
+            let detail: String
+            switch status {
+            case 401, 403, 407, 451: detail = "访问受限"
+            case 300...399: detail = "服务器未提供可跟随的重定向"
+            default: detail = "请求失败"
+            }
+            let host = response.url?.host ?? "未知站点"
+            throw LabelError("\(stage) · \(detail)（HTTP \(status)，\(host)）。请核对公开访问权限，或导入授权视频。")
         }
     }
 
@@ -61,14 +45,22 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
     }
 
     private func metadata(_ request: URLRequest, stage: String) async throws -> (Data, URLResponse) {
-        do { return try await session.data(for: request) }
-        catch { throw networkFailure(error, stage: stage) }
+        let redirects = BilibiliRedirects(request)
+        let result: (Data, URLResponse)
+        do { result = try await session.data(for: request, delegate: redirects) }
+        catch {
+            try Task.checkCancellation()
+            if let failure = redirects.failure { throw LabelError("\(stage) · \(failure.message)") }
+            throw networkFailure(error, stage: stage)
+        }
+        if let failure = redirects.failure { throw LabelError("\(stage) · \(failure.message)") }
+        return result
     }
 
     func resolve(_ input: String, part override: Int?) async throws -> Clip {
         let input = input.trimmingCharacters(in: .whitespacesAndNewlines)
         let rawURL = input.hasPrefix("BV") ? "https://www.bilibili.com/video/\(input)" : input
-        guard var url = URL(string: rawURL), valid(url, allowsHost: { pageHosts.contains($0) }) else {
+        guard var url = URL(string: rawURL), BilibiliHosts.secure(url), url.host.map(BilibiliHosts.pages.contains) == true else {
             throw LabelError("请输入 B站 HTTPS 视频链接、b23.tv 短链接或 BV 号。")
         }
         if url.host == "b23.tv" {
@@ -162,18 +154,24 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
             return candidates.filter { $0.host != "upos-hz-mirrorakam.akamaized.net" } +
                 candidates.filter { $0.host == "upos-hz-mirrorakam.akamaized.net" }
         }.filter {
-            valid($0, allowsHost: Self.videoHost) && seen.insert($0).inserted
+            BilibiliHosts.secure($0) && $0.host.map(BilibiliHosts.video) == true && seen.insert($0).inserted
         }
         guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
         var lastError: Error = LabelError("独立视频轨不可用。")
         for url in urls {
             var download = request(url)
             download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
+            let redirects = BilibiliRedirects(download)
             let temporary: URL
             let response: URLResponse
-            do { (temporary, response) = try await session.download(for: download) }
+            do { (temporary, response) = try await session.download(for: download, delegate: redirects) }
             catch {
                 try Task.checkCancellation()
+                if let failure = redirects.failure {
+                    lastError = LabelError("独立视频轨重定向：\(failure.message)")
+                    if failure.canTryBackup { continue }
+                    throw lastError
+                }
                 if let error = error as? URLError,
                    [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
                     .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .appTransportSecurityRequiresSecureConnection].contains(error.code) {
@@ -183,12 +181,22 @@ final class Bilibili: NSObject, URLSessionTaskDelegate {
                 continue
             }
             defer { try? FileManager.default.removeItem(at: temporary) }
-            let status = (response as? HTTPURLResponse)?.statusCode
-            if status == 404 || (status.map { (500...599).contains($0) } ?? false) {
-                lastError = LabelError("视频轨下载失败（HTTP \(status ?? 0)）。")
-                continue
+            if let failure = redirects.failure {
+                lastError = LabelError("独立视频轨重定向：\(failure.message)")
+                if failure.canTryBackup { continue }
+                throw lastError
             }
-            try check(response, stage: "独立视频轨下载")
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            do { try check(response, stage: "独立视频轨下载") }
+            catch {
+                lastError = error
+                if status == 404 || (500...599).contains(status) ||
+                    ([301, 302, 303, 307, 308].contains(status) &&
+                     (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Location") == nil) {
+                    continue
+                }
+                throw error
+            }
             guard ["video/mp4", "application/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
                 throw LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。")
             }

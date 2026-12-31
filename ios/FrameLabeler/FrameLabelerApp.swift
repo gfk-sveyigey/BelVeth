@@ -152,17 +152,25 @@ struct LabelerView: View {
             }
 
             Group {
-                Section("局号与边界") {
+                Section {
+                    picker("场景", Choices.game, selection(labels.game_state) { $0.game_state = $1 })
+                    picker("阶段", Choices.phase, selection(labels.phase) { $0.phase = $1 })
+                    picker("视角", Choices.view, selection(labels.view) { $0.view = $1 })
+                } header: {
+                    Text("画面场景")
+                } footer: {
+                    Text("局外或其他画面也可保存。阶段和视角可记为不适用，棋子可留空。")
+                }
+                Section {
+                    picker("边界", Choices.boundary, selection(labels.boundary) { $0.boundary = $1 })
                     TextField("局号 / 对局 ID（留空为未知）",
                               text: selection(labels.match) { $0.match = $1 })
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    picker("边界", Choices.boundary, selection(labels.boundary) { $0.boundary = $1 })
-                }
-                Section("场景") {
-                    picker("对局状态", Choices.game, selection(labels.game_state) { $0.game_state = $1 })
-                    picker("阶段", Choices.phase, selection(labels.phase) { $0.phase = $1 })
-                    picker("视角", Choices.view, selection(labels.view) { $0.view = $1 })
+                } header: {
+                    Text("对局边界")
+                } footer: {
+                    Text("按当前画面证据标注。文件首尾和赛后结算均不自动决定边界。")
                 }
                 Section("区域归属与可见性") {
                     ForEach(Choices.regions, id: \.0) { key, name in

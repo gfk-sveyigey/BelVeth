@@ -7,6 +7,7 @@ struct Verify {
     }
 
     static func main() throws {
+        try VerifyRedirects.run()
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let decoder = JSONDecoder()
         for name in ["authorized-bilibili-task.json", "authorized-qitu-task.json"] {
@@ -50,6 +51,26 @@ struct Verify {
             wrongPosition.results?[first.id]?.labels?.units?[.shop]["6"] = UnitMark(state: "empty")
             try require((try? wrongPosition.validated()) == nil, "An out-of-range shop slot was accepted.")
 
+            for (scene, boundary) in [("lobby", "outside"), ("queue", "outside"), ("loading", "unknown"),
+                                      ("results", "unknown"), ("transition", "not_applicable"),
+                                      ("other", "not_applicable"), ("unknown", "unknown"),
+                                      ("in_game", "within")] {
+                var v3 = v2
+                v3.schema_version = 3
+                v3.results?[first.id]?.labels?.game_state = scene
+                v3.results?[first.id]?.labels?.boundary = boundary
+                v3.results?[first.id]?.labels?.phase = "not_applicable"
+                v3.results?[first.id]?.labels?.view = "not_applicable"
+                let sceneOnly = scene != "unknown"
+                if sceneOnly { v3.results?[first.id]?.labels?.units = nil }
+                if scene == "in_game" {
+                    v3.results?[first.id]?.labels?.phase = "carousel"
+                    v3.results?[first.id]?.labels?.view = "post_elimination"
+                }
+                let roundTrip = try decoder.decode(TaskFile.self, from: v3.json()).validated()
+                try require(roundTrip == v3, "Independent scene, boundary or partial annotations did not round trip.")
+            }
+
             var library = WorkspaceLibrary(selected: "remove", workspaces: [
                 "remove": Workspace(task: edited, videos: ["x": .init(filename: "delete.mp4", displayName: "delete"),
                                                            "y": .init(filename: "shared.mp4", displayName: "shared")]),
@@ -74,7 +95,7 @@ struct Verify {
             invalid = edited
             invalid.results?[first.id]?.labels?.view = "invalid"
             try require((try? invalid.validated()) == nil, "Invalid label was accepted.")
-            print("\(name): v1 scene-only import/export, v2 sparse unit edit/restore, task delete and cache isolation")
+            print("\(name): v1 scene-only import/export, v2 sparse unit edit/restore, independent v3 scene/boundary, task delete and cache isolation")
         }
     }
 }

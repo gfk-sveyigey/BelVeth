@@ -323,7 +323,7 @@ final class LabelStore: ObservableObject {
         var results = workspace.task.results ?? [:]
         results[request.id] = mark
         workspace.task.results = results
-        if mark.labels?.units != nil { workspace.task.schema_version = 2 }
+        workspace.task.schema_version = max(workspace.task.schema_version, mark.labels?.requiredSchema ?? 1)
         do {
             try save(workspace)
             status = mark.disposition == "skipped" ? "已保存跳过" : "已自动保存"

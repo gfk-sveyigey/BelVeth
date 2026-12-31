@@ -43,6 +43,12 @@ struct Labels: Codable, Equatable {
     var overlays = [String]()
     var overlay_status = "unknown"
     var units: UnitLabels?
+
+    var requiredSchema: Int {
+        if ["lobby", "transition", "other"].contains(game_state) ||
+            ["outside", "not_applicable"].contains(boundary) { return 3 }
+        return units == nil ? 1 : 2
+    }
 }
 
 enum UnitRegion: String, CaseIterable, Identifiable {
@@ -127,9 +133,9 @@ struct TaskFile: Codable, Equatable {
     var results: [String: Mark]?
 
     func validated() throws -> Self {
-        guard [1, 2].contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
+        guard (1...3).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
               Set(frames.map(\.id)).count == frames.count else {
-            throw LabelError("需要版本 1 或 2、任务 ID 和至少一个帧 ID 不重复的时间戳。")
+            throw LabelError("需要版本 1 至 3、任务 ID 和至少一个帧 ID 不重复的时间戳。")
         }
         var cids = [String: Int64]()
         for frame in frames {
@@ -167,7 +173,7 @@ struct TaskFile: Codable, Equatable {
                 }
             }
             if let labels = mark.labels, !Choices.valid(labels) ||
-                (labels.units.map { schema_version != 2 || !$0.valid } ?? false) {
+                schema_version < labels.requiredSchema || (labels.units.map { !$0.valid } ?? false) {
                 throw LabelError("帧 \(id) 包含未知标签代码。")
             }
         }
@@ -184,8 +190,8 @@ struct TaskFile: Codable, Equatable {
 enum Choices {
     typealias Entry = (String, String)
     static let unknown: Entry = ("unknown", "未知")
-    static let boundary = [unknown, ("within","局内连续"), ("start","开局边界"), ("end","结束边界"), ("between","两局之间"), ("transition","边界过渡")]
-    static let game = [unknown, ("outside","局外"), ("queue","排队"), ("loading","加载"), ("in_game","局内"), ("results","结算"), ("exited","退出"), ("paused","暂停"), ("reconnecting","重连"), ("signal_lost","断流")]
+    static let boundary = [unknown, ("start","开局"), ("within","局中"), ("end","结束"), ("outside","局外"), ("not_applicable","不适用"), ("between","两局之间"), ("transition","边界过渡")]
+    static let game = [unknown, ("in_game","对局内"), ("lobby","客户端大厅"), ("queue","匹配 / 排队"), ("loading","载入"), ("results","赛后结算"), ("transition","转场 / 切片"), ("other","其他画面"), ("outside","局外（未细分）"), ("exited","退出"), ("paused","暂停"), ("reconnecting","重连"), ("signal_lost","断流")]
     static let phase = [unknown, ("outside","局外"), ("loading","加载"), ("opening","开场"), ("pve_prep","野怪备战"), ("pve_combat","野怪交战"), ("prep","玩家备战"), ("combat","玩家交战"), ("carousel","选秀"), ("settling","等待结算"), ("results","结算"), ("transition","转场"), ("not_applicable","不适用")]
     static let view = [unknown, ("own","己方"), ("scout","局内侦察"), ("post_elimination","淘汰后观战"), ("external_ob","外部观战"), ("not_applicable","不适用")]
     static let regions: [Entry] = [("top","顶栏"), ("economy","经济栏 / HUD"), ("shop","商店"), ("board","棋盘"), ("bench","备战席"), ("sidebar","右栏")]

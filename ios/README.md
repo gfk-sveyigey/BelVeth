@@ -17,11 +17,11 @@ SwiftUI 工具用于从授权录像抽取单帧并标注场景。任务、视频
 - 「新建任务」接受 BV 号、`https://www.bilibili.com/video/BV…?p=2`、`https://b23.tv/…` 短链接。分 P 输入框可覆盖链接值。时间戳为各分 P 范围内的整数毫秒。仅在你有权标注该录像时勾选授权并创建。
 - 可用「导入任务 JSON」打开 [授权录像时间戳](Examples/authorized-bilibili-task.json)。按「读取授权 B站视频轨」后才请求片源。示例为神超已授权的 BV1xK2kzwE2a 第 1 分 P，CID 为 44911495424。四个时间点来自既有抽查记录。它们是待取帧位置，实际 PTS 由本次解码填入。原录像和私有截图未随工程分发。
 - 公开接口或短链接解析失败、登录或地域限制、缺少独立 AVC 轨时，可以从「绑定本地视频」导入对应分 P 的授权 MP4、MOV 或 M4V。请选择完整原片并确认时间轴一致。已有标注的帧会核对原 PTS、像素尺寸和像素摘要后才重新开放编辑。
-- 为本地视频建立新任务时留空链接。选择你自己的授权视频。App 会将选中的视频复制到应用容器。B站首次读某分 P 会缓存整条静音视频轨，长录像需要相应网络时间和可用磁盘空间。
+- 为本地视频建立新任务时留空链接。选择你自己的授权视频。App 会将选中的视频复制到应用容器。B站首次读某分 P 会缓存整条静音视频轨，长录像需要相应网络时间和可用磁盘空间。重定向仅在明确允许的 HTTPS CDN 内逐跳跟随，最多五跳。循环、缺少目标或服务器暂时不可用时可尝试 API 提供的备用轨。登录、验证或不可信目标会停止并显示状态与站点。
 
 ## JSON 与逐帧评分
 
-任务仍可导入 `schema_version: 1` 的清单和已有标注。添加棋子标签后，导出升级到版本 2。最小输入示例见[弃徒x 时间戳任务](Examples/authorized-qitu-task.json)。
+任务仍可导入 `schema_version: 1` 的清单和已有标注。添加棋子标签后，导出至少为版本 2。使用新增的画面场景或边界时，导出升级到版本 3。最小输入示例见[弃徒x 时间戳任务](Examples/authorized-qitu-task.json)。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -34,6 +34,10 @@ SwiftUI 工具用于从授权录像抽取单帧并标注场景。任务、视频
 | `results[frame_id].labels` | `match`、`boundary`、`game_state`、`phase`、`view`、`owners`、`visibility`、`overlay_status` 和 `overlays`。 |
 
 评分以 `frame_id` 关联任务和预测，核对来源、分 P 及实际 PTS。场景代码沿用分局数据的 `prep`、`combat`、`own`、`scout`、`post_elimination`、`external_ob` 等。六区键为 `top`、`economy`、`shop`、`board`、`bench`、`sidebar`，对应分局标注的 `owners` 和 `visibility`。新单帧契约中的 HUD 归属在这里对应 `owners.economy`。按字段对照评分，缺失区域键和 `unknown` 都保留为未知，`not_applicable` 表示不适用，`skipped` 排除在标签分母之外。叠加层按集合比较，仅 `overlay_status: known` 且空数组表示确认无叠加；`partial` 表示已列项可确认、其余未核清。局号空字符串表示未知。
+
+### 画面场景与对局边界
+
+`game_state` 记录截图中看到的场景，例如大厅、匹配、载入、对局内、赛后结算、转场或其他画面。`boundary` 独立记录开局、局中、结束、局外、不适用或未知。文件首尾不会赋予边界。选秀和淘汰后观战可与对局内同时标注，赛后结算也可以保留边界未知。非对局画面可单独保存场景，阶段和视角可用 `not_applicable`，棋子可留空。旧版值继续可读、可编辑。
 
 ### 可选棋子标注
 

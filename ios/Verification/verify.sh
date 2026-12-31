@@ -4,6 +4,7 @@ ios_dir="$(cd "$(dirname "$0")/.." && pwd)"
 test_dir="$(mktemp -d)"
 trap 'rm -rf "$test_dir"' EXIT
 swiftc -frontend -parse "$ios_dir"/FrameLabeler/*.swift
-swiftc "$ios_dir/FrameLabeler/Contract.swift" "$ios_dir/Verification/Verify.swift" -o "$test_dir/verify"
+swiftc "$ios_dir/FrameLabeler/Contract.swift" "$ios_dir/FrameLabeler/Redirects.swift" \
+    "$ios_dir/Verification/Verify.swift" "$ios_dir/Verification/VerifyRedirects.swift" -o "$test_dir/verify"
 "$test_dir/verify" "$ios_dir/Examples"
 swift "$ios_dir/Verification/VerifyProject.swift" "$ios_dir"
