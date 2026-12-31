@@ -75,6 +75,7 @@ struct FrameEditorView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("缩放当前帧截图，\(store.request?.time_ms ?? 0) 毫秒")
+                .accessibilityValue(store.request?.id ?? "")
                 .accessibilityIdentifier("fixed-frame-preview")
             } else {
                 VStack(spacing: 8) {

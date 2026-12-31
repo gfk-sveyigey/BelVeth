@@ -37,7 +37,7 @@ final class FrameLabelerUITests: XCTestCase {
         capture("03-form-scrolled-fixed-image")
         app.buttons["下一帧"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
-        let correct = NSPredicate(format: "label CONTAINS '1000'")
+        let correct = NSPredicate(format: "value == %@", "sample-2")
         expectation(for: correct, evaluatedWith: preview)
         waitForExpectations(timeout: 10)
         capture("04-next-frame")
@@ -46,7 +46,7 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["第 2 帧一键重标"].waitForExistence(timeout: 5))
         app.buttons["第 2 帧一键重标"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
-        XCTAssertTrue(preview.label.contains("1000"))
+        XCTAssertEqual(preview.value as? String, "sample-2")
         capture("05-relabel-same-frame")
     }
     func testKeyboardLandscapeAndDarkAppearance() throws {
@@ -56,8 +56,13 @@ final class FrameLabelerUITests: XCTestCase {
         if !advanced.isHittable { app.swipeUp() }
         advanced.tap()
         let match = app.textFields["match-field"]
-        for _ in 0..<5 where !match.isHittable { app.swipeUp() }
+        let form = app.collectionViews["frame-edit-form"]
+        for _ in 0..<6 {
+            if match.isHittable && match.frame.midY < app.frame.height * 0.7 { break }
+            form.swipeUp(velocity: .slow)
+        }
         match.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
         match.typeText("sample-match")
         XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
         capture("06-keyboard-fixed-image")
@@ -88,6 +93,13 @@ final class FrameLabelerUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 2)
         capture("10-activitykit-display-sample-home")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).press(forDuration: 1.2)
+        capture("11-activitykit-display-sample-expanded")
+        let hierarchy = XCTAttachment(string: springboard.debugDescription)
+        hierarchy.name = "ActivityKit-system-accessibility"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
         // The sample has a 20-second lifetime; app recovery also removes unknown activities.
         app.activate()
     }
