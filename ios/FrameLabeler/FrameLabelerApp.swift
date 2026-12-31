@@ -103,7 +103,9 @@ struct LabelerView: View {
                    store.videoURL(request.source, in: workspace) != nil { store.refresh() }
             }
         }
-        .onReceive(store.$library) { library in downloads.syncOwners(library) }
+        .onReceive(store.$library) { library in
+            if store.libraryRecovered { downloads.syncOwners(library) }
+        }
         .task {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--ui-activity-sample") {
@@ -171,7 +173,8 @@ struct LabelerView: View {
     }
     private var buildIdentity: String {
         let info = Bundle.main.infoDictionary ?? [:]
-        return "版本 \(info["CFBundleShortVersionString"] as? String ?? "1.1") (\(info["CFBundleVersion"] as? String ?? ""))"
+        let commit = String((info["BelVethBuildCommit"] as? String ?? "").prefix(8))
+        return "版本 \(info["CFBundleShortVersionString"] as? String ?? "1.1") (\(info["CFBundleVersion"] as? String ?? ""))\(commit.isEmpty ? "" : " · " + commit)"
     }
     private func sources(_ workspace: Workspace) -> [Clip] {
         var seen = Set<String>()

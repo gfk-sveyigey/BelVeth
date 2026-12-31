@@ -32,7 +32,10 @@ extension Workspace {
             throw LabelError("草稿与当前截图不同。请恢复原片源或先恢复已保存标注。")
         }
         draft.relabel = draft.relabel || relabel
-        if clear { draft.clearedLabels = draft.labels; draft.labels = Labels() }
+        if clear {
+            if draft.labels != Labels() || draft.clearedLabels == nil { draft.clearedLabels = draft.labels }
+            draft.labels = Labels()
+        }
         edit(&draft.labels)
         if drafts == nil { drafts = [:] }
         drafts?[request.id] = draft

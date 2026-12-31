@@ -4,7 +4,14 @@ import UIKit
 
 @MainActor
 final class DownloadManager: ObservableObject {
-    static let shared = DownloadManager()
+    static let shared: DownloadManager = {
+        #if DEBUG
+        let root = ProcessInfo.processInfo.arguments.contains("--ui-fixture") ? "FrameLabeler-UI-Evidence" : "FrameLabeler"
+        #else
+        let root = "FrameLabeler"
+        #endif
+        return DownloadManager(directory: URL.applicationSupportDirectory.appending(path: root + "/Downloads"))
+    }()
     @Published private(set) var ledger = DownloadLedger()
     @Published var issue: String?
     private let directory: URL
@@ -96,8 +103,8 @@ final class DownloadManager: ObservableObject {
     }
     func removeOwner(_ taskID: String) {
         for job in ledger.jobs.values where job.taskIDs.contains(taskID) {
-            if job.taskIDs.count == 1 { cancel(job.id) }
-            _ = change(job.id) { $0.taskIDs.remove(taskID) }
+            if job.taskIDs.count == 1 { removeUnused(job) }
+            else { _ = change(job.id) { $0.taskIDs.remove(taskID) } }
         }
     }
     func syncOwners(_ library: WorkspaceLibrary) {
@@ -105,8 +112,22 @@ final class DownloadManager: ObservableObject {
             let owners = Set(library.workspaces.values.filter { workspace in
                 workspace.task.frames.contains { $0.source.key == job.clip.key }
             }.map { $0.task.task_id })
-            if owners != job.taskIDs { _ = change(job.id) { $0.taskIDs = owners } }
+            if owners.isEmpty { removeUnused(job) }
+            else if owners != job.taskIDs { _ = change(job.id) { $0.taskIDs = owners } }
         }
+    }
+    private func removeUnused(_ job: VideoDownload) {
+        cancel(job.id)
+        var changed = ledger
+        changed.jobs[job.id] = nil
+        do { try persist(changed) }
+        catch { issue = "未使用的视频记录未能清理。"; return }
+        if let attempt = job.attempt { transport.discard(attempt) }
+        if let filename = job.filename, filename == job.id.uuidString + ".mp4" {
+            do { try FileManager.default.removeItem(at: directory.appending(path: filename)) }
+            catch { issue = "任务已删除，专用视频缓存未能清理。" }
+        }
+        updateActivities()
     }
     func connectBackground(completion: @escaping () -> Void) {
         transport.finishBackgroundEvents(completion)

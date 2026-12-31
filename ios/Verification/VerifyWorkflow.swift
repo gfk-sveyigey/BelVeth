@@ -53,6 +53,7 @@ enum VerifyWorkflow {
         let roundtrip = try JSONDecoder().decode(Workspace.self, from: JSONEncoder().encode(workspace))
         try require(roundtrip.drafts?[first.id]?.labels.phase == "prep", "Navigation/relaunch lost the local draft.")
         try workspace.editFrame(first, evidence: evidence, cid: clip.cid, clear: true)
+        try workspace.editFrame(first, evidence: evidence, cid: clip.cid, clear: true)
         try require(workspace.drafts?[first.id]?.labels == Labels() && workspace.drafts?[first.id]?.clearedLabels?.phase == "prep",
                     "Clearing is not safely reversible.")
         try require(workspace.task.results?[second.id] == neighbor && workspace.task.results?[first.id] == old,

@@ -6,6 +6,7 @@ import SwiftUI
 @MainActor
 final class LabelStore: ObservableObject {
     @Published private(set) var library = WorkspaceLibrary()
+    private(set) var libraryRecovered = true
     @Published private(set) var frame: DecodedFrame?
     @Published private(set) var candidate: DecodedFrame?
     @Published private(set) var replacingFrame = false
@@ -58,6 +59,7 @@ final class LabelStore: ObservableObject {
                 library = saved
             }
         } catch {
+            libraryRecovered = false
             issue = "无法恢复本机工作记录。\(error.localizedDescription)"
         }
         #if DEBUG
