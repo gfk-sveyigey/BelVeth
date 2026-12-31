@@ -89,9 +89,10 @@ final class FrameLabelerUITests: XCTestCase {
         app.launchArguments = ["--ui-fixture", "--ui-activity-sample"]
         app.launch()
         XCTAssertTrue(app.buttons["open-frame-list"].waitForExistence(timeout: 10))
-        Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(app.staticTexts["activity-evidence-status"].waitForExistence(timeout: 10))
+        capture("10-activitykit-request-result")
         XCUIDevice.shared.press(.home)
-        Thread.sleep(forTimeInterval: 2)
+        Thread.sleep(forTimeInterval: 5)
         capture("10-activitykit-display-sample-home")
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).press(forDuration: 1.2)
@@ -100,7 +101,7 @@ final class FrameLabelerUITests: XCTestCase {
         hierarchy.name = "ActivityKit-system-accessibility"
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
-        // The sample has a 20-second lifetime; app recovery also removes unknown activities.
+        // The explicit display sample expires after 60 seconds and is excluded from release builds.
         app.activate()
     }
 }

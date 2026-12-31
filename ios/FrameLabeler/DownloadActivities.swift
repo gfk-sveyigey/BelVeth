@@ -1,5 +1,6 @@
 import ActivityKit
 import Foundation
+import UIKit
 
 @MainActor
 final class DownloadActivities {
@@ -41,6 +42,12 @@ final class DownloadActivities {
         var retained = Set<UUID>()
         for activity in Activity<DownloadActivityAttributes>.activities {
             let id = activity.attributes.downloadID
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--ui-fixture") {
+                if id != Self.evidenceID { continue }
+                if ProcessInfo.processInfo.arguments.contains("--ui-activity-sample") { continue }
+            }
+            #endif
             guard let job = byID[id], !job.taskIDs.isEmpty, retained.insert(id).inserted else {
                 await activity.end(nil, dismissalPolicy: .immediate)
                 continue
@@ -65,23 +72,29 @@ final class DownloadActivities {
         }
     }
     #if DEBUG
-    static func showEvidenceSample() async {
+    private static let evidenceID = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+    static func showEvidenceSample() async -> String {
         // Explicitly marked display data; this checks the actual WidgetKit/ActivityKit
         // rendering on Simulator and is never used as evidence of a network transfer.
-        let id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+        let id = evidenceID
         for existing in Activity<DownloadActivityAttributes>.activities where existing.attributes.downloadID == id {
             await existing.end(nil, dismissalPolicy: .immediate)
         }
         do {
+            for _ in 0..<20 {
+                if UIApplication.shared.applicationState == .active { break }
+                try? await Task.sleep(for: .milliseconds(200))
+            }
             let state = DownloadActivityAttributes.ContentState(phase: "展示样例", received: 25_000_000,
                                                                  expected: 100_000_000, updated: Date())
             let activity = try Activity.request(attributes: DownloadActivityAttributes(downloadID: id, part: 1),
                                                 content: ActivityContent(state: state, staleDate: Date().addingTimeInterval(15)), pushType: nil)
             Task {
-                try? await Task.sleep(for: .seconds(20))
+                try? await Task.sleep(for: .seconds(60))
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
-        } catch { print("ActivityKit Simulator evidence unavailable: \(error.localizedDescription)") }
+            return "ActivityKit 展示样例已请求：\(activity.activityState)"
+        } catch { return "ActivityKit 展示样例不可用：\(error.localizedDescription)" }
     }
     #endif
 }

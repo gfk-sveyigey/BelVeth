@@ -45,13 +45,14 @@ jobs:
       - name: Verify and package unsigned IPA
         run: bash ios/Verification/package-unsigned.sh
       - name: Run isolated Simulator UI checks and collect actual screenshots
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
           set -o pipefail
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=[d for group in json.load(sys.stdin)["devices"].values() for d in group if d["isAvailable"] and "iPhone" in d["name"]]; print(next((d["udid"] for d in ds if "Pro" in d["name"]), ds[0]["udid"]))')
           xcrun simctl boot "$device" || true
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
           open -a Simulator --args -CurrentDeviceUDID "$device" || true
-          python3 -c 'import subprocess,sys; subprocess.run(["xcrun","simctl","bootstatus",sys.argv[1],"-b"],check=True,timeout=300)' "$device"
+          python3 -c 'import subprocess,sys; subprocess.run(["xcrun","simctl","bootstatus",sys.argv[1],"-b"],check=True,timeout=600)' "$device"
           cp ios/Verification/Fixtures/ui-silent.mp4 "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/FrameLabeler.app/ui-fixture.mp4"
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
             -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/simulator" \

@@ -39,6 +39,9 @@ struct LabelerView: View {
     @State private var exporting = false
     @State private var exportTask: TaskFile?
     @State private var confirmingDetach = false
+    #if DEBUG
+    @State private var activityEvidence = ""
+    #endif
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -110,7 +113,7 @@ struct LabelerView: View {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--ui-activity-sample") {
                 try? await Task.sleep(for: .seconds(1))
-                await DownloadActivities.showEvidenceSample()
+                activityEvidence = await DownloadActivities.showEvidenceSample()
             }
             #endif
         }
@@ -126,6 +129,9 @@ struct LabelerView: View {
 
     private var acquisition: some View {
         Form {
+            #if DEBUG
+            if !activityEvidence.isEmpty { Section { Text(activityEvidence).accessibilityIdentifier("activity-evidence-status") } }
+            #endif
             if let workspace = store.workspace {
                 Section {
                     LabeledContent("当前任务", value: workspace.task.frames.first?.source.title ?? "标注任务")
