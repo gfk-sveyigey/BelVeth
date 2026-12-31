@@ -687,6 +687,36 @@
         "DA_MissFortune19",
         "DA_Qiyana19"
       ]
+    },
+    {
+      "sample": "p2-2622250-723",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Swain19",
+      "rank": 1,
+      "top5": [
+        "DA_Swain19",
+        "DA_Pyke19",
+        "DA_Syndra19",
+        "DA_Ashe19",
+        "DA_Zac19"
+      ]
+    },
+    {
+      "sample": "p2-2622250-347",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Galio19",
+      "rank": 2,
+      "top5": [
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Alistar19",
+        "DA_Wukong19",
+        "DA_Garen19"
+      ]
     }
   ]
 }

@@ -583,5 +583,35 @@
       "DA_Yone19"
     ],
     "rank": 1
+  },
+  {
+    "sample": "p2-2622250-723",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Swain19",
+    "top5": [
+      "DA_DrMundo19",
+      "DA_Swain19",
+      "DA_Vi19",
+      "DA_Zeri19",
+      "DA_Amumu19"
+    ],
+    "rank": 2
+  },
+  {
+    "sample": "p2-2622250-347",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Galio19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Galio19",
+      "DA_Malzahar19",
+      "DA_Yone19",
+      "DA_Senna19"
+    ],
+    "rank": 2
   }
 ]

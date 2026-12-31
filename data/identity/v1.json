@@ -916,6 +916,56 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 2232250,
       "evidence": "选秀期间切回己方棋盘，不取选秀场。伊莉丝面板显示的两件装备与中央前排头顶图标顺序一致，脚下有青色选中圈。"
+    },
+    {
+      "sample_id": "p2-2622250-723",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 2622250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        723,
+        237,
+        781,
+        313
+      ],
+      "hero_id": "DA_Swain19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 2622250,
+      "evidence": "斯维因面板打开时，青色圈位于前排最右披风单位脚下；随后面板切换且该圈消失。"
+    },
+    {
+      "sample_id": "p2-2622250-347",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 2622250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        347,
+        195,
+        408,
+        313
+      ],
+      "hero_id": "DA_Galio19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 2622750,
+      "evidence": "半秒后鼠标及青圈均在前排最左白西装带翼单位，面板为加里奥；回取同一站位半秒前的图以避开鼠标。"
     }
   ]
 }
