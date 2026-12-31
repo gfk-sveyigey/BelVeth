@@ -27,89 +27,7 @@ struct LabelerView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if let workspace = store.workspace, let request = store.request {
-                    editor(workspace, request)
-                } else {
-                    ContentUnavailableView {
-                        Label("打开标注任务", systemImage: "film.stack")
-                    } description: {
-                        Text("导入时间戳 JSON，或用授权视频建立新任务。")
-                    } actions: {
-                        Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
-                            .buttonStyle(.borderedProminent)
-                        Button("新建任务", systemImage: "plus") { creating = true }
-                            .buttonStyle(.bordered)
-                    }
-                }
-            }
-            .disabled(store.importing)
-            .navigationTitle("逐帧标注")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button("新建任务", systemImage: "plus") { creating = true }
-                        Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
-                        if store.workspace != nil {
-                            Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: store.local == nil ? "folder" : "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
-                                .disabled(!store.canAttach)
-                        }
-                        Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
-                    } label: {
-                        Label("任务操作", systemImage: "ellipsis.circle")
-                    }
-                    .disabled(store.importing)
-                }
-                if let task = store.workspace?.task {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("导出 JSON", systemImage: "square.and.arrow.up") {
-                            exportTask = task
-                            exporting = true
-                        }
-                        .disabled(store.importing)
-                        .accessibilityLabel("导出标注 JSON 到文件")
-                    }
-                }
-            }
-            .safeAreaInset(edge: .top) {
-                if store.importing {
-                    ProgressView("正在准备任务或视频…").padding()
-                }
-                if let retryKind, !store.importing, store.issue == nil {
-                    Button("重试导入", systemImage: "arrow.clockwise") { fileType = retryKind }
-                        .buttonStyle(.bordered)
-                        .padding(8)
-                }
-            }
-            .navigationDestination(isPresented: $showingTasks) {
-                TaskListView(store: store)
-            }
-            .background {
-                Color.clear.sheet(item: $fileType) { kind in
-                    DocumentPicker(types: kind.types) { url in
-                        retryKind = nil
-                        if let url {
-                            retryKind = kind
-                            if kind == .video { store.attach(url) } else { store.importTask(url) }
-                        }
-                        fileType = nil
-                    }
-                }
-            }
-            .onChange(of: store.importing) { _, importing in
-                if !importing && store.issue == nil { retryKind = nil }
-            }
-            .fileExporter(isPresented: $exporting,
-                          document: exportTask.map { TaskDocument(task: $0) },
-                          contentType: .json, defaultFilename: "frame-labels-v\(exportTask?.schema_version ?? 1).json") { result in
-                defer { exportTask = nil }
-                switch result {
-                case .success:
-                    if let exportTask { store.recordExport(exportTask) }
-                case .failure(let error):
-                    store.issue = "无法导出 JSON。\(error.localizedDescription)"
-                }
-            }
+            taskContent
             .sheet(item: $observationEdit) { edit in
                 ObservationEditor(edit: edit) { replacement in
                     guard store.request?.id == edit.frameID else { return }
@@ -167,6 +85,96 @@ struct LabelerView: View {
                 Text(store.issue ?? "")
             }
         }
+    }
+
+    private var taskContent: some View {
+        Group {
+            if let workspace = store.workspace, let request = store.request {
+                editor(workspace, request)
+            } else {
+                ContentUnavailableView {
+                    Label("打开标注任务", systemImage: "film.stack")
+                } description: {
+                    Text("导入时间戳 JSON，或用授权视频建立新任务。")
+                } actions: {
+                    Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
+                        .buttonStyle(.borderedProminent)
+                    Button("新建任务", systemImage: "plus") { creating = true }
+                        .buttonStyle(.bordered)
+                }
+            }
+        }
+        .disabled(store.importing)
+        .navigationTitle("逐帧标注")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button("新建任务", systemImage: "plus") { creating = true }
+                    Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
+                    if store.workspace != nil {
+                        Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: store.local == nil ? "folder" : "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
+                            .disabled(!store.canAttach)
+                    }
+                    Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
+                } label: {
+                    Label("任务操作", systemImage: "ellipsis.circle")
+                }
+                .disabled(store.importing)
+            }
+            if let task = store.workspace?.task {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("导出 JSON", systemImage: "square.and.arrow.up") {
+                        exportTask = task
+                        exporting = true
+                    }
+                    .disabled(store.importing)
+                    .accessibilityLabel("导出标注 JSON 到文件")
+                }
+            }
+        }
+        .safeAreaInset(edge: .top) {
+            if store.importing {
+                ProgressView("正在准备任务或视频…").padding()
+            }
+            if let retryKind, !store.importing, store.issue == nil {
+                Button("重试导入", systemImage: "arrow.clockwise") { fileType = retryKind }
+                    .buttonStyle(.bordered)
+                    .padding(8)
+            }
+        }
+        .navigationDestination(isPresented: $showingTasks) {
+            TaskListView(store: store)
+        }
+        .background {
+            Color.clear.sheet(item: $fileType) { kind in
+                DocumentPicker(types: kind.types) { url in
+                    completeImport(url, kind: kind)
+                }
+            }
+        }
+        .onChange(of: store.importing) { _, importing in
+            if !importing && store.issue == nil { retryKind = nil }
+        }
+        .fileExporter(isPresented: $exporting,
+                      document: exportTask.map { TaskDocument(task: $0) },
+                      contentType: .json, defaultFilename: "frame-labels-v\(exportTask?.schema_version ?? 1).json") { result in
+            defer { exportTask = nil }
+            switch result {
+            case .success:
+                if let exportTask { store.recordExport(exportTask) }
+            case .failure(let error):
+                store.issue = "无法导出 JSON。\(error.localizedDescription)"
+            }
+        }
+    }
+
+    private func completeImport(_ url: URL?, kind: ImportKind) {
+        retryKind = nil
+        if let url {
+            retryKind = kind
+            if kind == .video { store.attach(url) } else { store.importTask(url) }
+        }
+        fileType = nil
     }
 
     private func editor(_ workspace: Workspace, _ request: FrameRequest) -> some View {
