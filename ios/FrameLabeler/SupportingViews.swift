@@ -159,7 +159,7 @@ struct DocumentPicker: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(completion: completion) }
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let controller = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: false)
+        let controller = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
         controller.delegate = context.coordinator
         controller.allowsMultipleSelection = false
         return controller
@@ -169,14 +169,21 @@ struct DocumentPicker: UIViewControllerRepresentable {
 
     final class Coordinator: NSObject, UIDocumentPickerDelegate {
         let completion: (URL?) -> Void
+        private var completed = false
 
         init(completion: @escaping (URL?) -> Void) { self.completion = completion }
 
         func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            completion(urls.first)
+            finish(urls.first)
         }
 
-        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { completion(nil) }
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finish(nil) }
+
+        private func finish(_ url: URL?) {
+            guard !completed else { return }
+            completed = true
+            completion(url)
+        }
     }
 }
 

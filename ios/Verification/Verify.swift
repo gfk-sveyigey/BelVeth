@@ -6,10 +6,11 @@ struct Verify {
         if !condition { throw LabelError(message) }
     }
 
-    static func main() throws {
+    static func main() async throws {
         try VerifyRedirects.run()
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let decoder = JSONDecoder()
+        try await VerifyImports.run(task: directory.appendingPathComponent("authorized-qitu-task.json"))
         for name in ["authorized-bilibili-task.json", "authorized-qitu-task.json"] {
             let original = try decoder.decode(TaskFile.self, from: Data(contentsOf: directory.appendingPathComponent(name))).validated()
             var edited = original

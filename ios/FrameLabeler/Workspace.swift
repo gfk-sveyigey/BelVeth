@@ -96,32 +96,19 @@ final class LabelStore: ObservableObject {
     func importTask(_ url: URL) {
         guard !importing else { return }
         importing = true
+        let copy = ImportStorage.beginCopy(url, kind: .task, into: directory)
         Task {
             defer { importing = false }
             do {
                 let task = try await Task.detached {
-                    try Self.readScoped(url) { local in
-                        try JSONDecoder().decode(TaskFile.self, from: Data(contentsOf: local))
-                    }
+                    let local = try await copy.value
+                    return try ImportStorage.readTask(local)
                 }.value
                 try activate(task)
             } catch {
-                issue = "无法导入任务。请核对 JSON 格式和文件权限后重试。\(error.localizedDescription)"
+                issue = "无法导入任务副本。请确认文件已下载到设备、扩展名为 .json 且任务格式正确，再重试。\(error.localizedDescription)"
             }
         }
-    }
-
-    private nonisolated static func readScoped<T>(_ url: URL, read: (URL) throws -> T) throws -> T {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        var coordinationError: NSError?
-        var result: Result<T, Error>?
-        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) {
-            local in result = Result { try read(local) }
-        }
-        if let coordinationError { throw coordinationError }
-        guard let result else { throw LabelError("文件供应商没有提供可读文件。") }
-        return try result.get()
     }
 
     private func remoteDirectory(_ id: String) -> URL {
@@ -190,33 +177,34 @@ final class LabelStore: ObservableObject {
 
     func attach(_ source: URL) {
         guard !importing, canAttach, let workspace, let request else { return }
-        guard ["mp4", "mov", "m4v"].contains(source.pathExtension.lowercased()) else {
-            issue = "请选择 MP4、MOV 或 M4V 视频。"
-            return
-        }
         importing = true
-        let filename = UUID().uuidString + "." + source.pathExtension.lowercased()
-        let target = directory.appending(path: filename)
+        let copy = ImportStorage.beginCopy(source, kind: .video, into: directory)
         Task {
             defer { importing = false }
+            var uncommitted: URL?
             do {
-                try await Task.detached(priority: .userInitiated) {
-                    try Self.readScoped(source) { local in
-                        try FileManager.default.copyItem(at: local, to: target)
-                    }
-                    let tracks = try await AVURLAsset(url: target).loadTracks(withMediaType: .video)
-                    guard tracks.count == 1 else { throw LabelError("文件需要一条主视频轨。") }
-                }.value
+                let target = try await copy.value
+                uncommitted = target
+                let asset = AVURLAsset(url: target)
+                let tracks = try await asset.loadTracks(withMediaType: .video)
+                let playable = try await asset.load(.isPlayable)
+                guard tracks.count == 1, playable else {
+                    throw LabelError("副本需要一条系统可读的主视频轨。")
+                }
                 var changed = workspace
-                changed.videos[request.source.key] = LocalVideo(filename: filename, displayName: source.lastPathComponent)
+                changed.videos[request.source.key] = LocalVideo(filename: target.lastPathComponent, displayName: source.lastPathComponent)
                 try save(changed)
-                if let replaced = workspace.videos[request.source.key] {
+                uncommitted = nil
+                if let replaced = workspace.videos[request.source.key],
+                   !library.workspaces.values.contains(where: { item in
+                       item.videos.values.contains { $0.filename == replaced.filename }
+                   }) {
                     try? FileManager.default.removeItem(at: directory.appending(path: replaced.filename))
                 }
                 refresh()
             } catch {
-                try? FileManager.default.removeItem(at: target)
-                issue = "未能绑定本地视频。\(error.localizedDescription)"
+                if let uncommitted { try? FileManager.default.removeItem(at: uncommitted) }
+                issue = "无法导入视频副本。请确认文件已下载到设备、可正常播放且有足够空间，再重试。\(error.localizedDescription)"
             }
         }
     }

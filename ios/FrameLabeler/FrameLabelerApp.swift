@@ -18,7 +18,6 @@ struct LabelerView: View {
     @State private var exportTask: TaskFile?
     @State private var unitPosition: UnitPosition?
     @State private var creating = false
-    @State private var attaching = false
     @State private var zoom: UIImage?
 
     var body: some View {
@@ -47,7 +46,7 @@ struct LabelerView: View {
                         Button("新建任务", systemImage: "plus") { creating = true }
                         Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
                         if store.workspace != nil {
-                            Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: "folder") { attaching = true }
+                            Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: "folder") { fileType = .video }
                                 .disabled(!store.canAttach)
                         }
                         Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
@@ -80,13 +79,16 @@ struct LabelerView: View {
             .navigationDestination(isPresented: $showingTasks) {
                 TaskListView(store: store)
             }
-            .sheet(item: $fileType) { kind in
-                DocumentPicker(types: kind == .video ? [.movie, .mpeg4Movie, .quickTimeMovie] : [.json]) { url in
-                    fileType = nil
-                    retryKind = nil
-                    guard let url else { return }
-                    retryKind = kind
-                    if kind == .video { store.attach(url) } else { store.importTask(url) }
+            .background {
+                Color.clear.sheet(item: $fileType) { kind in
+                    DocumentPicker(types: kind.types) { url in
+                        retryKind = nil
+                        if let url {
+                            retryKind = kind
+                            if kind == .video { store.attach(url) } else { store.importTask(url) }
+                        }
+                        fileType = nil
+                    }
                 }
             }
             .onChange(of: store.importing) { _, importing in
@@ -112,11 +114,6 @@ struct LabelerView: View {
                         labels.units = units.isEmpty ? nil : units
                     }
                 }
-            }
-            .confirmationDialog("绑定授权原视频", isPresented: $attaching, titleVisibility: .visible) {
-                Button("选择视频文件") { fileType = .video }
-            } message: {
-                Text("请选择对应当前来源和分 P 的完整视频。标注时间从该分 P 的 PTS 起算。")
             }
             .sheet(isPresented: $creating) { NewTaskView(store: store) }
             .fullScreenCover(isPresented: Binding(get: { zoom != nil }, set: { if !$0 { zoom = nil } })) {
@@ -273,7 +270,8 @@ struct LabelerView: View {
         if let local = store.local {
             LabeledContent("本地视频", value: local.displayName)
         } else if store.canAttach {
-            Button("绑定本地视频", systemImage: "folder") { attaching = true }
+            Button("绑定本地视频", systemImage: "folder") { fileType = .video }
+                .accessibilityHint("导入对应来源及分 P 的完整授权视频副本")
         }
         if request.source.bvid != nil, !store.online, store.local == nil {
             Button("读取授权 B站视频轨", systemImage: "film") { store.enableOnline() }
@@ -293,6 +291,12 @@ struct LabelerView: View {
     private enum ImportKind: String, Identifiable {
         case task, video
         var id: String { rawValue }
+        var types: [UTType] {
+            switch self {
+            case .task: [.json]
+            case .video: [.mpeg4Movie, .quickTimeMovie] + [UTType(filenameExtension: "m4v")].compactMap { $0 }
+            }
+        }
     }
 }
 
