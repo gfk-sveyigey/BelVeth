@@ -156,32 +156,34 @@ final class Bilibili {
         } ?? []
         var seen = Set<URL>()
         let urls = tracks.flatMap { track in
-            let candidates = ([track.baseUrl ?? track.base_url ?? ""] + (track.backupUrl ?? track.backup_url ?? []))
+            ([track.baseUrl ?? track.base_url ?? ""] + (track.backupUrl ?? track.backup_url ?? []))
                 .compactMap { URL(string: $0) }
-            // Prefer the provider's own CDN for each representation when both mirrors are public.
-            return candidates.filter { $0.host != "upos-hz-mirrorakam.akamaized.net" } +
-                candidates.filter { $0.host == "upos-hz-mirrorakam.akamaized.net" }
         }.filter {
-            BilibiliHosts.secure($0) && $0.host.map(BilibiliHosts.video) == true && seen.insert($0).inserted
+            BilibiliHosts.secure($0) && $0.host.map(PublicMediaHost.eligibleName) == true && seen.insert($0).inserted
         }
         guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
         var lastError: Error = LabelError("独立视频轨不可用。")
-        var mirrorFailure: RedirectFailure?
+        var downgrade: RedirectFailure?
         func reportedError(_ error: Error) -> Error {
-            guard let mirrorFailure else { return error }
-            return LabelError("\(mirrorFailure.message)\n备用轨：\(error.localizedDescription)")
+            guard let downgrade else { return error }
+            return LabelError("\(downgrade.message)\n备用轨：\(error.localizedDescription)")
         }
         for url in urls {
+            guard let host = url.host, await Task.detached(operation: { PublicMediaHost.resolvesPublicly(host) }).value else {
+                lastError = LabelError("独立视频轨的主机未解析到有效公网地址（\(url.host ?? "未知")）。")
+                continue
+            }
+            try Task.checkCancellation()
             var download = request(url)
             download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
-            let redirects = BilibiliRedirects(download)
+            let redirects = BilibiliRedirects(download, publicMedia: true)
             let temporary: URL
             let response: URLResponse
             do { (temporary, response) = try await session.download(for: download, delegate: redirects) }
             catch {
                 try Task.checkCancellation()
                 if let failure = redirects.failure {
-                    if failure.reason == .unverifiedMirror { mirrorFailure = failure }
+                    if failure.reason == .insecureTransport { downgrade = failure }
                     else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                     if failure.canTryBackup { continue }
                     throw reportedError(lastError)
@@ -196,7 +198,7 @@ final class Bilibili {
             }
             defer { try? FileManager.default.removeItem(at: temporary) }
             if let failure = redirects.finalFailure(for: response) {
-                if failure.reason == .unverifiedMirror { mirrorFailure = failure }
+                if failure.reason == .insecureTransport { downgrade = failure }
                 else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                 if failure.canTryBackup { continue }
                 throw reportedError(lastError)
@@ -213,10 +215,25 @@ final class Bilibili {
             }
             try Task.checkCancellation()
             try FileManager.default.moveItem(at: temporary, to: target)
+            do {
+                let asset = AVURLAsset(url: target)
+                let video = try await asset.loadTracks(withMediaType: .video)
+                let audio = try await asset.loadTracks(withMediaType: .audio)
+                let playable = try await asset.load(.isPlayable)
+                let protected = try await asset.load(.hasProtectedContent)
+                guard video.count == 1, audio.isEmpty, playable, !protected else {
+                    throw LabelError("响应需要是一条可解码的无音频公开视频轨。")
+                }
+            } catch {
+                try? FileManager.default.removeItem(at: target)
+                try Task.checkCancellation()
+                lastError = LabelError("独立视频轨校验失败，服务器未返回可解码的无音频公开视频。")
+                continue
+            }
             return
         }
-        if let mirrorFailure, urls.count == 1 {
-            throw LabelError("\(mirrorFailure.message)\n播放 API 未提供其它符合条件的备用轨。")
+        if let downgrade, urls.count == 1 {
+            throw LabelError("\(downgrade.message)\n播放 API 未提供其它符合条件的备用轨。")
         }
         throw reportedError(lastError)
     }

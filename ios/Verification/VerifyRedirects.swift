@@ -5,105 +5,87 @@ import FoundationNetworking
 
 enum VerifyRedirects {
     static func run() throws {
-        let primary = URL(string: "https://upos-sz-mirrorcosov.bilivideo.com/track.m4s?token=example")!
-        let mirror = URL(string: "https://upos-hz-mirrorakam.akamaized.net/track.m4s?token=alternate")!
-        let response = HTTPURLResponse(url: primary, statusCode: 302, httpVersion: "HTTP/1.1",
-                                       headerFields: ["Location": mirror.absoluteString])!
-        var request = URLRequest(url: primary)
+        let start = URL(string: "https://upos-sz-mirrorhw.bilivideo.com/track.m4s?token=original")!
+        var request = URLRequest(url: start)
         request.httpMethod = "GET"
         request.setValue("bytes=10-99", forHTTPHeaderField: "Range")
         request.setValue("test-agent", forHTTPHeaderField: "User-Agent")
         request.setValue("https://www.bilibili.com/video/BV1MZ2zzZEmz/", forHTTPHeaderField: "Referer")
         request.setValue("example", forHTTPHeaderField: "Authorization")
         request.setValue("example", forHTTPHeaderField: "Cookie")
-        let allowed = BilibiliRedirects(request)
-        let next = allowed.redirected(from: response, proposed: mirror)
-        try Verify.require(next?.url == mirror && next?.httpMethod == "GET", "Public mirror 302 was rejected.")
-        for header in ["Range", "User-Agent", "Referer"] {
-            try Verify.require(next?.value(forHTTPHeaderField: header) == request.value(forHTTPHeaderField: header),
-                               "Redirect lost \(header).")
+        let hostCheck: @Sendable (String) -> Bool = { $0 != "private-dns.example.org" }
+        func media(_ source: URLRequest = request) -> BilibiliRedirects {
+            BilibiliRedirects(source, publicMedia: true, resolvePublic: hostCheck)
         }
-        try Verify.require(next?.value(forHTTPHeaderField: "Authorization") == nil &&
-                           next?.value(forHTTPHeaderField: "Cookie") == nil, "Redirect carried credentials.")
+        func response(_ source: URL, _ target: String) -> HTTPURLResponse {
+            HTTPURLResponse(url: source, statusCode: 302, httpVersion: "HTTP/1.1", headerFields: ["Location": target])!
+        }
 
-        try Verify.require(allowed.redirected(from: response, proposed: primary) == nil &&
-                           allowed.failure?.reason == .loop && allowed.failure?.canTryBackup == true,
-                           "Redirect loop should stop this mirror and allow backup.")
-        let rejections: [(String, RedirectFailure.Reason)] = [
+        let allowed = media()
+        let publicDestinations = [
+            "https://new-cdn.example.org/track.m4s?token=alternate",
+            "https://sd15.huatongcloud.com/track.m4s?token=alternate",
+            "https://upos-hz-mirrorakam.akamaized.net/track.m4s"
+        ]
+        for target in publicDestinations {
+            let next = allowed.redirected(from: response(start, target), proposed: URL(string: target))
+            try Verify.require(next?.url?.absoluteString == target && next?.httpMethod == "GET", "Public HTTPS 302 was rejected.")
+            for header in ["Range", "User-Agent", "Referer"] {
+                try Verify.require(next?.value(forHTTPHeaderField: header) == request.value(forHTTPHeaderField: header),
+                                   "Redirect lost \(header).")
+            }
+            try Verify.require(next?.value(forHTTPHeaderField: "Authorization") == nil &&
+                               next?.value(forHTTPHeaderField: "Cookie") == nil, "Redirect carried credentials.")
+        }
+        try Verify.require(allowed.redirected(from: response(start, start.absoluteString), proposed: start) == nil &&
+                           allowed.failure?.reason == .loop, "Repeated URL was not rejected.")
+        let blocked: [(String, RedirectFailure.Reason)] = [
+            ("http://sd15.huatongcloud.com/track.m4s?token=hidden", .insecureTransport),
             ("https://passport.bilibili.com/login", .access),
-            ("https://upos-sz-mirrorcosov.bilivideo.com/verify", .access),
-            ("http://upos-sz-mirrorcosov.bilivideo.com/track.m4s", .untrusted),
-            ("https://another.akamaized.net/track.m4s", .untrusted),
-            ("https://upos-hz-mirrorakam.akamaized.net.example.org/track.m4s?token=hidden", .untrusted),
-            ("https://bilivideo.com.example.org/track.m4s", .untrusted),
-            ("https://fakebilivideo.com/track.m4s", .untrusted),
-            ("https://upos-sz-mirrorcosov.bilivideo.com:444/track.m4s", .untrusted),
-            ("https://person:secret@upos-sz-mirrorcosov.bilivideo.com/track.m4s", .untrusted)
+            ("https://new-cdn.example.org/verify", .access),
+            ("https://private-dns.example.org/media", .untrusted),
+            ("https://127.0.0.1/track.m4s", .untrusted),
+            ("https://[::1]/track.m4s", .untrusted),
+            ("https://file.local/track.m4s", .untrusted),
+            ("https://new-cdn.example.org:444/track.m4s", .untrusted),
+            ("ftp://new-cdn.example.org/track.m4s", .untrusted),
+            ("https://person:secret@new-cdn.example.org/track.m4s", .untrusted),
         ]
-        for (target, reason) in rejections {
-            let policy = BilibiliRedirects(request)
-            try Verify.require(policy.redirected(from: response, proposed: URL(string: target)) == nil &&
-                               policy.failure?.reason == reason && policy.failure?.canTryBackup == false,
-                               "Unsafe or access-related redirect was not stopped.")
-            try Verify.require(policy.failure?.message.contains("token=") == false &&
-                               policy.failure?.message.contains("secret") == false,
-                               "Redirect report exposed query or credentials.")
+        for (target, reason) in blocked {
+            let policy = media()
+            let reply = response(start, target)
+            try Verify.require(policy.redirected(from: reply, proposed: URL(string: target)) == nil &&
+                               policy.failure?.reason == reason &&
+                               policy.failure?.canTryBackup == (reason == .insecureTransport),
+                               "Unsafe, non-public or access-related redirect was not stopped.")
+            let diagnostic = policy.finalFailure(for: reply)?.message ?? ""
+            try Verify.require(diagnostic.contains("HTTP 302") && diagnostic.contains(start.host!) &&
+                               !diagnostic.contains("token=") && !diagnostic.contains("secret"),
+                               "Redirect report omitted status or disclosed signed material.")
         }
-        let unknown = BilibiliRedirects(request)
-        _ = unknown.redirected(from: response, proposed: URL(string: "https://invalid.example/track.m4s?token=hidden"))
-        let diagnostic = unknown.failure?.message ?? ""
-        try Verify.require(diagnostic.contains("HTTP 302") && diagnostic.contains(primary.host!) &&
-                           diagnostic.contains("invalid.example") && !diagnostic.contains("track.m4s"),
-                           "Diagnostic omitted hosts/status or disclosed a signed path.")
-        let reverseResponse = HTTPURLResponse(url: mirror, statusCode: 302, httpVersion: "HTTP/1.1",
-                                              headerFields: ["Location": primary.absoluteString])!
-        let reverse = BilibiliRedirects(URLRequest(url: mirror))
-        try Verify.require(reverse.redirected(from: reverseResponse, proposed: primary)?.url == primary,
-                           "Confirmed CDN cross-domain redirect did not work in reverse.")
-        let missing = BilibiliRedirects(request)
-        try Verify.require(missing.redirected(from: response, proposed: nil) == nil &&
-                           missing.failure?.canTryBackup == true, "Missing location blocked backup.")
-        let bounded = BilibiliRedirects(request)
+        let api = URL(string: "https://api.bilibili.com/x/player/playurl")!
+        let page = URL(string: "https://b23.tv/demo")!
+        let candidate = publicDestinations[0]
+        for source in [api, page] {
+            let nonMedia = BilibiliRedirects(URLRequest(url: source))
+            try Verify.require(nonMedia.redirected(from: response(source, candidate), proposed: URL(string: candidate)) == nil,
+                               "The media redirect rules leaked into an API or page request.")
+        }
+
+        let rangeBound = media()
         for hop in 1...6 {
-            let candidate = URL(string: "https://upos-sz-mirrorcosov.bilivideo.com/track.m4s?hop=\(hop)")!
-            try Verify.require((bounded.redirected(from: response, proposed: candidate) != nil) == (hop <= 5),
-                               "Redirect hop limit was incorrect.")
+            let target = "https://new-cdn.example.org/media?hop=\(hop)"
+            try Verify.require((rangeBound.redirected(from: response(start, target), proposed: URL(string: target)) != nil) == (hop <= 5),
+                               "The redirect hop limit was incorrect.")
         }
-        let hw = URL(string: "https://upos-sz-mirrorhw.bilivideo.com/track.m4s?token=one")!
-        let target = "sd15.huatongcloud.com"
-        for scheme in ["http", "https"] {
-            let redirected = URL(string: "\(scheme)://\(target)/track.m4s?signature=private")!
-            let reported = HTTPURLResponse(url: hw, statusCode: 302, httpVersion: "HTTP/1.1",
-                                           headerFields: ["Location": redirected.absoluteString])!
-            let policy = BilibiliRedirects(URLRequest(url: hw))
-            try Verify.require(policy.redirected(from: reported, proposed: redirected) == nil &&
-                               policy.failure?.reason == .unverifiedMirror && policy.failure?.canTryBackup == true,
-                               "Reported mirror must not be contacted; use an API-provided alternate.")
-            let final = BilibiliRedirects(URLRequest(url: hw)).finalFailure(for: reported)
-            try Verify.require(final == policy.failure && final?.message.contains(target) == true &&
-                               final?.message.contains("signature") == false,
-                               "Final 302 did not preserve safe diagnostics and backup classification.")
-            let fromOtherOrigin = BilibiliRedirects(request)
-            let foreign = HTTPURLResponse(url: primary, statusCode: 302, httpVersion: "HTTP/1.1",
-                                          headerFields: ["Location": redirected.absoluteString])!
-            try Verify.require(fromOtherOrigin.redirected(from: foreign, proposed: redirected) == nil &&
-                               fromOtherOrigin.failure?.canTryBackup == false,
-                               "An unverified mirror request from an unrelated source was treated as a mirror failure.")
+        for address: [UInt8] in [[127,0,0,1], [10,0,0,1], [192,168,1,1], [169,254,2,1], [172,16,3,4],
+                                   [100,64,0,1], [0xfd] + Array(repeating: 0, count: 15),
+                                   Array(repeating: 0, count: 10) + [255,255,127,0,0,1]] {
+            try Verify.require(!PublicMediaHost.publicAddress(address), "Non-public DNS answer was accepted.")
         }
-        let fakeTargets = [
-            "ftp://sd15.huatongcloud.com/track.m4s",
-            "https://sd15.huatongcloud.com:444/track.m4s",
-            "https://sd15.huatongcloud.com.example.org/track.m4s",
-            "https://127.0.0.1/track.m4s",
-            "https://sd15.huatongcloud.com/login"
-        ]
-        let hwResponse = HTTPURLResponse(url: hw, statusCode: 302, httpVersion: "HTTP/1.1", headerFields: nil)!
-        for fake in fakeTargets {
-            let policy = BilibiliRedirects(URLRequest(url: hw))
-            try Verify.require(policy.redirected(from: hwResponse, proposed: URL(string: fake)) == nil &&
-                               policy.failure?.canTryBackup == false,
-                               "Invalid scheme, private destination, lookalike or login was accepted.")
-        }
-        print("302: CDN accepted, approved headers retained, credentials removed, permission and unsafe destinations rejected, loops bounded; unverified Huatong endpoint is never contacted and uses API alternate only.")
+        try Verify.require(PublicMediaHost.publicAddress([1,1,1,1]) &&
+                           PublicMediaHost.publicAddress([0x26,0x06] + Array(repeating: 0, count: 13) + [1]),
+                           "Global DNS answers were rejected.")
+        print("302: public HTTPS media including Huatong, HTTP fallback, public DNS checks, credentials stripped, page/API restrictions unchanged.")
     }
 }
