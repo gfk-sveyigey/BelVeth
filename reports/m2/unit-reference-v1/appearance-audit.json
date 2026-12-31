@@ -837,6 +837,51 @@
         "DA_Nidalee19",
         "DA_Senna19"
       ]
+    },
+    {
+      "sample": "d29-p7-465250-347",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Gnar19",
+      "rank": 22,
+      "top5": [
+        "DA_Xayah19",
+        "DA_Wukong19",
+        "DA_Nidalee19",
+        "DA_Jhin19",
+        "DA_Draven19"
+      ]
+    },
+    {
+      "sample": "p6-337750-378",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Aphelios19",
+      "rank": 84,
+      "top5": [
+        "DA_Wukong19",
+        "DA_Alune19",
+        "DA_Garen19",
+        "DA_Yuumi19",
+        "DA_Kayle19"
+      ]
+    },
+    {
+      "sample": "p6-2480750-655",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Leona19",
+      "rank": 2,
+      "top5": [
+        "DA_Nunu19",
+        "DA_Leona19",
+        "DA_Varus19",
+        "DA_Locke19",
+        "DA_Vayne19"
+      ]
     }
   ]
 }

@@ -64,6 +64,25 @@
       "match_id": "BV1xK2kzwE2a-P4-4B",
       "split": "holdout",
       "basis": "P4早段为C组、晚段直播为D组；全P保守留出，不将分组数当独立场数。"
+    },
+    "29D": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-P7-B-Flancy",
+      "cid": 44893602369,
+      "split": "train",
+      "basis": "29日B组被观察玩家Flancy，沿用29日开发侧。"
+    },
+    "6A": {
+      "match_id": "BV1xK2kzwE2a-P6-6A",
+      "cid": 44920143946,
+      "split": "holdout",
+      "basis": "30日P6早段4-6，晚段重开后4-3；同一分P全部留出。"
+    },
+    "6B": {
+      "match_id": "BV1xK2kzwE2a-P6-6B",
+      "cid": 44920143946,
+      "split": "holdout",
+      "basis": "30日P6早段4-6，晚段重开后4-3；同一分P全部留出。"
     }
   },
   "samples": [
@@ -1199,6 +1218,81 @@
       "evidence_kind": "panel_unique_items",
       "evidence_pts_ms": 3090250,
       "evidence": "面板的橙刃、紫甲、白色时钟三枚图标与后排左部重甲单位头顶图标及顺序吻合；前排左侧虽也持巨武器但装备不同。"
+    },
+    {
+      "sample_id": "d29-p7-465250-347",
+      "part": 7,
+      "match_key": "29D",
+      "pts_ms": 465250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-6",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        347,
+        429,
+        393,
+        471
+      ],
+      "hero_id": "DA_Gnar19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 465250,
+      "evidence": "战斗中纳尔面板665/900无装，与己方左下角绿条的剩余血量相符。单位脚下浅色圈在相邻帧持续跟随，区别于底边备战席；保留战斗特效遮挡。"
+    },
+    {
+      "sample_id": "p6-337750-378",
+      "part": 6,
+      "match_key": "6A",
+      "pts_ms": 337750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        378,
+        84,
+        421,
+        143
+      ],
+      "hero_id": "DA_Aphelios19",
+      "visibility": "partial",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 337750,
+      "evidence": "厄斐琉斯面板三件装备与对手后排左端亮格单位头顶图标及顺序一致，非右邻无同组合单位。"
+    },
+    {
+      "sample_id": "p6-2480750-655",
+      "part": 6,
+      "match_key": "6B",
+      "pts_ms": 2480750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        655,
+        235,
+        717,
+        314
+      ],
+      "hero_id": "DA_Leona19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 2480750,
+      "evidence": "蕾欧娜面板两星、三件装备，前排右端唯一三件图标按序匹配，脚下青圈。取金色羁绊特效出现前的单位图。"
     }
   ]
 }

@@ -733,5 +733,50 @@
       "DA_Yorick19"
     ],
     "rank": 12
+  },
+  {
+    "sample": "d29-p7-465250-347",
+    "split": "train",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Gnar19",
+    "top5": [
+      "DA_Xayah19",
+      "DA_Braum19",
+      "DA_Bard19",
+      "DA_Yunara19",
+      "DA_Draven19"
+    ],
+    "rank": 9
+  },
+  {
+    "sample": "p6-337750-378",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Aphelios19",
+    "top5": [
+      "DA_Malzahar19",
+      "DA_Janna19",
+      "DA_BaronNashor19",
+      "DA_Yuumi19",
+      "DA_Jhin19"
+    ],
+    "rank": 50
+  },
+  {
+    "sample": "p6-2480750-655",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Leona19",
+    "top5": [
+      "DA_Leona19",
+      "DA_Vi19",
+      "DA_Zeri19",
+      "DA_AkaliKDA19",
+      "DA_Shyvana19"
+    ],
+    "rank": 1
   }
 ]
