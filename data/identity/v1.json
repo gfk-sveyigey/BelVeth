@@ -692,6 +692,54 @@
       "visibility": "clear",
       "evidence_kind": "manual_mesh_comparison",
       "evidence": "无详情面板。独立按原片右端单位与固定19.2模型多角度比对：蓝头红帽骑手、左右尖耳、粉色兽首、橙黄腹甲和紫色四肢位置同时吻合。未用分类器排名建标签；此条是外观复核，评估时与面板类分开。"
+    },
+    {
+      "sample_id": "p1-1588250-450",
+      "part": 1,
+      "pts_ms": 1588250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-4",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        450,
+        402,
+        491,
+        467
+      ],
+      "hero_id": "DA_TwistedFate19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence": "右侧崔斯特面板打开；己方后排左侧红衣单位脚下有青色选中圈，取圈内单位，不含头顶卡牌或面板。",
+      "evidence_pts_ms": 1588250
+    },
+    {
+      "sample_id": "p1-2300250-670",
+      "part": 1,
+      "pts_ms": 2300250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-2",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        670,
+        167,
+        767,
+        266
+      ],
+      "hero_id": "DA_DrMundo19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence": "侦察阿陈棋盘；右侧两星蒙多医生无装备，鼠标指在前排中央无装备的衬衫领带单位身上，脚下有淡青色圈，造型与面板一致。",
+      "evidence_pts_ms": 2300250
     }
   ]
 }

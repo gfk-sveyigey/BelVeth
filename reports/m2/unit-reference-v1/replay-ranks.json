@@ -448,5 +448,35 @@
       "DA_BaronNashor19"
     ],
     "rank": 1
+  },
+  {
+    "sample": "p1-1588250-450",
+    "split": "train",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_TwistedFate19",
+    "top5": [
+      "DA_TwistedFate19",
+      "DA_BaronNashor19",
+      "DA_Mel19",
+      "DA_Viego19",
+      "DA_Karthus19"
+    ],
+    "rank": 1
+  },
+  {
+    "sample": "p1-2300250-670",
+    "split": "train",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_DrMundo19",
+    "top5": [
+      "DA_Karthus19",
+      "DA_Viego19",
+      "DA_Shyvana19",
+      "DA_AkaliKDA19",
+      "DA_Vi19"
+    ],
+    "rank": 21
   }
 ]

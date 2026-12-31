@@ -552,6 +552,36 @@
         "DA_Neeko19",
         "DA_Leona19"
       ]
+    },
+    {
+      "sample": "p1-1588250-450",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_TwistedFate19",
+      "rank": 10,
+      "top5": [
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_Ziggs19",
+        "DA_Tristana19",
+        "DA_19_Ahri"
+      ]
+    },
+    {
+      "sample": "p1-2300250-670",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_DrMundo19",
+      "rank": 31,
+      "top5": [
+        "DA_Vayne19",
+        "DA_Ekko19",
+        "DA_Akali_TrueDamage19",
+        "DA_AkaliKDA19",
+        "DA_Swain19"
+      ]
     }
   ]
 }
