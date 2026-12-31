@@ -281,3 +281,5 @@
 - M2 两日批扫第二批：从已有索引补到纳尔、厄斐琉斯、蕾欧娜的真实场上图，拒收两张仅备战席的面板目标。固定权重复测全部 52 张，三张均未首选命中。覆盖 39/94，仍缺 55 个 ID；见[原片复核结果](../reports/m2/shenchao-dec-scan/report.md)。
 
 - M1/M2 逐帧标注采样子任务：交付 [iOS 工程、操作步骤和版本化 JSON](../ios/README.md)，附已有授权片源的真实采样时间和独立静音视频。Linux 通过 Swift 语法检查、两份任务的标注与跳过结果往返、项目及共享 scheme 引用检查，以及 FFmpeg 四个不同帧和两个无匹配时间的核验。macOS/Xcode 实机编译、AVFoundation 解码、B站实时端点和签名安装待有对应环境后核验。
+
+- M1/M2 标注工具打包子任务：[GitHub Actions 实跑](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53027398348)在 macOS runner 与 Xcode 16.4 上通过模拟器构建和无签名真机归档。下载复核[归档 artifact](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53027398348/artifacts/18354859512)，确认包含 iPhoneOS 应用及本地样例、没有代码签名。Ad Hoc IPA 手动导出流程已配置入口，尚缺 Apple Distribution 证书、匹配的设备描述文件和仓库签名环境。
