@@ -12,7 +12,7 @@ class IdentityManifestTest(unittest.TestCase):
         groups = {}
         seen = set()
         for r in m['samples']:
-            source = m['matches'][str(r['part'])]
+            source = m['matches'][r.get('match_key',str(r['part']))]
             group = source['match_id']
             self.assertEqual(groups.setdefault(group, source['split']), source['split'])
             self.assertNotIn(r['sample_id'], seen)

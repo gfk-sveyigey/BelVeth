@@ -1,0 +1,757 @@
+{
+  "pin": "tft-live-windows-rls-19.2.0-6202275-7F877A6B680FC29B",
+  "units": [
+    {
+      "id": "DA_19_Ahri",
+      "name": "阿狸",
+      "key": "ahri19",
+      "package": "/Set_19/Champions/Ahri/DA_Ahri19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ahri19.glb",
+      "sha256": "03313129f2690b3401aac621c0796bb94f1ce8a1903c329bb1440bbad9e78b97"
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "阿卡丽",
+      "key": "akalikda19",
+      "package": "/Set_19/Champions/Akali_KDA/DA_AkaliKDA19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/akalikda19.glb",
+      "sha256": "a706ca5913c3fbbc8a93465cabb5547353e05b1bde5a8d44b4862f761782a802"
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "阿卡丽",
+      "key": "akali_truedamage19",
+      "package": "/Set_19/Champions/Akali_TrueDamage/DA_Akali_TrueDamage19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/akali_truedamage19.glb",
+      "sha256": "beaf4cdac9c3644f8c78887c364b2ffc378b805744d36dbb751f7519e0baa3f3"
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "阿利斯塔",
+      "key": "alistar19",
+      "package": "/Set_19/Champions/Alistar/DA_Alistar19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/alistar19.glb",
+      "sha256": "9d0c97e4e69728cc998ace2b63fa588197abb7d00193a6bcc52e546f5a4c458e"
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "拉露恩",
+      "key": "alune19",
+      "package": "/Set_19/Champions/Alune/DA_Alune19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/alune19.glb",
+      "sha256": "a3efd18823c2026910536e6d89e91996d39bd969d97cbabc9ce7d514e7953ee2"
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "阿木木",
+      "key": "amumu19",
+      "package": "/Set_19/Champions/Amumu/DA_Amumu19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/amumu19.glb",
+      "sha256": "0dedf27a2dc59b55bd1e9e50f8f47cba07be2e132f6e4bbfda32814baf42172b"
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "安妮",
+      "key": "annie19",
+      "package": "/Set_19/Champions/Annie/DA_Annie19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/annie19.glb",
+      "sha256": "4f2f37def91262e7b50efe9f54a0817d11b7e68d2f6144dbc15f7ac179445c3d"
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "厄斐琉斯",
+      "key": "aphelios19",
+      "package": "/Set_19/Champions/Aphelios/DA_Aphelios19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/aphelios19.glb",
+      "sha256": "82d6f6b2c1666edacf34c489c124feabab48a5e4c87d375f803361de10aa14df"
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "艾希",
+      "key": "ashe19",
+      "package": "/Set_19/Champions/Ashe/DA_Ashe19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ashe19.glb",
+      "sha256": "65956dbf5cd49ae2bfeec50ffdd692123073e578309d395f84abc121b193c298"
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "阿萝拉",
+      "key": "aurora19",
+      "package": "/Set_19/Champions/Aurora/DA_Aurora19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/aurora19.glb",
+      "sha256": "ba40eaee84fa6fde04ada30803ef89753b4ee7d642375f3018a1195c088756f4"
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "巴德",
+      "key": "bard19",
+      "package": "/Set_19/Champions/Bard/DA_Bard19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/bard19.glb",
+      "sha256": "834f469e47fca63e723ca36be8ba45a5d97cb16af0506698f35cc70641d5e8e1"
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "纳什男爵",
+      "key": "baronnashor19",
+      "package": "/Set_19/Champions/BaronNashor/BaronNashor/DA_BaronNashor19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/baronnashor19.glb",
+      "sha256": "0037c603780958d53dedc4f35fbeca1dcdb429508d1ee2960627364cd88476b3"
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "布隆",
+      "key": "braum19",
+      "package": "/Set_19/Champions/Braum/DA_Braum19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/braum19.glb",
+      "sha256": "68d3d3f05eb71e1063e1503c63acdba5c9970c5761c3b29ea3cccff0f088d75f"
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "贝蕾亚",
+      "key": "briar19",
+      "package": "/Set_19/Champions/Briar/DA_Briar19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/briar19.glb",
+      "sha256": "27a0d07d9cdcc32e02847032671e8fc2a3f327f6a62405a0721de9a98997eb53"
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "卡蜜尔",
+      "key": "camille19",
+      "package": "/Set_19/Champions/Camille_/DA_Camille19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/camille19.glb",
+      "sha256": "636d510d836a6969bee1bf2de0bbf607d2fdb61a5630f6f302764433e4fcfd9b"
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "蒙多医生",
+      "key": "drmundo19",
+      "package": "/Set_19/Champions/DrMundo/DA_DrMundo19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/drmundo19.glb",
+      "sha256": "07551f48886ddc3ec11c9f395f5ed425b6dcf5027c4a959cdb118e3c3abe345c"
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "德莱文",
+      "key": "draven19",
+      "package": "/Set_19/Champions/Draven/DA_Draven19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/draven19.glb",
+      "sha256": "898dd7d506645a7186872e3ac242c4be1663e124719ac014f4f50f2f80df27f7"
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "艾克",
+      "key": "ekko19",
+      "package": "/Set_19/Champions/Ekko/DA_Ekko19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ekko19.glb",
+      "sha256": "37dbc9924efd92b7ec34629fc66010018c69feb2f33497e42305892485e315cd"
+    },
+    {
+      "id": "DA_Elise19",
+      "name": "伊莉丝",
+      "key": "elise19",
+      "package": "/Set_19/Champions/Elise/DA_Elise19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/elise19.glb",
+      "sha256": "79c4b1eaa31d88696c5810244234f720a95972f33c99073cdee744b9ba088f83"
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "伊芙琳",
+      "key": "evelynn19",
+      "package": "/Set_19/Champions/Evelynn/DA_Evelynn19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/evelynn19.glb",
+      "sha256": "1b6c0786c4e99dba0cd7b81a54dd69be6dfb9c0e829594dc538894deed3bb652"
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "伊泽瑞尔",
+      "key": "ezreal19",
+      "package": "/Set_19/Champions/Ezreal/DA_Ezreal19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ezreal19.glb",
+      "sha256": "ddcbaa8d1c6c9c51d8463d3f6fb9cd46f175986e663590fd0dbb05c26af1c78a"
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "加里奥",
+      "key": "galio19",
+      "package": "/Set_19/Champions/Galio/DA_Galio19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/galio19.glb",
+      "sha256": "5b748260dc7465d3c971cfa140d7a983bf4ff36392082481b1de12065409ea1b"
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "盖伦",
+      "key": "garen19",
+      "package": "/Set_19/Champions/Garen/DA_Garen19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/garen19.glb",
+      "sha256": "8647835ae19e79503393e49258d33a939bce2524037a9dff25211ca1db9ba178"
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "纳尔",
+      "key": "gnar19",
+      "package": "/Set_19/Champions/Gnar/DA_Gnar19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/gnar19.glb",
+      "sha256": "86ce7c4ab7323d426d5726efac700d51345c11ca6bd04de60267e4994e8bb7ad"
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "古拉加斯",
+      "key": "gragas19",
+      "package": "/Set_19/Champions/Gragas/DA_Gragas19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/gragas19.glb",
+      "sha256": "f1acfe81c52f7ecc70c24592651970e521a2a5eda49017ee958abbb9dead5868"
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "格雷福斯",
+      "key": "graves19",
+      "package": "/Set_19/Champions/Graves/DA_Graves19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/graves19.glb",
+      "sha256": "8d380b6b1696aabba11fcbbef40f07387a620689ec4b029fe7a395b5299dd374"
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "格温",
+      "key": "gwen19",
+      "package": "/Set_19/Champions/Gwen/DA_Gwen19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/gwen19.glb",
+      "sha256": "1a337d262c9248f1701264be5ca7b6cceb005341f5a7b6b6570e6178adcc3483"
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "俄洛伊",
+      "key": "illaoi19",
+      "package": "/Set_19/Champions/Illaoi/DA_Illaoi19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/illaoi19.glb",
+      "sha256": "becac486dfadf1a253222f0a9f7c2f4e296cb280579716b736c66b47535b7a1c"
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "迦娜",
+      "key": "janna19",
+      "package": "/Set_19/Champions/Janna/DA_Janna19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/janna19.glb",
+      "sha256": "898500d63cfdc79653567b3c185396745fbeae4dde2d51d80b4394bc31fa9a12"
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "贾克斯",
+      "key": "jax19",
+      "package": "/Set_19/Champions/Jax/DA_Jax19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/jax19.glb",
+      "sha256": "6d3612d10731d3ecb753a9884d67a0812c50c1d098f96bd0441f836571d96854"
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "烬",
+      "key": "jhin19",
+      "package": "/Set_19/Champions/Jhin/DA_Jhin19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/jhin19.glb",
+      "sha256": "d3718c88110717857a5073d2e26ce9f9c15b7122e3430a9ac407b757f574defd"
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "金克丝",
+      "key": "jinx19",
+      "package": "/Set_19/Champions/Jinx/DA_Jinx19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/jinx19.glb",
+      "sha256": "37ccff46ad7a4d573215a38a3d2468c4d5065acd72a9117c8502e9858b7570c8"
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "奎桑提",
+      "key": "ksante19",
+      "package": "/Set_19/Champions/KSante/DA_KSante19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ksante19.glb",
+      "sha256": "a7356a93c0323db2475c80bd2d3ff41c73dfecd11f950c8f5d70a2261fafe44c"
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "卡莎",
+      "key": "kaisa19",
+      "package": "/Set_19/Champions/Kaisa/DA_Kaisa19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/kaisa19.glb",
+      "sha256": "be933aa2009c3a146634376110aec711d71d7a8fe3eb4d17c0648e182431337b"
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "卡尔萨斯",
+      "key": "karthus19",
+      "package": "/Set_19/Champions/Karthus/DA_Karthus19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/karthus19.glb",
+      "sha256": "3fb55860964b260fd30ed798afd6f782d109ff77a451ee8d4c41e4680bf448ab"
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "卡特琳娜",
+      "key": "katarina19",
+      "package": "/Set_19/Champions/Katarina/DA_Katarina19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/katarina19.glb",
+      "sha256": "9e2e7703a716307e98abf862135e919bc15b70242d7e0db7e18cbaf3d07a996f"
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "凯尔",
+      "key": "kayle19",
+      "package": "/Set_19/Champions/Kayle/DA_Kayle19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/kayle19.glb",
+      "sha256": "23ac51b413d7c80c11383b6ff98c76668861625b39ae2c63354098bf03e65766"
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "凯隐",
+      "key": "kayn19",
+      "package": "/Set_19/Champions/Kayn/DA_Kayn19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/kayn19.glb",
+      "sha256": "7ba019abf9477bb67f4f9bca3bec19a8920ffe6e8506b60fdec069bc43faf6cc"
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "凯南",
+      "key": "kennen19",
+      "package": "/Set_19/Champions/Kennen/DA_Kennen19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/kennen19.glb",
+      "sha256": "a5631a4e4e7be51c29aa9d3cd17704a0e6418119a6f8737ccaa0f3cfdb99d1a3"
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "可酷伯",
+      "key": "kobuko19",
+      "package": "/Set_19/Champions/Kobuko/DA_Kobuko19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/kobuko19.glb",
+      "sha256": "e213a626ae7c86cf5f5e3901b471cbe376f5372093a8b622e9df2827906f3436"
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "李青",
+      "key": "leesin19",
+      "package": "/Set_19/Champions/LeeSin/DA_LeeSin19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/leesin19.glb",
+      "sha256": "3d46998459c7568a65c7cce185189adebcc341c714acc4e1c4d5dfe60e246db7"
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "蕾欧娜",
+      "key": "leona19",
+      "package": "/Set_19/Champions/Leona/DA_Leona19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/leona19.glb",
+      "sha256": "ce9a558b37cdf9d49e37735fe2bcf5bf208f3fcb89351a6fbd3e7936e5f979f1"
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "莉莉娅",
+      "key": "lillia19",
+      "package": "/Set_19/Champions/Lillia/DA_Lillia19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/lillia19.glb",
+      "sha256": "ba9e244780557ad3cc9b7d8d9f237df35ad1e2d720f9b6917af6c67605fe66e2"
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "洛克",
+      "key": "locke19",
+      "package": "/Set_19/Champions/Locke/DA_Locke19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/locke19.glb",
+      "sha256": "7be531540dfcbc49be63223ab9f7610c15a0aa5a102bc8bc3d55b53ac4909a1a"
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "卢锡安",
+      "key": "lucian19",
+      "package": "/Set_19/Champions/Lucian/DA_Lucian19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/lucian19.glb",
+      "sha256": "6a06ca0bdb8088fdc5883622bbdd2ac2cc14c42994d02cee7416ffbbe612ce97"
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "璐璐",
+      "key": "lulu19",
+      "package": "/Set_19/Champions/Lulu/DA_Lulu19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/lulu19.glb",
+      "sha256": "8a0dd16d07cfc117b606ff0d2557263d12725878e3d5d548a0fc90c0e85cdea4"
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "拉克丝",
+      "key": "lux19",
+      "package": "/Set_19/Champions/Lux/DA_Lux19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/lux19.glb",
+      "sha256": "a982328edaa2170e6617cfed672c460c32e0d44905b3b130e35dbbecefdd61c1"
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "玛尔扎哈",
+      "key": "malzahar19",
+      "package": "/Set_19/Champions/Malzahar/DA_Malzahar19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/malzahar19.glb",
+      "sha256": "d7b7412476840762bf556be4b17c22c61ee8bea9647ecdd16a5a465a40be3ff8"
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "梅尔",
+      "key": "mel19",
+      "package": "/Set_19/Champions/Mel/DA_Mel19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/mel19.glb",
+      "sha256": "102ffb540a84248f36162f842accef5f95dccf8874e5fd8343cdde1d2ee5b79b"
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "厄运小姐",
+      "key": "missfortune19",
+      "package": "/Set_19/Champions/MissFortune/DA_MissFortune19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/missfortune19.glb",
+      "sha256": "4f4aeaf69f867b61d840b28cf82ebd8cb5903ec14dea2a6c020b3a310fc8c99c"
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "莫德凯撒",
+      "key": "mordekaiser19",
+      "package": "/Set_19/Champions/Mordekaiser/DA_Mordekaiser19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/mordekaiser19.glb",
+      "sha256": "db213a6f91d6afc0ec354b044169c92dcfaaf110ddaeb214104e7b45201b77d8"
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "内瑟斯",
+      "key": "nasus19",
+      "package": "/Set_19/Champions/Nasus/DA_Nasus19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/nasus19.glb",
+      "sha256": "c3d8bbecc924631111a7321cb7ea3c2c264f69658e7b0bebea61a3ca40c684fb"
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "妮蔻",
+      "key": "neeko19",
+      "package": "/Set_19/Champions/Neeko/DA_Neeko19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/neeko19.glb",
+      "sha256": "5205ab952d12608b2c384b3d3f3b4a02b6ba4c687a697743c3f53d63ec8a0d92"
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "奈德丽",
+      "key": "nidalee19",
+      "package": "/Set_19/Champions/Nidalee/DA_Nidalee19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/nidalee19.glb",
+      "sha256": "760dcb98f5421ce510dd4c527a8534201ae3a333f60554256838a8074612bb92"
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "努努和威朗普",
+      "key": "nunu19",
+      "package": "/Set_19/Champions/Nunu/DA_Nunu19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/nunu19.glb",
+      "sha256": "7d329fcdbd28dcd5008ad17b3c3e05e56de2dc5977f612a071097dd47499ad4f"
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "奥拉夫",
+      "key": "olaf19",
+      "package": "/Set_19/Champions/Olaf/DA_Olaf19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/olaf19.glb",
+      "sha256": "63f623b88d369bd52bfa24e073444caaec4d6c9dcf7a527cf28bf5243ea56aab"
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "派克",
+      "key": "pyke19",
+      "package": "/Set_19/Champions/Pyke/DA_Pyke19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/pyke19.glb",
+      "sha256": "9e24ff77530671d07970cc5c8dba25f72b63df2d563f1003ddac3c80c068ece4"
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "奇亚娜",
+      "key": "qiyana19",
+      "package": "/Set_19/Champions/Qiyana/DA_Qiyana19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/qiyana19.glb",
+      "sha256": "eec075651ff0d018b479c2bff8e6151ca69bcf25c7521ddb75c8e605a4b8d107"
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "洛",
+      "key": "rakan19",
+      "package": "/Set_19/Champions/Rakan/DA_Rakan19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/rakan19.glb",
+      "sha256": "d23211111fb17c391e4fcae8dcbd498de343eac572ef10e263c9e30335fccae6"
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "芮尔",
+      "key": "rell19",
+      "package": "/Set_19/Champions/Rell/DA_Rell19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/rell19.glb",
+      "sha256": "1cd8d9c7e95ca4767a68f61e6645b9949510a8c0d87f2cc0140a92bd1fc4efcb"
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "烈娜塔·戈拉斯克",
+      "key": "renataglasc19",
+      "package": "/Set_19/Champions/RenataGlasc/DA_RenataGlasc19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/renataglasc19.glb",
+      "sha256": "f8c2fedaacdafb254d2148342b879d5048a545950519abdae4934b8b5ed6df5c"
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "雷克顿",
+      "key": "renekton19",
+      "package": "/Set_19/Champions/Renekton/DA_Renekton19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/renekton19.glb",
+      "sha256": "18a346e3ac65c1f0d82a935a39d62d2479b2c1fc04eb68a5be346c9fee8bfcd5"
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "莎弥拉",
+      "key": "samira19",
+      "package": "/Set_19/Champions/Samira/DA_Samira19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/samira19.glb",
+      "sha256": "110f67ba04504a49cedaff4293c651ed8004346b3c34df67526aff226a58e6a3"
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "赛娜",
+      "key": "senna19",
+      "package": "/Set_19/Champions/Senna/DA_Senna19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/senna19.glb",
+      "sha256": "25ec7fb3380791dd2a73ee9b9d18f3bef9e64735999c943fe5eb4c07ae1db58d"
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "萨勒芬妮",
+      "key": "seraphineindie19",
+      "package": "/Set_19/Champions/Seraphine/DA_SeraphineIndie19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/seraphineindie19.glb",
+      "sha256": "17cf1082c1806eef66e7187a583d0a46e2f2761a7e328705c440dbb224f17dbe"
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "瑟提",
+      "key": "sett19",
+      "package": "/Set_19/Champions/Sett/DA_Sett19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/sett19.glb",
+      "sha256": "62b4122b84a72b1f3b5d33fb3b554ec7e5841407203e9b354c0199eadd1db5ec"
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "希瓦娜",
+      "key": "shyvana19",
+      "package": "/Set_19/Champions/Shyvana/DA_Shyvana19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/shyvana19.glb",
+      "sha256": "beceea353aa915d9a1c41ca2adaba05714c848f91276b7e65231a0ff48564a05"
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "史密奇",
+      "key": "smeech19",
+      "package": "/Set_19/Champions/Smeech/DA_Smeech19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/smeech19.glb",
+      "sha256": "bd8e68ea2728b281d37cae299b8cdde9e864f771776cb37527cf84917ccc5f5f"
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "娑娜",
+      "key": "sona19",
+      "package": "/Set_19/Champions/Sona/Champion/DA_Sona19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/sona19.glb",
+      "sha256": "fc28ddd3c9ac1bee0dc29022abd8390c670415c29424aee8b4c6e4cec39c1b4a"
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "斯维因",
+      "key": "swain19",
+      "package": "/Set_19/Champions/Swain/DA_Swain19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/swain19.glb",
+      "sha256": "bd1d3f5b0847cce0468212fa944a3b1e8110601f3634df6e56d538fb35ec4f2f"
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "辛德拉",
+      "key": "syndra19",
+      "package": "/Set_19/Champions/Syndra/DA_Syndra19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/syndra19.glb",
+      "sha256": "1c27f0813b30b266daed13187719de541d269d39a9cafd27283ec03f743a5f58"
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "塔莉垭",
+      "key": "taliyah19",
+      "package": "/Set_19/Champions/Taliyah/DA_Taliyah19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/taliyah19.glb",
+      "sha256": "98256079103af5a7ecf44e0e0a183c17668ee81f9b7ec3fcfa2e31c1341bfea5"
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "塔里克",
+      "key": "taric19",
+      "package": "/Set_19/Champions/Taric/DA_Taric19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/taric19.glb",
+      "sha256": "2250aa0abb6acea02416f178c1da21e4066247ba0e10ffd92537c3b49e9491e8"
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "提莫",
+      "key": "teemo19",
+      "package": "/Set_19/Champions/Teemo/Champion/DA_Teemo19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/teemo19.glb",
+      "sha256": "70cfc0a29bef4214ba805e6933ffc75eb0665c7cd59bb167fc23f1a0ce241b58"
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "锤石",
+      "key": "thresh19",
+      "package": "/Set_19/Champions/Thresh/DA_Thresh19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/thresh19.glb",
+      "sha256": "0066b70fb89ea9fb222b8836a1d60f25c3683420e3cfa0294bab461b91320f69"
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "提伯斯",
+      "key": "tibbers19",
+      "package": "/Set_19/Champions/Tibbers/DA_Tibbers19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/tibbers19.glb",
+      "sha256": "57a59070029ce2e910b2a4d818523f9847e3eae114e05f34f670d949f06b95b6"
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "崔丝塔娜",
+      "key": "tristana19",
+      "package": "/Set_19/Champions/Tristana/DA_Tristana19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/tristana19.glb",
+      "sha256": "fbead8e83b66178440c29aaf4c1dc993cdf969a23c3501bd93f75c8107989c57"
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "崔斯特",
+      "key": "twistedfate19",
+      "package": "/Set_19/Champions/Twisted_Fate/DA_TwistedFate19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/twistedfate19.glb",
+      "sha256": "8e51da28338ca8d4040b4c56fc01d73950740f97f9504be918a86c8ba61b7211"
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "韦鲁斯",
+      "key": "varus19",
+      "package": "/Set_19/Champions/Varus/DA_Varus19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/varus19.glb",
+      "sha256": "0733c94acf6b20367b5c4106cd7d120a57276b9adbf405decfcb5952d13920fd"
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "薇恩",
+      "key": "vayne19",
+      "package": "/Set_19/Champions/Vayne/DA_Vayne19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/vayne19.glb",
+      "sha256": "ae8e1bc8f5e43c8c3cb95af7e725a86a50999bbd53a2bc5e110b425fd54a4de4"
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "蔚",
+      "key": "vi19",
+      "package": "/Set_19/Champions/Vi/DA_Vi19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/vi19.glb",
+      "sha256": "9bc94e05b40091f3184ff90ad06e065776cef3816b016c2132311a07642f65a0"
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "佛耶戈",
+      "key": "viego19",
+      "package": "/Set_19/Champions/Viego/DA_Viego19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/viego19.glb",
+      "sha256": "f6045841036ca816094d5c06569c17efb125506ee1c8acea13b28c33e920956f"
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "弗拉基米尔",
+      "key": "vladimir19",
+      "package": "/Set_19/Champions/Vladimir/DA_Vladimir19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/vladimir19.glb",
+      "sha256": "ebe687d21af1f4517d3f307e545877a1f126b6027400a6b340ccef5c0be25063"
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "孙悟空",
+      "key": "wukong19",
+      "package": "/Set_19/Champions/Wukong/DA_Wukong19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/wukong19.glb",
+      "sha256": "fef342d19b0903c6e5e4a40ffc2a267ab36bcd7ba385bb76b4e7db4b9eaf2e24"
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "霞",
+      "key": "xayah19",
+      "package": "/Set_19/Champions/Xayah/DA_Xayah19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/xayah19.glb",
+      "sha256": "c11d4bf1a8eb828b46860a0661da36fdbf210e83a0e31dc88b0e369ddb793335"
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "亚索",
+      "key": "yasuo19",
+      "package": "/Set_19/Champions/Yasuo/DA_Yasuo19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/yasuo19.glb",
+      "sha256": "6e68a59e4928002a158132359d47d5c80598c56ea222a3dd70bbd49cd1df8b9c"
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "永恩",
+      "key": "yone19",
+      "package": "/Set_19/Champions/Yone/DA_Yone19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/yone19.glb",
+      "sha256": "1d0e47516d46e30b0ea897b8c02b005b7dfe172f09873b2b2c643baeb71c0b5e"
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "约里克",
+      "key": "yorick19",
+      "package": "/Set_19/Champions/Yorick/DA_Yorick19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/yorick19.glb",
+      "sha256": "2424fd95d1f53eef1ff677ff2a397e2462a02d83236014b6a6a34dffdb9eab06"
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "芸阿娜",
+      "key": "yunara19",
+      "package": "/Set_19/Champions/Yunara/DA_Yunara19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/yunara19.glb",
+      "sha256": "48a822e1cfaf3b326cb05e4388249d1d3c2c62db65ca40efafbcadfb176d7f9a"
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "悠米",
+      "key": "yuumi19",
+      "package": "/Set_19/Champions/Yuumi/DA_Yuumi19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/yuumi19.glb",
+      "sha256": "66cba47426436df86d5e38c3da23f799fb3b1e0005792abedc237d1d1d5dc1f6"
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "扎克",
+      "key": "zac19",
+      "package": "/Set_19/Champions/Zac/DA_Zac19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/zac19.glb",
+      "sha256": "7f867cfa68060ba0a078720c343d2970e6d991189d6f8a484c01f1d8e7e73644"
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "泽丽",
+      "key": "zeri19",
+      "package": "/Set_19/Champions/Zeri/DA_Zeri19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/zeri19.glb",
+      "sha256": "1e47ac150ce2c515bbfdc434791767d168db6d589fd6e8841dbee168401b0eef"
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "吉格斯",
+      "key": "ziggs19",
+      "package": "/Set_19/Champions/Ziggs/DA_Ziggs19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/ziggs19.glb",
+      "sha256": "859b276a84b2b7f35000a9ce1a8e685dfae8a4e7b5aadb912d83294202c3851b"
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "佐伊",
+      "key": "zoe19",
+      "package": "/Set_19/Champions/Zoe/DA_Zoe19",
+      "url": "https://static.communitydragon.org/tft/19.2/cdragon/models/zoe19.glb",
+      "sha256": "befcb4080167b0e1fa8afa04ae9e56136218d4c7801d9f642fb5d94fbd54e337"
+    }
+  ]
+}

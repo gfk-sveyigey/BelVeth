@@ -25,7 +25,7 @@ def export(source, part, origin_ms, start_ms, end_ms, width):
         im = Image.open(io.BytesIO(raw))
         if list(im.size) != r['frame_size']:
             raise ValueError('Wrong native resolution')
-        split = manifest['matches'][str(part)]['split']
+        split = manifest['matches'][r.get('match_key',str(part))]['split']
         dest = ROOT / 'data/private/identity-v1' / split
         dest.mkdir(parents=True, exist_ok=True)
         im.crop(r['crop_xyxy']).save(dest / (r['sample_id'] + '.png'))

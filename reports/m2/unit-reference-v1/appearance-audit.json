@@ -1,0 +1,557 @@
+{
+  "seed": 192,
+  "epochs": 12,
+  "train_synthetic": 9306,
+  "test_synthetic": 376,
+  "test_view": 11,
+  "synthetic_top1": 333,
+  "synthetic_top5": 367,
+  "synthetic_per_id": {
+    "DA_19_Ahri": 4,
+    "DA_AkaliKDA19": 4,
+    "DA_Akali_TrueDamage19": 4,
+    "DA_Alistar19": 4,
+    "DA_Alune19": 4,
+    "DA_Amumu19": 3,
+    "DA_Annie19": 4,
+    "DA_Aphelios19": 4,
+    "DA_Ashe19": 4,
+    "DA_Aurora19": 4,
+    "DA_Bard19": 4,
+    "DA_BaronNashor19": 4,
+    "DA_Braum19": 3,
+    "DA_Briar19": 4,
+    "DA_Camille19": 4,
+    "DA_DrMundo19": 4,
+    "DA_Draven19": 4,
+    "DA_Ekko19": 4,
+    "DA_Elise19": 4,
+    "DA_Evelynn19": 4,
+    "DA_Ezreal19": 4,
+    "DA_Galio19": 0,
+    "DA_Garen19": 4,
+    "DA_Gnar19": 4,
+    "DA_Gragas19": 4,
+    "DA_Graves19": 2,
+    "DA_Gwen19": 4,
+    "DA_Illaoi19": 4,
+    "DA_Janna19": 4,
+    "DA_Jax19": 2,
+    "DA_Jhin19": 4,
+    "DA_Jinx19": 4,
+    "DA_KSante19": 0,
+    "DA_Kaisa19": 4,
+    "DA_Karthus19": 4,
+    "DA_Katarina19": 4,
+    "DA_Kayle19": 4,
+    "DA_Kayn19": 4,
+    "DA_Kennen19": 4,
+    "DA_Kobuko19": 4,
+    "DA_LeeSin19": 1,
+    "DA_Leona19": 4,
+    "DA_Lillia19": 4,
+    "DA_Locke19": 4,
+    "DA_Lucian19": 4,
+    "DA_Lulu19": 4,
+    "DA_Lux19": 4,
+    "DA_Malzahar19": 3,
+    "DA_Mel19": 3,
+    "DA_MissFortune19": 4,
+    "DA_Mordekaiser19": 2,
+    "DA_Nasus19": 3,
+    "DA_Neeko19": 4,
+    "DA_Nidalee19": 3,
+    "DA_Nunu19": 4,
+    "DA_Olaf19": 0,
+    "DA_Pyke19": 4,
+    "DA_Qiyana19": 4,
+    "DA_Rakan19": 4,
+    "DA_Rell19": 4,
+    "DA_RenataGlasc19": 4,
+    "DA_Renekton19": 4,
+    "DA_Samira19": 4,
+    "DA_Senna19": 3,
+    "DA_Seraphine19_Indie": 2,
+    "DA_Sett19": 4,
+    "DA_Shyvana19": 4,
+    "DA_Smeech19": 4,
+    "DA_Sona19": 4,
+    "DA_Swain19": 4,
+    "DA_Syndra19": 4,
+    "DA_Taliyah19": 4,
+    "DA_Taric19": 4,
+    "DA_Teemo19": 4,
+    "DA_Thresh19": 3,
+    "DA_Tibbers19": 4,
+    "DA_Tristana19": 3,
+    "DA_TwistedFate19": 3,
+    "DA_Varus19": 4,
+    "DA_Vayne19": 4,
+    "DA_Vi19": 4,
+    "DA_Viego19": 4,
+    "DA_Vladimir19": 2,
+    "DA_Wukong19": 4,
+    "DA_Xayah19": 3,
+    "DA_Yasuo19": 3,
+    "DA_Yone19": 4,
+    "DA_Yorick19": 1,
+    "DA_Yunara19": 4,
+    "DA_Yuumi19": 1,
+    "DA_Zac19": 4,
+    "DA_Zeri19": 4,
+    "DA_Ziggs19": 4,
+    "DA_Zoe19": 4
+  },
+  "replay": [
+    {
+      "sample": "p1-412546-575",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Zoe19",
+      "rank": 1,
+      "top5": [
+        "DA_Zoe19",
+        "DA_Gwen19",
+        "DA_Zac19",
+        "DA_Briar19",
+        "DA_Janna19"
+      ]
+    },
+    {
+      "sample": "p1-437046-486",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Camille19",
+      "rank": 1,
+      "top5": [
+        "DA_Camille19",
+        "DA_Ashe19",
+        "DA_Pyke19",
+        "DA_Zeri19",
+        "DA_Locke19"
+      ]
+    },
+    {
+      "sample": "p1-445046-218",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Lillia19",
+      "rank": 4,
+      "top5": [
+        "DA_Rakan19",
+        "DA_Vi19",
+        "DA_Evelynn19",
+        "DA_Lillia19",
+        "DA_Varus19"
+      ]
+    },
+    {
+      "sample": "p1-445046-515",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": null,
+      "rank": null,
+      "top5": [
+        "DA_Zoe19",
+        "DA_Gwen19",
+        "DA_Briar19",
+        "DA_Janna19",
+        "DA_Alune19"
+      ]
+    },
+    {
+      "sample": "p1-1597000-659",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Graves19",
+      "rank": 8,
+      "top5": [
+        "DA_Thresh19",
+        "DA_Kennen19",
+        "DA_Kayn19",
+        "DA_Senna19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "sample": "p1-1621300-655",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Yorick19",
+      "rank": 3,
+      "top5": [
+        "DA_Olaf19",
+        "DA_Mordekaiser19",
+        "DA_Yorick19",
+        "DA_Rell19",
+        "DA_Evelynn19"
+      ]
+    },
+    {
+      "sample": "p3-2346000-810",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Kennen19",
+      "rank": 1,
+      "top5": [
+        "DA_Kennen19",
+        "DA_Kayn19",
+        "DA_Qiyana19",
+        "DA_Yorick19",
+        "DA_Lulu19"
+      ]
+    },
+    {
+      "sample": "p3-3495000-774",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": null,
+      "rank": null,
+      "top5": [
+        "DA_Sett19",
+        "DA_Kayn19",
+        "DA_Olaf19",
+        "DA_Thresh19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "sample": "p3-2371000-398",
+      "split": "holdout",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Senna19",
+      "rank": 9,
+      "top5": [
+        "DA_Ashe19",
+        "DA_Amumu19",
+        "DA_Thresh19",
+        "DA_Renekton19",
+        "DA_KSante19"
+      ]
+    },
+    {
+      "sample": "p3-2379000-873",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Senna19",
+      "rank": 1,
+      "top5": [
+        "DA_Senna19",
+        "DA_Malzahar19",
+        "DA_Graves19",
+        "DA_Vi19",
+        "DA_Qiyana19"
+      ]
+    },
+    {
+      "sample": "p1-715750-688",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Qiyana19",
+      "rank": 1,
+      "top5": [
+        "DA_Qiyana19",
+        "DA_Kayn19",
+        "DA_Yone19",
+        "DA_Lulu19",
+        "DA_Sett19"
+      ]
+    },
+    {
+      "sample": "p1-898750-877",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Ashe19",
+      "rank": 1,
+      "top5": [
+        "DA_Ashe19",
+        "DA_Zac19",
+        "DA_Yone19",
+        "DA_Amumu19",
+        "DA_Kennen19"
+      ]
+    },
+    {
+      "sample": "p1-891750-333",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Gnar19",
+      "rank": 4,
+      "top5": [
+        "DA_Garen19",
+        "DA_Wukong19",
+        "DA_Gwen19",
+        "DA_Gnar19",
+        "DA_Aurora19"
+      ]
+    },
+    {
+      "sample": "p1-869250-617",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Olaf19",
+      "rank": 2,
+      "top5": [
+        "DA_Rell19",
+        "DA_Olaf19",
+        "DA_Braum19",
+        "DA_Yuumi19",
+        "DA_Kayle19"
+      ]
+    },
+    {
+      "sample": "p1-460750-559",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Illaoi19",
+      "rank": 6,
+      "top5": [
+        "DA_Renekton19",
+        "DA_KSante19",
+        "DA_Braum19",
+        "DA_Graves19",
+        "DA_Thresh19"
+      ]
+    },
+    {
+      "sample": "p1-823250-651",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Karthus19",
+      "rank": 27,
+      "top5": [
+        "DA_Thresh19",
+        "DA_Amumu19",
+        "DA_Kayn19",
+        "DA_Ashe19",
+        "DA_Pyke19"
+      ]
+    },
+    {
+      "sample": "p1-412546-645",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Taric19",
+      "rank": 1,
+      "top5": [
+        "DA_Taric19",
+        "DA_Garen19",
+        "DA_Graves19",
+        "DA_Draven19",
+        "DA_Jax19"
+      ]
+    },
+    {
+      "sample": "p1-1186750-363",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Braum19",
+      "rank": 1,
+      "top5": [
+        "DA_Braum19",
+        "DA_Olaf19",
+        "DA_Jax19",
+        "DA_Kayn19",
+        "DA_Mordekaiser19"
+      ]
+    },
+    {
+      "sample": "p1-922250-886",
+      "split": "train",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Yunara19",
+      "rank": 10,
+      "top5": [
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_Shyvana19",
+        "DA_Briar19",
+        "DA_Janna19"
+      ]
+    },
+    {
+      "sample": "p1-1915750-647",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Zac19",
+      "rank": 1,
+      "top5": [
+        "DA_Zac19",
+        "DA_Ashe19",
+        "DA_Garen19",
+        "DA_Thresh19",
+        "DA_Zoe19"
+      ]
+    },
+    {
+      "sample": "p1-2394250-782",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Mel19",
+      "rank": 1,
+      "top5": [
+        "DA_Mel19",
+        "DA_Rell19",
+        "DA_Yorick19",
+        "DA_Mordekaiser19",
+        "DA_Kayn19"
+      ]
+    },
+    {
+      "sample": "p1-2438750-491",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Bard19",
+      "rank": 9,
+      "top5": [
+        "DA_Xayah19",
+        "DA_Wukong19",
+        "DA_Braum19",
+        "DA_Kayle19",
+        "DA_Olaf19"
+      ]
+    },
+    {
+      "sample": "p1-2262750-685",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Locke19",
+      "rank": 1,
+      "top5": [
+        "DA_Locke19",
+        "DA_Pyke19",
+        "DA_Varus19",
+        "DA_Swain19",
+        "DA_Amumu19"
+      ]
+    },
+    {
+      "sample": "p1-2632750-253",
+      "split": "holdout",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Galio19",
+      "rank": 11,
+      "top5": [
+        "DA_Wukong19",
+        "DA_Lulu19",
+        "DA_Gwen19",
+        "DA_LeeSin19",
+        "DA_KSante19"
+      ]
+    },
+    {
+      "sample": "p1-2634750-329",
+      "split": "holdout",
+      "view": "own",
+      "area": "bench",
+      "truth": "DA_Briar19",
+      "rank": 1,
+      "top5": [
+        "DA_Briar19",
+        "DA_Zac19",
+        "DA_Zoe19",
+        "DA_Gwen19",
+        "DA_Tibbers19"
+      ]
+    },
+    {
+      "sample": "p1-2915750-649",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Illaoi19",
+      "rank": 3,
+      "top5": [
+        "DA_Sett19",
+        "DA_Thresh19",
+        "DA_Illaoi19",
+        "DA_KSante19",
+        "DA_Amumu19"
+      ]
+    },
+    {
+      "sample": "p1-3163250-786",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Ziggs19",
+      "rank": 1,
+      "top5": [
+        "DA_Ziggs19",
+        "DA_Tristana19",
+        "DA_Kennen19",
+        "DA_Gragas19",
+        "DA_Varus19"
+      ]
+    },
+    {
+      "sample": "p2-236250-874",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Yunara19",
+      "rank": 3,
+      "top5": [
+        "DA_Aurora19",
+        "DA_Tibbers19",
+        "DA_Yunara19",
+        "DA_Shyvana19",
+        "DA_Briar19"
+      ]
+    },
+    {
+      "sample": "p2-240000-691",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_KSante19",
+      "rank": 2,
+      "top5": [
+        "DA_Yone19",
+        "DA_KSante19",
+        "DA_Amumu19",
+        "DA_Ashe19",
+        "DA_Qiyana19"
+      ]
+    },
+    {
+      "sample": "p3-3495000-834",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Nunu19",
+      "rank": 1,
+      "top5": [
+        "DA_Nunu19",
+        "DA_Gwen19",
+        "DA_Lulu19",
+        "DA_Neeko19",
+        "DA_Leona19"
+      ]
+    }
+  ]
+}

@@ -13,6 +13,18 @@
       "match_id": "BV1xK2kzwE2a-P3-2345s-game",
       "cid": 44914967461,
       "split": "holdout"
+    },
+    "1B": {
+      "match_id": "BV1xK2kzwE2a-P1-observed-game-B",
+      "cid": 44911495424,
+      "split": "holdout",
+      "basis": "P1 2460秒已到6-5，2632秒重新开始1-2；与此前P1及P3的开局和单位不同。"
+    },
+    "2": {
+      "match_id": "BV1xK2kzwE2a-P1-observed-game-B",
+      "cid": 44913197078,
+      "split": "holdout",
+      "basis": "同场同血量顺位、同一俄洛伊体系，从P1末段3-6到P2前段4-3，保守并入同一留出组，不增加局数。"
     }
   },
   "samples": [
@@ -34,9 +46,9 @@
         620,
         309
       ],
-      "hero_id": "DA_Taric19",
+      "hero_id": "DA_Zoe19",
       "visibility": "clear",
-      "evidence": "411046ms 右后格有选中光圈，面板读为塔里克；到取样时面板关闭、该单位未移格。"
+      "evidence": "纠正旧标：411500ms 原生720p羁绊详情仅亮佐伊、塔里克；塔里克面板二星，与前排二星血条相符。后排一星蓝发与19.2佐伊外观一致，米色格框并非独立的面板身份确认。"
     },
     {
       "sample_id": "p1-437046-486",
@@ -235,6 +247,451 @@
       "hero_id": "DA_Senna19",
       "visibility": "clear",
       "evidence": "2371秒面板确认长枪单位；2375–2378秒连续帧见该备战单位上场并调整至右后角，另一枚凯南随后换位。不能由当前商店反推。"
+    },
+    {
+      "sample_id": "p1-715750-688",
+      "part": 1,
+      "pts_ms": 715750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        688,
+        209,
+        749,
+        265
+      ],
+      "hero_id": "DA_Qiyana19",
+      "visibility": "clear",
+      "evidence": "三件装备与奇亚娜面板逐一吻合，中间红血条单位有选中圈。"
+    },
+    {
+      "sample_id": "p1-898750-877",
+      "part": 1,
+      "pts_ms": 898750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-7",
+      "view": "own",
+      "area": "board",
+      "cell": "r4c7",
+      "crop_xyxy": [
+        877,
+        404,
+        935,
+        463
+      ],
+      "hero_id": "DA_Ashe19",
+      "visibility": "clear",
+      "evidence": "开战横幅时右下格双装备图标与艾希面板对应；不把此帧当成备战动作。"
+    },
+    {
+      "sample_id": "p1-891750-333",
+      "part": 1,
+      "pts_ms": 891750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-7",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench2",
+      "crop_xyxy": [
+        333,
+        495,
+        386,
+        535
+      ],
+      "hero_id": "DA_Gnar19",
+      "visibility": "clear",
+      "evidence": "备战席第2槽选中圈与纳尔面板对应。"
+    },
+    {
+      "sample_id": "p1-869250-617",
+      "part": 1,
+      "pts_ms": 869250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-6",
+      "view": "own",
+      "area": "bench",
+      "cell": null,
+      "crop_xyxy": [
+        617,
+        479,
+        666,
+        540
+      ],
+      "hero_id": "DA_Olaf19",
+      "visibility": "clear",
+      "evidence": "中部备战席持双斧单位有选中圈，面板奥拉夫；战斗在上方。"
+    },
+    {
+      "sample_id": "p1-460750-559",
+      "part": 1,
+      "pts_ms": 460750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-4",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench5",
+      "crop_xyxy": [
+        559,
+        470,
+        625,
+        548
+      ],
+      "hero_id": "DA_Illaoi19",
+      "visibility": "clear",
+      "evidence": "备战席等候单位有青色选中圈，右侧面板俄洛伊。"
+    },
+    {
+      "sample_id": "p1-823250-651",
+      "part": 1,
+      "pts_ms": 823250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-6",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench6",
+      "crop_xyxy": [
+        651,
+        480,
+        702,
+        542
+      ],
+      "hero_id": "DA_Karthus19",
+      "visibility": "clear",
+      "evidence": "光圈在备战席黑袍单位脚下，右侧面板卡尔萨斯。"
+    },
+    {
+      "sample_id": "p1-412546-645",
+      "part": 1,
+      "pts_ms": 412546,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-3",
+      "view": "own",
+      "area": "board",
+      "cell": "r1c5",
+      "crop_xyxy": [
+        645,
+        245,
+        722,
+        299
+      ],
+      "hero_id": "DA_Taric19",
+      "visibility": "clear",
+      "evidence": "同场只有两名单位；前排星阶与塔里克二星面板对应，手持权杖，与19.2模型吻合。"
+    },
+    {
+      "sample_id": "p1-1186750-363",
+      "part": 1,
+      "pts_ms": 1186750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "3-4",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        363,
+        295,
+        428,
+        356
+      ],
+      "hero_id": "DA_Braum19",
+      "visibility": "clear",
+      "evidence": "盾牌单位脚下选中圈；布隆面板，无装备，与目标一致。"
+    },
+    {
+      "sample_id": "p1-922250-886",
+      "part": 1,
+      "pts_ms": 922250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-7",
+      "view": "own",
+      "area": "bench",
+      "cell": "bench9",
+      "crop_xyxy": [
+        886,
+        483,
+        940,
+        542
+      ],
+      "hero_id": "DA_Yunara19",
+      "visibility": "clear",
+      "evidence": "右端备战席有选中圈，面板芸阿娜。"
+    },
+    {
+      "sample_id": "p1-1915750-647",
+      "part": 1,
+      "pts_ms": 1915750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-2",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        647,
+        240,
+        716,
+        314
+      ],
+      "hero_id": "DA_Zac19",
+      "visibility": "partial",
+      "evidence": "蓝色绿血条前排身上三装备与扎克面板匹配；战斗横幅，不是侦察镜头。"
+    },
+    {
+      "sample_id": "p1-2394250-782",
+      "part": 1,
+      "pts_ms": 2394250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-3",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        782,
+        85,
+        846,
+        150
+      ],
+      "hero_id": "DA_Mel19",
+      "visibility": "clear",
+      "evidence": "鼠标位于最右后排黑金袍身上，无装备、二星与梅尔面板吻合，并与其独立3D参考对应。"
+    },
+    {
+      "sample_id": "p1-2438750-491",
+      "part": 1,
+      "pts_ms": 2438750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        491,
+        80,
+        564,
+        149
+      ],
+      "hero_id": "DA_Bard19",
+      "visibility": "partial",
+      "evidence": "后排持号角，二星、两个装备与巴德面板对应；前排副本不入此图。"
+    },
+    {
+      "sample_id": "p1-2262750-685",
+      "part": 1,
+      "pts_ms": 2262750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-1",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        685,
+        197,
+        740,
+        258
+      ],
+      "hero_id": "DA_Locke19",
+      "visibility": "clear",
+      "evidence": "洛克面板；羁绊浮层使多枚单位亮格，单独用格框不够。正中偏右紫衣外形与洛克模型对应，且无装备，与面板一致。"
+    },
+    {
+      "sample_id": "p1-2632750-253",
+      "part": 1,
+      "pts_ms": 2632750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-2",
+      "view": "own",
+      "area": "bench",
+      "cell": null,
+      "crop_xyxy": [
+        253,
+        432,
+        332,
+        545
+      ],
+      "hero_id": "DA_Galio19",
+      "visibility": "clear",
+      "evidence": "左起第1槽有选中圈，面板加里奥。",
+      "match_key": "1B"
+    },
+    {
+      "sample_id": "p1-2634750-329",
+      "part": 1,
+      "pts_ms": 2634750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-2",
+      "view": "own",
+      "area": "bench",
+      "cell": null,
+      "crop_xyxy": [
+        329,
+        468,
+        391,
+        541
+      ],
+      "hero_id": "DA_Briar19",
+      "visibility": "clear",
+      "evidence": "左起第2槽选中；面板贝蕾亚。",
+      "match_key": "1B"
+    },
+    {
+      "sample_id": "p1-2915750-649",
+      "part": 1,
+      "pts_ms": 2915750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        649,
+        247,
+        708,
+        315
+      ],
+      "hero_id": "DA_Illaoi19",
+      "visibility": "clear",
+      "evidence": "前排左侧选中圈，身上单件装备与俄洛伊面板吻合。",
+      "match_key": "1B"
+    },
+    {
+      "sample_id": "p1-3163250-786",
+      "part": 1,
+      "pts_ms": 3163250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-7",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        786,
+        420,
+        841,
+        468
+      ],
+      "hero_id": "DA_Ziggs19",
+      "visibility": "clear",
+      "evidence": "后排左侧红色炸弹单位脚下有选中圈，面板吉格斯。",
+      "match_key": "1B"
+    },
+    {
+      "sample_id": "p2-236250-874",
+      "part": 2,
+      "pts_ms": 236250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "own",
+      "area": "board",
+      "cell": "r4c7",
+      "crop_xyxy": [
+        874,
+        404,
+        933,
+        465
+      ],
+      "hero_id": "DA_Yunara19",
+      "visibility": "clear",
+      "evidence": "芸阿娜面板上的两件装备与最右后排目标一致，脚下有选中圈。"
+    },
+    {
+      "sample_id": "p2-240000-691",
+      "part": 2,
+      "pts_ms": 240000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        691,
+        286,
+        750,
+        355
+      ],
+      "hero_id": "DA_KSante19",
+      "visibility": "clear",
+      "evidence": "前排右侧单位有选中圈，单个装备图标匹配奎桑提面板，半秒内格位未变。"
+    },
+    {
+      "sample_id": "p3-3495000-834",
+      "part": 3,
+      "pts_ms": 3495000,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-3",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        834,
+        186,
+        901,
+        261
+      ],
+      "hero_id": "DA_Nunu19",
+      "visibility": "clear",
+      "evidence_kind": "manual_mesh_comparison",
+      "evidence": "无详情面板。独立按原片右端单位与固定19.2模型多角度比对：蓝头红帽骑手、左右尖耳、粉色兽首、橙黄腹甲和紫色四肢位置同时吻合。未用分类器排名建标签；此条是外观复核，评估时与面板类分开。"
     }
   ]
 }
