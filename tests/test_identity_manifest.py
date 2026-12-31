@@ -22,4 +22,4 @@ class IdentityManifestTest(unittest.TestCase):
             w, h = r['frame_size']; x, y, xx, yy = r['crop_xyxy']
             self.assertTrue(0 <= x < xx < w * .8 and 0 <= y < yy < h * .8)
         self.assertEqual(set(groups.values()), {'train', 'holdout'})
-        self.assertEqual({r['view'] for r in m['samples'] if r['hero_id'] and r['area'] == 'board'}, {'own', 'opponent_scout'})
+        self.assertEqual({r['view'] for r in m['samples'] if r['hero_id'] and r['area'] == 'board'}, {'own', 'opponent_scout', 'opponent_combat'})

@@ -71,10 +71,10 @@
     "asset_present": true,
     "synthetic_top1_of_four": 4,
     "own_board": 0,
-    "opponent_board": 0,
+    "opponent_board": 1,
     "bench": 0,
-    "holdout_board_n": 0,
-    "holdout_board_top1": null
+    "holdout_board_n": 1,
+    "holdout_board_top1": 1
   },
   {
     "id": "DA_Aphelios19",
@@ -269,10 +269,10 @@
     "asset_present": true,
     "synthetic_top1_of_four": 4,
     "own_board": 0,
-    "opponent_board": 0,
+    "opponent_board": 1,
     "bench": 0,
-    "holdout_board_n": 0,
-    "holdout_board_top1": null
+    "holdout_board_n": 1,
+    "holdout_board_top1": 0
   },
   {
     "id": "DA_Graves19",

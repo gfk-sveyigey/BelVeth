@@ -613,5 +613,35 @@
       "DA_Senna19"
     ],
     "rank": 2
+  },
+  {
+    "sample": "p2-1684750-588",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_combat",
+    "truth": "DA_Annie19",
+    "top5": [
+      "DA_Annie19",
+      "DA_Briar19",
+      "DA_Shyvana19",
+      "DA_Elise19",
+      "DA_Aurora19"
+    ],
+    "rank": 1
+  },
+  {
+    "sample": "p2-3385250-450",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Gragas19",
+    "top5": [
+      "DA_Gragas19",
+      "DA_Kaisa19",
+      "DA_Xayah19",
+      "DA_Aurora19",
+      "DA_Shyvana19"
+    ],
+    "rank": 1
   }
 ]

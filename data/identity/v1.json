@@ -966,6 +966,56 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 2622750,
       "evidence": "半秒后鼠标及青圈均在前排最左白西装带翼单位，面板为加里奥；回取同一站位半秒前的图以避开鼠标。"
+    },
+    {
+      "sample_id": "p2-1684750-588",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 1684750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-3",
+      "view": "opponent_combat",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        588,
+        255,
+        625,
+        305
+      ],
+      "hero_id": "DA_Annie19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 1684750,
+      "evidence": "在对手棋盘交战，中央红血条单位脚下青圈与安妮面板同时出现；邻近瑟提为绿血条。此为实战敌方目标，不算备战侦察。"
+    },
+    {
+      "sample_id": "p2-3385250-450",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 3385250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-2",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        450,
+        204,
+        523,
+        273
+      ],
+      "hero_id": "DA_Gragas19",
+      "visibility": "partial",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 3385250,
+      "evidence": "侦察阿陈时光标在前排左侧持桶单位身上。古拉加斯面板三星且三件装备图标与该单位头顶图标逐一吻合。"
     }
   ]
 }

@@ -717,6 +717,36 @@
         "DA_Wukong19",
         "DA_Garen19"
       ]
+    },
+    {
+      "sample": "p2-1684750-588",
+      "split": "holdout",
+      "view": "opponent_combat",
+      "area": "board",
+      "truth": "DA_Annie19",
+      "rank": 1,
+      "top5": [
+        "DA_Annie19",
+        "DA_MissFortune19",
+        "DA_Tristana19",
+        "DA_Varus19",
+        "DA_Leona19"
+      ]
+    },
+    {
+      "sample": "p2-3385250-450",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Gragas19",
+      "rank": 2,
+      "top5": [
+        "DA_Evelynn19",
+        "DA_Gragas19",
+        "DA_Xayah19",
+        "DA_Leona19",
+        "DA_Olaf19"
+      ]
     }
   ]
 }
