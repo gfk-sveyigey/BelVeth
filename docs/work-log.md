@@ -283,3 +283,5 @@
 - M1/M2 逐帧标注采样子任务：交付 [iOS 工程、操作步骤和版本化 JSON](../ios/README.md)，附已有授权片源的真实采样时间和独立静音视频。Linux 通过 Swift 语法检查、两份任务的标注与跳过结果往返、项目及共享 scheme 引用检查，以及 FFmpeg 四个不同帧和两个无匹配时间的核验。macOS/Xcode 实机编译、AVFoundation 解码、B站实时端点和签名安装待有对应环境后核验。
 
 - M1/M2 标注工具打包子任务：[GitHub Actions 实跑](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53027398348)在 macOS runner 与 Xcode 16.4 上通过模拟器构建和无签名真机归档。下载复核[归档 artifact](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53027398348/artifacts/18354859512)，确认包含 iPhoneOS 应用及本地样例、没有代码签名。Ad Hoc IPA 手动导出流程已配置入口，尚缺 Apple Distribution 证书、匹配的设备描述文件和仓库签名环境。
+
+- M1/M2 iOS 标注工具修复与扩标子任务：[Xcode 26.6 Actions](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53030828492)完成模拟器构建与 arm64 iPhoneOS 26 归档，复验[无签名 IPA](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53030828492/artifacts/18356922156)。弃徒x BV1MZ2zzZEmz P1 CID 44905204107 的公开独立 AVC 备用轨经 FFmpeg 在 272697、342697 毫秒均读出同值 PTS 的 852×480 原帧。Swift 合成任务验证 v1 情景往返、v2 棋盘/备战席/商店稀疏标签改标及删除后的选择与共享缓存保留；未删除用户数据。文件选择器、Liquid Glass 与 VoiceOver 的交互、iOS 上 AVFoundation 和真实设备仍待运行复验。
