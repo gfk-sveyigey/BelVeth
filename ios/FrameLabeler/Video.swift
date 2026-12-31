@@ -152,7 +152,7 @@ final class Bilibili {
         )
     }
 
-    private func publishedVideoURLs(bvid: String, cid: Int64) async throws -> [URL] {
+    func publishedVideoURLs(bvid: String, cid: Int64) async throws -> [URL] {
         let play: PlayInfo = try await api("/x/player/playurl", [
             .init(name: "bvid", value: bvid), .init(name: "cid", value: String(cid)),
             .init(name: "qn", value: "80"), .init(name: "fnval", value: "16")
@@ -176,6 +176,51 @@ final class Bilibili {
             }
         }
         return urls
+    }
+
+    func prepareBackground(_ url: URL, bvid: String) async throws -> (URLRequest, Int64?) {
+        guard BilibiliHosts.secure(url), let host = url.host, PublicMediaHost.eligibleName(host) else {
+            throw LabelError("视频候选不是合格的 HTTPS 地址。")
+        }
+        let dns = await Task.detached { PublicMediaHost.resolve(host) }.value
+        guard dns.usable else { throw MediaCandidateFailure.retry("\(host)：\(dns.description)") }
+        var probe = request(url, method: "HEAD")
+        probe.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
+        let redirects = BilibiliRedirects(probe, publicMedia: true)
+        let response: URLResponse
+        do { (_, response) = try await session.data(for: probe, delegate: redirects) }
+        catch {
+            try Task.checkCancellation()
+            if let failure = redirects.failure {
+                if failure.canTryBackup { throw MediaCandidateFailure.retry(failure.message) }
+                throw LabelError(failure.message)
+            }
+            if let error = error as? URLError, Self.isTLSFailure(error) { throw error }
+            throw MediaCandidateFailure.retry("\(host)：直达地址预检失败。")
+        }
+        if let failure = redirects.finalFailure(for: response) {
+            if failure.canTryBackup { throw MediaCandidateFailure.retry(failure.message) }
+            throw LabelError(failure.message)
+        }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 404 || status == 405 || (500...599).contains(status) {
+            throw MediaCandidateFailure.retry("\(host)：直达地址预检 HTTP \(status)。")
+        }
+        try check(response, stage: "独立视频轨预检")
+        guard let direct = response.url, BilibiliHosts.secure(direct), direct.fragment == nil,
+              direct.host.map(PublicMediaHost.eligibleName) == true else {
+            throw LabelError("预检未返回合格的直达 HTTPS 地址。")
+        }
+        var download = request(direct)
+        // Only public, nonidentifying headers cross into the system-owned transfer.
+        download.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+        return (download, response.expectedContentLength > 0 ? response.expectedContentLength : nil)
+    }
+
+    static func isTLSFailure(_ error: URLError) -> Bool {
+        [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+         .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot,
+         .appTransportSecurityRequiresSecureConnection].contains(error.code)
     }
 
     private func downloadCandidate(_ url: URL, bvid: String, to target: URL) async throws {

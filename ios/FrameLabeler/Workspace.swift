@@ -18,10 +18,11 @@ final class LabelStore: ObservableObject {
     @Published private(set) var frameStage = "正在读取原帧…"
 
     private let bili = Bilibili()
-    private let directory = URL.applicationSupportDirectory.appending(path: "FrameLabeler", directoryHint: .isDirectory)
+    private let directory: URL
     private var stateURL: URL { directory.appending(path: "workspace-v1.json") }
     private var renderTask: Task<Void, Never>?
     private var renderToken = UUID()
+    private var relabelOnLoad: String?
 
     var workspace: Workspace? { library.selected.flatMap { library.workspaces[$0] } }
     var request: FrameRequest? { workspace.map { $0.task.frames[$0.index] } }
@@ -33,8 +34,17 @@ final class LabelStore: ObservableObject {
     var canAttach: Bool {
         request != nil && !importing
     }
+    var draft: FrameDraft? { request.flatMap { workspace?.drafts?[$0.id] } }
+    var hasDraft: Bool { draft != nil }
+    var canRestorePrevious: Bool { request.flatMap { workspace?.previousMarks?[$0.id] } != nil }
 
     init() {
+        #if DEBUG
+        let evidenceRun = ProcessInfo.processInfo.arguments.contains("--ui-fixture")
+        #else
+        let evidenceRun = false
+        #endif
+        directory = URL.applicationSupportDirectory.appending(path: evidenceRun ? "FrameLabeler-UI-Evidence" : "FrameLabeler", directoryHint: .isDirectory)
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             if FileManager.default.fileExists(atPath: stateURL.path) {
@@ -50,8 +60,29 @@ final class LabelStore: ObservableObject {
         } catch {
             issue = "无法恢复本机工作记录。\(error.localizedDescription)"
         }
+        #if DEBUG
+        if evidenceRun { prepareEvidenceFixture() }
+        #endif
         refresh()
     }
+
+    #if DEBUG
+    private func prepareEvidenceFixture() {
+        guard let source = Bundle.main.url(forResource: "ui-fixture", withExtension: "mp4") else { return }
+        do {
+            let filename = "ui-fixture.mp4"
+            let target = directory.appending(path: filename)
+            if !FileManager.default.fileExists(atPath: target.path) { try FileManager.default.copyItem(at: source, to: target) }
+            let clip = Clip(bvid: nil, cid: nil, part: 1, local_id: "自制无声验证视频")
+            var workspace = Workspace(task: TaskFile(task_id: "ui-evidence", frames: [
+                FrameRequest(frame_id: "sample-1", source: clip, time_ms: 500),
+                FrameRequest(frame_id: "sample-2", source: clip, time_ms: 1000)
+            ]))
+            workspace.videos[clip.key] = LocalVideo(filename: filename, displayName: "自制测试图 · 无声.mp4")
+            try save(workspace)
+        } catch { issue = "验证样例准备失败。\(error.localizedDescription)" }
+    }
+    #endif
 
     private func save(_ changed: WorkspaceLibrary) throws {
         try JSONEncoder().encode(changed).write(to: stateURL, options: .atomic)
@@ -137,6 +168,7 @@ final class LabelStore: ObservableObject {
             issue = "无法删除任务。\(error.localizedDescription)"
             return
         }
+        DownloadManager.shared.removeOwner(id)
         if wasSelected {
             online = false
             refresh()
@@ -240,12 +272,41 @@ final class LabelStore: ObservableObject {
         }
     }
 
-    func enableOnline() {
-        online = true
-        refresh()
+    func openFrame(_ index: Int, relabel: Bool = false) {
+        guard let workspace, workspace.task.frames.indices.contains(index) else { return }
+        relabelOnLoad = relabel ? workspace.task.frames[index].id : nil
+        navigate(to: index)
     }
 
-    var editingLabels: Labels? { replacingFrame ? nil : mark?.labels }
+    func enableOnline() {
+        online = true
+        guard let request, let workspace else { return }
+        acquire(request.source, in: workspace)
+    }
+
+    func acquire(_ clip: Clip, in workspace: Workspace) {
+        var checked = clip
+        checked.cid = expectedCID(clip, in: workspace)
+        DownloadManager.shared.start(clip: checked, taskID: workspace.task.task_id)
+    }
+
+    private func expectedCID(_ clip: Clip, in workspace: Workspace) -> Int64? {
+        clip.cid ?? workspace.task.frames.lazy.filter { $0.source.key == clip.key }
+            .compactMap { $0.source.cid ?? workspace.task.results?[$0.id]?.cid }.first
+    }
+
+    func videoURL(_ clip: Clip, in workspace: Workspace) -> URL? {
+        if let local = workspace.videos[clip.key] { return directory.appending(path: local.filename) }
+        let cid = expectedCID(clip, in: workspace)
+        if let cached = DownloadManager.shared.file(for: clip, expectedCID: cid) { return cached }
+        if let cid {
+            let legacy = remoteDirectory(workspace.task.task_id).appending(path: "video-\(cid).mp4")
+            if FileManager.default.fileExists(atPath: legacy.path) { return legacy }
+        }
+        return nil
+    }
+
+    var editingLabels: Labels? { draft?.labels ?? (replacingFrame ? nil : mark?.labels) }
 
     func confirmCandidate() {
         guard let candidate else { return }
@@ -253,6 +314,7 @@ final class LabelStore: ObservableObject {
         frame = candidate
         self.candidate = nil
         frameIssue = nil
+        if replacingFrame { beginRelabel(clear: true) }
     }
 
     private func sameFrame(_ current: Evidence, _ previous: Evidence) -> Bool {
@@ -273,45 +335,17 @@ final class LabelStore: ObservableObject {
         loading = false
         guard let request, let workspace else { return }
         let video = local
-        let expectedCID = request.source.cid ?? workspace.task.frames.lazy
-            .filter { $0.source.key == request.source.key }.compactMap { $0.source.cid ?? workspace.task.results?[$0.id]?.cid }.first
-        if video == nil && (request.source.bvid == nil || !online) { return }
+        let expectedCID = expectedCID(request.source, in: workspace)
+        guard let path = videoURL(request.source, in: workspace) else { return }
 
         loading = true
         frameStage = video == nil ? "正在查询 B站分 P…" : "正在解码原帧…"
         renderTask = Task {
             defer { if token == renderToken { loading = false } }
             do {
-                let path: URL
-                let cid: Int64?
-                if let video {
-                    cid = expectedCID
-                    path = directory.appending(path: video.filename)
-                } else if let bvid = request.source.bvid {
-                    let resolved = try await bili.cid(bvid: bvid, part: request.source.part)
-                    guard expectedCID == nil || expectedCID == resolved else {
-                        throw LabelError("B站当前 CID 与任务记录不同。请核对分 P。")
-                    }
-                    cid = resolved
-                    let cache = remoteDirectory(workspace.task.task_id)
-                    try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
-                    path = cache.appending(path: "video-\(resolved).mp4")
-                    try Task.checkCancellation()
-                    if !FileManager.default.fileExists(atPath: path.path) {
-                        frameStage = "正在获取公开独立视频轨…"
-                        let staging = directory.appending(path: UUID().uuidString + ".mp4")
-                        defer { try? FileManager.default.removeItem(at: staging) }
-                        try await bili.downloadVideo(bvid: bvid, cid: resolved, to: staging)
-                        try Task.checkCancellation()
-                        if !FileManager.default.fileExists(atPath: path.path) {
-                            try FileManager.default.moveItem(at: staging, to: path)
-                        }
-                    }
-                } else {
-                    return
-                }
+                let cid = expectedCID ?? DownloadManager.shared.job(for: request.source)?.cid
                 frameStage = "正在解码原帧…"
-                let saved = mark?.evidence
+                let saved = draft?.evidence ?? mark?.evidence
                 let decoded = try await FrameDecoder.decode(path, at: request.time_ms, cid: cid,
                                                             videoOnly: video == nil, previewAt: previewAt,
                                                             restore: previewAt == nil ? saved : nil)
@@ -325,6 +359,10 @@ final class LabelStore: ObservableObject {
                     return
                 }
                 frame = decoded
+                if relabelOnLoad == request.id {
+                    relabelOnLoad = nil
+                    beginRelabel()
+                }
             } catch {
                 guard token == renderToken, !Task.isCancelled else { return }
                 frameIssue = "取帧失败。\(error.localizedDescription)"
@@ -333,10 +371,53 @@ final class LabelStore: ObservableObject {
     }
 
     func update(_ edit: (inout Labels) -> Void) {
-        guard let frame else { return }
-        var labels = editingLabels ?? Labels()
-        edit(&labels)
-        writeMark(Mark(disposition: "labeled", cid: frame.cid ?? request?.source.cid, evidence: frame.evidence, labels: labels))
+        guard let frame, let request, var workspace, !importing else { return }
+        do {
+            try workspace.editFrame(request, evidence: frame.evidence, cid: frame.cid ?? request.source.cid, edit: edit)
+            try save(workspace)
+            status = "草稿已保存"
+        } catch { issue = "草稿未保存，请检查存储空间后重试。\(error.localizedDescription)" }
+    }
+
+    func beginRelabel(clear: Bool = false) {
+        guard let frame, let request, var workspace, !importing else { return }
+        do {
+            if replacingFrame { workspace.drafts?[request.id] = nil }
+            try workspace.editFrame(request, evidence: frame.evidence, cid: frame.cid ?? request.source.cid,
+                                    relabel: true, clear: clear)
+            try save(workspace)
+            status = clear ? "已清空本帧草稿，可撤销" : "正在重标 · 旧记录保留至保存成功"
+        } catch { issue = error.localizedDescription }
+    }
+
+    @discardableResult func completeFrame() -> Bool {
+        guard let frame, let request, var workspace, !importing else { return false }
+        do {
+            try workspace.commitFrame(request, evidence: frame.evidence, cid: frame.cid ?? request.source.cid)
+            try save(workspace)
+            replacingFrame = false
+            status = "已保存标注"
+            return true
+        } catch { issue = "标注未保存，旧记录仍保留。\(error.localizedDescription)"; return false }
+    }
+
+    func restoreDraft(undoClear: Bool = false) {
+        guard let request, var workspace else { return }
+        if undoClear, let labels = workspace.drafts?[request.id]?.clearedLabels {
+            workspace.drafts?[request.id]?.labels = labels
+            workspace.drafts?[request.id]?.clearedLabels = nil
+        } else { workspace.drafts?[request.id] = nil }
+        do { try save(workspace); refresh() }
+        catch { issue = "恢复未保存。\(error.localizedDescription)" }
+    }
+
+    func restorePrevious() {
+        guard let request, var workspace, let previous = workspace.previousMarks?[request.id] else { return }
+        workspace.previousMarks?[request.id] = workspace.task.results?[request.id]
+        workspace.task.results?[request.id] = previous
+        workspace.drafts?[request.id] = nil
+        do { try save(workspace); refresh() }
+        catch { issue = "恢复未保存。\(error.localizedDescription)" }
     }
 
     func skip() {
@@ -347,7 +428,12 @@ final class LabelStore: ObservableObject {
     private func writeMark(_ mark: Mark) {
         guard var workspace, let request, !importing else { return }
         var results = workspace.task.results ?? [:]
+        if let previous = results[request.id] {
+            if workspace.previousMarks == nil { workspace.previousMarks = [:] }
+            workspace.previousMarks?[request.id] = previous
+        }
         results[request.id] = mark
+        workspace.drafts?[request.id] = nil
         workspace.task.results = results
         workspace.task.schema_version = max(workspace.task.schema_version, mark.labels?.requiredSchema ?? 1)
         if mark.evidence?.selection != nil { workspace.task.schema_version = 5 }

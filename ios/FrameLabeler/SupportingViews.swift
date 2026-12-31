@@ -291,6 +291,7 @@ struct UnitPicker: View {
     @State private var search = ""
     let position: UnitPosition
     let current: UnitMark?
+    var image: UIImage? = nil
     let choose: (UnitMark?) -> Void
 
     var body: some View {
@@ -328,6 +329,7 @@ struct UnitPicker: View {
                     Section { Text("棋子名册不可用，仍可记录位置状态。") }
                 }
             }
+            .safeAreaInset(edge: .top) { PickerFramePreview(image: image) }
             .searchable(text: $search, prompt: "搜索中文名或 ID")
             .navigationTitle("\(position.region.title) · \(position.title)")
             .navigationBarTitleDisplayMode(.inline)
@@ -400,6 +402,7 @@ struct ObservationGallery: View {
     @State private var search = ""
     let roster: UnitRoster
     let selected: String?
+    var image: UIImage? = nil
     let choose: (UnitRoster.Champion) -> Void
 
     var body: some View {
@@ -415,6 +418,7 @@ struct ObservationGallery: View {
             .padding()
         }
         .searchable(text: $search, prompt: "搜索中文名或 ID")
+        .safeAreaInset(edge: .top) { PickerFramePreview(image: image) }
         .navigationTitle("图鉴 · 补丁 \(roster.patch)")
     }
 }
@@ -432,6 +436,7 @@ struct ObservationEditor: View {
     @State private var reading: String
     @State private var count: String
     let edit: ObservationEdit
+    let image: UIImage?
     let save: (SparseObservation?) -> Void
 
     private static let catalogs: [String: UnitRoster] = {
@@ -440,8 +445,9 @@ struct ObservationEditor: View {
         return (try? JSONDecoder().decode([String: UnitRoster].self, from: data)) ?? [:]
     }()
 
-    init(edit: ObservationEdit, save: @escaping (SparseObservation?) -> Void) {
+    init(edit: ObservationEdit, image: UIImage? = nil, save: @escaping (SparseObservation?) -> Void) {
         self.edit = edit
+        self.image = image
         self.save = save
         let current = edit.record ?? SparseObservation(field: edit.field.id)
         _draft = State(initialValue: current)
@@ -506,6 +512,8 @@ struct ObservationEditor: View {
                     }
                 }
             }
+            .safeAreaInset(edge: .top) { PickerFramePreview(image: image) }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(edit.field.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -525,7 +533,7 @@ struct ObservationEditor: View {
         if let choice = edit.field.catalog,
            let roster = choice == .champions ? UnitRoster.bundled : Self.catalogs[choice.rawValue] {
             NavigationLink {
-                ObservationGallery(roster: roster, selected: draft.stable_id) { entry in
+                ObservationGallery(roster: roster, selected: draft.stable_id, image: image) { entry in
                     draft.name = entry.name
                     reading = entry.name
                     draft.stable_id = entry.id
@@ -563,6 +571,23 @@ struct ObservationEditor: View {
 
     private func optional(_ value: Binding<String?>) -> Binding<String> {
         Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0.isEmpty ? nil : $0 })
+    }
+}
+
+struct PickerFramePreview: View {
+    let image: UIImage?
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @State private var zoom = false
+    var body: some View {
+        if let image {
+            Button { zoom = true } label: {
+                Image(uiImage: image).resizable().scaledToFit()
+                    .frame(maxWidth: .infinity).frame(height: verticalSizeClass == .compact ? 64 : 120)
+            }
+            .buttonStyle(.plain).accessibilityLabel("放大当前帧截图")
+            .background(Color(uiColor: .secondarySystemBackground))
+            .fullScreenCover(isPresented: $zoom) { ZoomScreen(image: image) }
+        }
     }
 }
 

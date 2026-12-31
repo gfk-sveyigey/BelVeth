@@ -13,11 +13,12 @@ permissions:
 env:
   PROJECT: ios/FrameLabeler.xcodeproj
   SCHEME: FrameLabeler
+  BUILD_NUMBER: '1.${{ github.run_number }}'
 
 jobs:
   unsigned:
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,23 +28,52 @@ jobs:
           xcodebuild -version | tee "$RUNNER_TEMP/xcode-version"
           grep -q '^Xcode 26\.' "$RUNNER_TEMP/xcode-version"
           ios/Verification/verify.sh
-      - name: Build for Simulator
+      - name: Build App, Widget extension and UI tests for Simulator
         run: |
           set -o pipefail
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/simulator" \
-            CODE_SIGNING_ALLOWED=NO build
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            INFOPLIST_KEY_BelVethBuildCommit="$GITHUB_SHA" build-for-testing
       - name: Archive unsigned arm64 iOS build
         run: |
           set -o pipefail
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/FrameLabeler.xcarchive" \
-            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO archive
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            INFOPLIST_KEY_BelVethBuildCommit="$GITHUB_SHA" archive
       - name: Verify and package unsigned IPA
         run: bash ios/Verification/package-unsigned.sh
+      - name: Run isolated Simulator UI checks and collect actual screenshots
+        run: |
+          set -o pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=[d for group in json.load(sys.stdin)["devices"].values() for d in group if d["isAvailable"] and "iPhone" in d["name"]]; print(next((d["udid"] for d in ds if "Pro" in d["name"]), ds[0]["udid"]))')
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
+          cp ios/Verification/Fixtures/ui-silent.mp4 "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/FrameLabeler.app/ui-fixture.mp4"
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/simulator" \
+            -resultBundlePath "$RUNNER_TEMP/FrameLabeler-UI.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" test-without-building
+      - name: Export Simulator evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/ios-evidence"
+          if test -d "$RUNNER_TEMP/FrameLabeler-UI.xcresult"; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" --output-path "$RUNNER_TEMP/ios-evidence/screenshots" || true
+          fi
+          printf '%s\n' "Commit: $GITHUB_SHA" "Build: 1.1 ($BUILD_NUMBER)" > "$RUNNER_TEMP/ios-evidence/build.txt"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: FrameLabeler-unsigned-ipa
           path: ${{ runner.temp }}/FrameLabeler-UNSIGNED.ipa
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FrameLabeler-simulator-evidence
+          path: ${{ runner.temp }}/ios-evidence
           if-no-files-found: error
           retention-days: 7

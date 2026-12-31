@@ -4,380 +4,258 @@ import UniformTypeIdentifiers
 
 @main
 struct FrameLabelerApp: App {
-    var body: some Scene {
-        WindowGroup { LabelerView() }
+    @UIApplicationDelegateAdaptor(DownloadAppDelegate.self) private var delegate
+    var body: some Scene { WindowGroup { LabelerView() } }
+}
+
+final class DownloadAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        DownloadManager.shared.recover()
+        return true
+    }
+    func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
+                     completionHandler: @escaping () -> Void) {
+        guard identifier == BackgroundTransport.identifier else { completionHandler(); return }
+        DownloadManager.shared.connectBackground(completion: completionHandler)
+    }
+}
+
+private enum LabelRoute: Hashable { case frames, editor, tasks }
+private enum ImportKind: String, Identifiable {
+    case task, video
+    var id: String { rawValue }
+    var types: [UTType] {
+        self == .task ? [.json] : [.mpeg4Movie, .quickTimeMovie] + [UTType(filenameExtension: "m4v")].compactMap { $0 }
     }
 }
 
 struct LabelerView: View {
     @StateObject private var store = LabelStore()
+    @StateObject private var downloads = DownloadManager.shared
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var path = [LabelRoute]()
     @State private var fileType: ImportKind?
-    @State private var retryKind: ImportKind?
-    @State private var showingTasks = false
+    @State private var creating = false
     @State private var exporting = false
     @State private var exportTask: TaskFile?
-    @State private var unitPosition: UnitPosition?
-    @State private var observationEdit: ObservationEdit?
     @State private var confirmingDetach = false
-    @State private var creating = false
-    @State private var enteringPreview = false
-    @State private var previewTime = ""
-    @State private var confirmingCandidate = false
-    @State private var zoom: UIImage?
 
     var body: some View {
-        NavigationStack {
-            taskContent
-            .sheet(item: $observationEdit) { edit in
-                ObservationEditor(edit: edit) { replacement in
-                    guard store.request?.id == edit.frameID else { return }
-                    store.update { labels in
-                        var records = labels.observations ?? []
-                        if let id = edit.record?.id, let index = records.firstIndex(where: { $0.id == id }) {
-                            if let replacement { records[index] = replacement }
-                            else { records.remove(at: index) }
-                        } else if let replacement {
-                            records.append(replacement)
+        NavigationStack(path: $path) {
+            acquisition
+                .navigationTitle("获取视频")
+                .navigationDestination(for: LabelRoute.self) { route in
+                    switch route {
+                    case .frames: FrameListView(store: store) { index, relabel in
+                        store.openFrame(index, relabel: relabel)
+                        path.append(.editor)
+                    }
+                    case .editor: FrameEditorView(store: store)
+                    case .tasks: TaskListView(store: store)
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Button("新建任务", systemImage: "plus") { creating = true }
+                            Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
+                            Button("任务列表", systemImage: "list.bullet") { path.append(.tasks) }
+                            if let task = store.workspace?.task {
+                                Button("导出已保存标注", systemImage: "square.and.arrow.up") {
+                                    exportTask = task; exporting = true
+                                }
+                            }
+                        } label: { Label("任务操作", systemImage: "ellipsis.circle") }
+                        .disabled(store.importing)
+                    }
+                }
+                .sheet(isPresented: $creating) { NewTaskView(store: store) }
+                .sheet(item: $fileType) { kind in
+                    DocumentPicker(types: kind.types) { url in
+                        if let url {
+                            if kind == .video { store.attach(url) } else { store.importTask(url) }
                         }
-                        labels.observations = records.isEmpty ? nil : records
+                        fileType = nil
                     }
                 }
-            }
-            .sheet(item: $unitPosition) { position in
-                UnitPicker(position: position, current: store.editingLabels?.units?[position.region][position.key]) { mark in
-                    guard store.request?.id == position.frameID else { return }
-                    store.update { labels in
-                        var units = labels.units ?? UnitLabels()
-                        units[position.region][position.key] = mark
-                        labels.units = units.isEmpty ? nil : units
+                .fileExporter(isPresented: $exporting, document: exportTask.map { TaskDocument(task: $0) },
+                              contentType: .json, defaultFilename: "frame-labels-v\(exportTask?.schema_version ?? 1).json") { result in
+                    defer { exportTask = nil }
+                    switch result {
+                    case .success: if let exportTask { store.recordExport(exportTask) }
+                    case .failure(let error): store.issue = "无法导出 JSON。\(error.localizedDescription)"
                     }
                 }
+        }
+        .alert("解绑当前分 P 的本地视频？", isPresented: $confirmingDetach) {
+            Button("解绑", role: .destructive) { store.detach() }
+            Button("取消", role: .cancel) {}
+        } message: { Text("任务和标注保留，仅移除对应本地视频副本。") }
+        .alert("操作未完成", isPresented: Binding(get: { store.issue != nil || downloads.issue != nil }, set: {
+            if !$0 { store.issue = nil; downloads.issue = nil }
+        })) {
+            Button("好", role: .cancel) { store.issue = nil; downloads.issue = nil }
+        } message: { Text(store.issue ?? downloads.issue ?? "") }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { downloads.recover() } }
+        .onReceive(downloads.$ledger) { _ in
+            Task { @MainActor in
+                if store.frame == nil, !store.loading, let request = store.request, let workspace = store.workspace,
+                   store.videoURL(request.source, in: workspace) != nil { store.refresh() }
             }
-            .sheet(isPresented: $creating) { NewTaskView(store: store) }
-            .fullScreenCover(isPresented: Binding(get: { zoom != nil }, set: { if !$0 { zoom = nil } })) {
-                if let zoom { ZoomScreen(image: zoom) }
-            }
-            .alert("解绑当前分 P 的本地视频？", isPresented: $confirmingDetach) {
-                Button("解绑", systemImage: "link.badge.minus", role: .destructive) { store.detach() }
-                Button("取消", systemImage: "xmark", role: .cancel) {}
-            } message: {
-                Text("任务和已有标签会保留。本机导入的视频副本将移除。")
-            }
-            .alert("预览指定时间", isPresented: $enteringPreview) {
-                TextField("毫秒", text: $previewTime).keyboardType(.numberPad)
-                Button("预览", systemImage: "eye") {
-                    if let ms = Int64(previewTime), (0...604_800_000).contains(ms) { store.refresh(previewAt: ms) }
-                    else { store.issue = "请输入有效的非负整数毫秒时间。" }
-                }
-                Button("取消", systemImage: "xmark", role: .cancel) {}
-            } message: {
-                Text("按当前文件的容器时间轴输入毫秒值。")
-            }
-            .alert("使用这张人工选帧？", isPresented: $confirmingCandidate) {
-                Button("使用此帧", systemImage: "checkmark") { store.confirmCandidate() }
-                Button("取消", systemImage: "xmark", role: .cancel) {}
-            } message: {
-                Text("导出会标记为人工选帧。若画面与已有标注对应的原帧不同，新标注从空白开始，保存时替换旧标注。")
-            }
-            .alert("操作未完成", isPresented: Binding(get: { store.issue != nil }, set: { if !$0 { store.issue = nil } })) {
-                Button("好", systemImage: "checkmark", role: .cancel) { store.issue = nil }
-            } message: {
-                Text(store.issue ?? "")
-            }
+        }
+        .onReceive(store.$library) { library in downloads.syncOwners(library) }
+        .onOpenURL { url in
+            guard url.scheme == "belveth-labeler", url.host == "download",
+                  let id = UUID(uuidString: url.lastPathComponent), let job = downloads.ledger.jobs[id],
+                  let taskID = job.taskIDs.sorted().first(where: { store.library.workspaces[$0] != nil }) else { return }
+            store.switchTo(taskID)
+            if let index = store.workspace?.task.frames.firstIndex(where: { $0.source.key == job.clip.key }) { store.navigate(to: index) }
+            path = []
         }
     }
 
-    private var taskContent: some View {
-        Group {
-            if let workspace = store.workspace, let request = store.request {
-                editor(workspace, request)
-            } else {
-                ContentUnavailableView {
-                    Label("打开标注任务", systemImage: "film.stack")
-                } description: {
-                    Text("导入时间戳 JSON，或用授权视频建立新任务。")
-                } actions: {
-                    Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
-                        .buttonStyle(.borderedProminent)
-                    Button("新建任务", systemImage: "plus") { creating = true }
-                        .buttonStyle(.bordered)
+    private var acquisition: some View {
+        Form {
+            if let workspace = store.workspace {
+                Section {
+                    LabeledContent("当前任务", value: workspace.task.frames.first?.source.title ?? "标注任务")
+                    ProgressView(value: Double(workspace.task.results?.count ?? 0), total: Double(workspace.task.frames.count)) {
+                        Text("已处理 \(workspace.task.results?.count ?? 0) / \(workspace.task.frames.count) 帧")
+                    }
+                    if workspace.drafts?.isEmpty == false {
+                        Label("\(workspace.drafts?.count ?? 0) 帧有本机草稿，进入后可继续", systemImage: "pencil.line")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Button { path.append(.frames) } label: {
+                        Label("进入帧列表", systemImage: "rectangle.stack")
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("open-frame-list")
                 }
+                ForEach(sources(workspace), id: \.key) { clip in
+                    Section(clip.title) {
+                        SourceAcquisitionView(store: store, downloads: downloads, workspace: workspace, clip: clip) {
+                            select(clip, in: workspace); fileType = .video
+                        } detach: {
+                            select(clip, in: workspace); confirmingDetach = true
+                        }
+                    }
+                }
+            } else {
+                Section {
+                    ContentUnavailableView("准备标注视频", systemImage: "film.stack", description: Text("导入时间戳任务，或为授权视频新建任务。"))
+                    Button("新建任务", systemImage: "plus") { creating = true }.frame(minHeight: 44)
+                    Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }.frame(minHeight: 44)
+                }
+            }
+            if store.importing { Section { ProgressView("正在导入副本…") } }
+            Section {
+                DisclosureGroup("使用与构建信息") {
+                    Text("下载交给系统后台传输。切后台后进度可能稍后更新；返回 App 会对齐状态。系统强退后需重新打开 App 并重试。")
+                    Text("只使用你有权标注的视频。标注保存在本机，导出仅含已保存结果；草稿需在对应帧点保存。")
+                    Text(buildIdentity).monospacedDigit()
+                }
+                .font(.footnote).foregroundStyle(.secondary)
             }
         }
         .disabled(store.importing)
-        .navigationTitle("逐帧标注")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("新建任务", systemImage: "plus") { creating = true }
-                    Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
-                    if store.workspace != nil {
-                        Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: store.local == nil ? "folder" : "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
-                            .disabled(!store.canAttach)
-                    }
-                    Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
-                } label: {
-                    Label("任务操作", systemImage: "ellipsis.circle")
-                }
-                .disabled(store.importing)
-            }
-            if let task = store.workspace?.task {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("导出 JSON", systemImage: "square.and.arrow.up") {
-                        exportTask = task
-                        exporting = true
-                    }
-                    .disabled(store.importing)
-                    .accessibilityLabel("导出标注 JSON 到文件")
-                }
-            }
-        }
-        .safeAreaInset(edge: .top) {
-            if store.importing {
-                ProgressView("正在准备任务或视频…").padding()
-            }
-            if let retryKind, !store.importing, store.issue == nil {
-                Button("重试导入", systemImage: "arrow.clockwise") { fileType = retryKind }
-                    .buttonStyle(.bordered)
-                    .padding(8)
-            }
-        }
-        .navigationDestination(isPresented: $showingTasks) {
-            TaskListView(store: store)
-        }
-        .background {
-            Color.clear.sheet(item: $fileType) { kind in
-                DocumentPicker(types: kind.types) { url in
-                    completeImport(url, kind: kind)
-                }
-            }
-        }
-        .onChange(of: store.importing) { _, importing in
-            if !importing && store.issue == nil { retryKind = nil }
-        }
-        .fileExporter(isPresented: $exporting,
-                      document: exportTask.map { TaskDocument(task: $0) },
-                      contentType: .json, defaultFilename: "frame-labels-v\(exportTask?.schema_version ?? 1).json") { result in
-            defer { exportTask = nil }
-            switch result {
-            case .success:
-                if let exportTask { store.recordExport(exportTask) }
-            case .failure(let error):
-                store.issue = "无法导出 JSON。\(error.localizedDescription)"
-            }
-        }
     }
-
-    private func completeImport(_ url: URL?, kind: ImportKind) {
-        retryKind = nil
-        if let url {
-            retryKind = kind
-            if kind == .video { store.attach(url) } else { store.importTask(url) }
-        }
-        fileType = nil
+    private var buildIdentity: String {
+        let info = Bundle.main.infoDictionary ?? [:]
+        return "版本 \(info["CFBundleShortVersionString"] as? String ?? "1.1") (\(info["CFBundleVersion"] as? String ?? ""))"
     }
+    private func sources(_ workspace: Workspace) -> [Clip] {
+        var seen = Set<String>()
+        return workspace.task.frames.map(\.source).filter { seen.insert($0.key).inserted }
+    }
+    private func select(_ clip: Clip, in workspace: Workspace) {
+        if let index = workspace.task.frames.firstIndex(where: { $0.source.key == clip.key }) { store.navigate(to: index) }
+    }
+}
 
-    private func editor(_ workspace: Workspace, _ request: FrameRequest) -> some View {
-        let labels = store.editingLabels ?? Labels()
-        let complete = workspace.task.results?.count ?? 0
-        return Form {
-            Section {
-                preview(request)
-                ProgressView(value: Double(complete), total: Double(workspace.task.frames.count)) {
-                    Text("已处理 \(complete) / \(workspace.task.frames.count)")
+private struct SourceAcquisitionView: View {
+    @ObservedObject var store: LabelStore
+    @ObservedObject var downloads: DownloadManager
+    let workspace: Workspace
+    let clip: Clip
+    let attach: () -> Void
+    let detach: () -> Void
+    @State private var cancelling = false
+    var body: some View {
+        Group {
+            if let local = workspace.videos[clip.key] {
+                Label("已获取 · 本地视频", systemImage: "checkmark.circle")
+                Text(local.displayName).font(.subheadline).foregroundStyle(.secondary)
+                Button("换绑本地视频", systemImage: "folder") { attach() }
+                Button("解绑本地视频", systemImage: "link.badge.minus", role: .destructive) { detach() }
+            } else if let job = downloads.job(for: clip) {
+                Label(job.phase.title, systemImage: job.phase == .ready ? "checkmark.circle" : "arrow.down.circle")
+                if job.phase == .downloading {
+                    if let fraction = job.fraction { ProgressView(value: fraction) }
+                    else { ProgressView().progressViewStyle(.linear) }
+                    Text(job.byteText).font(.subheadline).monospacedDigit()
+                } else if job.phase.active { ProgressView(job.phase == .verifying ? "下载已完成，正在校验视频…" : "正在查询分 P 与可用视频轨…") }
+                if let issue = job.issue { Text(issue).font(.footnote).foregroundStyle(.secondary) }
+                if job.phase.active {
+                    Button("取消下载", systemImage: "xmark") { cancelling = true }
+                } else if job.phase != .ready || store.videoURL(clip, in: workspace) == nil {
+                    Button("重试获取", systemImage: "arrow.clockwise") { store.acquire(clip, in: workspace) }
+                } else {
+                    Text("视频已保存在本机，打开帧时取帧。")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
-                LabeledContent("当前位置", value: "\(workspace.index + 1) / \(workspace.task.frames.count)")
-                LabeledContent("帧 ID", value: request.id)
-                if let mark = store.mark {
-                    LabeledContent("标注状态", value: mark.disposition == "skipped" ? "已跳过" : "已标注")
+                if !job.phase.active { Button("改用本地视频", systemImage: "folder") { attach() } }
+            } else if store.videoURL(clip, in: workspace) != nil {
+                Label("已获取 · 可离线取帧", systemImage: "checkmark.circle")
+                Button("换绑本地视频", systemImage: "folder") { attach() }
+            } else {
+                if clip.bvid != nil {
+                    Button("下载授权视频", systemImage: "arrow.down.circle") { store.acquire(clip, in: workspace) }
+                        .frame(minHeight: 44)
                 }
-                if let status = store.status {
-                    Text(status).font(.footnote).foregroundStyle(.secondary)
-                }
-            } header: {
-                Text(request.source.title)
+                Button("绑定本地视频", systemImage: "folder") { attach() }.frame(minHeight: 44)
+                Text("同一视频与分 P 共用一份下载。")
+                    .font(.footnote).foregroundStyle(.secondary)
             }
+        }
+        .alert("取消当前视频下载？", isPresented: $cancelling) {
+            Button("取消下载", role: .destructive) { if let job = downloads.job(for: clip) { downloads.cancel(job.id) } }
+            Button("继续下载", role: .cancel) {}
+        } message: { Text("已传输部分将丢弃，之后可重试。已有截图标注和其他视频不受影响。") }
+    }
+}
 
-            Group {
+struct FrameListView: View {
+    @ObservedObject var store: LabelStore
+    let open: (Int, Bool) -> Void
+    var body: some View {
+        List {
+            if let workspace = store.workspace {
                 Section {
-                    picker("场景", Choices.game, selection(labels.game_state) { $0.game_state = $1 })
-                    picker("阶段", Choices.phase, selection(labels.phase) { $0.phase = $1 })
-                    picker("视角", Choices.view, selection(labels.view) { $0.view = $1 })
-                } header: {
-                    Text("画面场景")
-                } footer: {
-                    Text("局外或其他画面也可保存。阶段和视角可记为不适用，棋子可留空。")
-                }
-                Section {
-                    picker("边界", Choices.boundary, selection(labels.boundary) { $0.boundary = $1 })
-                    TextField("局号 / 对局 ID（留空为未知）",
-                              text: selection(labels.match) { $0.match = $1 })
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                } header: {
-                    Text("对局边界")
-                } footer: {
-                    Text("按当前画面证据标注。文件首尾和赛后结算均不自动决定边界。")
-                }
-                Section("区域归属与可见性") {
-                    ForEach(Choices.regions, id: \.0) { key, name in
-                        DisclosureGroup(name) {
-                            picker("归属", Choices.owner, selection(labels.owners[key] ?? "unknown") { $0.owners[key] = $1 })
-                            picker("可见性", Choices.visibility, selection(labels.visibility[key] ?? "unknown") { $0.visibility[key] = $1 })
-                        }
-                    }
-                }
-                Section("叠加层") {
-                    picker("判断状态", Choices.overlayState, selection(labels.overlay_status) {
-                        $0.overlay_status = $1
-                        if $1 == "unknown" { $0.overlays = [] }
-                    })
-                    DisclosureGroup(labels.overlays.isEmpty ? "选择可见叠加层" : "已选 \(labels.overlays.count) 项") {
-                        ForEach(Choices.overlays, id: \.0) { key, name in
-                            Toggle(name, isOn: Binding(get: { labels.overlays.contains(key) }, set: { enabled in
-                                store.update {
-                                    if enabled {
-                                        if !$0.overlays.contains(key) { $0.overlays.append(key) }
-                                        if $0.overlay_status == "unknown" { $0.overlay_status = "partial" }
-                                    } else {
-                                        $0.overlays.removeAll { $0 == key }
-                                    }
-                                    $0.overlays.sort()
+                    ForEach(Array(workspace.task.frames.enumerated()), id: \.element.id) { index, request in
+                        let mark = workspace.task.results?[request.id]
+                        HStack(spacing: 12) {
+                            Button { open(index, false) } label: {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text("第 \(index + 1) 帧 · \(request.time_ms) 毫秒").foregroundStyle(.primary)
+                                    Text("\(request.source.title) · \(workspace.drafts?[request.id] != nil ? "草稿" : mark.map { $0.disposition == "skipped" ? "已跳过" : "已标注" } ?? "待标注")")
+                                        .font(.subheadline).foregroundStyle(.secondary)
                                 }
-                            }))
+                                .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            Button(mark == nil ? "标注" : "重标") { open(index, mark != nil) }
+                                .buttonStyle(.bordered).frame(minHeight: 44)
+                                .accessibilityLabel("第 \(index + 1) 帧\(mark == nil ? "标注" : "一键重标")")
                         }
                     }
-                }
-                Section("可见信息 · 可选") {
-                    SparseObservationFields(observations: labels.observations ?? [], frameID: request.id) { observationEdit = $0 }
-                }
-                Section("棋子 · 可选") {
-                    ForEach(UnitRegion.allCases) { region in
-                        let marks = labels.units?[region] ?? [:]
-                        DisclosureGroup("\(region.title) · 已标 \(marks.count) 处") {
-                            if region == .board {
-                                picker("棋盘归属", Choices.owner, selection(labels.owners["board"] ?? "unknown") { $0.owners["board"] = $1 })
-                                Text("标注画面下侧四行。由上向下排，从画面左侧数列。")
-                                    .font(.footnote).foregroundStyle(.secondary)
-                            }
-                            ForEach(0..<region.count, id: \.self) { index in
-                                let position = UnitPosition(region: region, index: index, frameID: request.id)
-                                Button {
-                                    unitPosition = position
-                                } label: {
-                                    LabeledContent {
-                                        Text(UnitRoster.display(marks[position.key]))
-                                    } label: {
-                                        Label(position.title, systemImage: "square.grid.2x2")
-                                    }
-                                }
-                                .accessibilityHint("打开棋子标注")
-                            }
-                        }
-                    }
-                }
-            }
-            .disabled(store.frame == nil)
-            Section {
-                if store.editingLabels == nil, store.frame != nil {
-                    Button("保存当前标签", systemImage: "checkmark") { store.update { _ in } }
-                }
-                Button("跳过此帧", systemImage: "forward.end") { store.skip() }
-                    .disabled(store.mark?.disposition == "skipped")
+                } footer: { Text("草稿自动保存在本机。点保存后更新标注；重标保留旧记录与帧身份。") }
             }
         }
-        .toolbar {
-            ToolbarItem(placement: .bottomBar) {
-                Button("上一张", systemImage: "chevron.left") { store.navigate(to: workspace.index - 1) }
-                    .disabled(workspace.index == 0 || store.importing)
-            }
-            ToolbarSpacer(.flexible, placement: .bottomBar)
-            ToolbarItem(placement: .bottomBar) {
-                Button("下一张", systemImage: "chevron.right") { store.navigate(to: workspace.index + 1) }
-                    .disabled(workspace.index + 1 >= workspace.task.frames.count || store.importing)
-            }
-        }
-    }
-
-    @ViewBuilder private func preview(_ request: FrameRequest) -> some View {
-        LabeledContent("请求时间", value: "\(request.time_ms) 毫秒")
-        if let cid = store.frame?.cid ?? request.source.cid ?? store.mark?.cid {
-            LabeledContent("CID", value: String(cid))
-        }
-        if let frame = store.frame ?? store.candidate {
-            let picture = UIImage(cgImage: frame.image)
-            Button {
-                zoom = picture
-            } label: {
-                Image(uiImage: picture).resizable().scaledToFit()
-                    .frame(maxWidth: .infinity)
-                    .overlay(alignment: .bottomTrailing) {
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .padding(8)
-                            .background(.regularMaterial, in: Circle())
-                            .padding(6)
-                            .accessibilityHidden(true)
-                    }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("打开并缩放当前原帧")
-            LabeledContent("实际 PTS") {
-                Text("\(frame.evidence.pts_ms.formatted(.number.precision(.fractionLength(3)))) 毫秒")
-                    .monospacedDigit()
-            }
-            let deviation = frame.evidence.pts_ms - Double(request.time_ms)
-            LabeledContent("与请求时间偏差", value: "\(deviation.formatted(.number.precision(.fractionLength(3)))) 毫秒")
-            if store.candidate != nil {
-                Label("人工预览 · 尚未选用", systemImage: "eye")
-                Button("选用预览帧", systemImage: "checkmark") { confirmingCandidate = true }
-            } else if frame.evidence.selection == "manual" {
-                Label("人工选帧", systemImage: "hand.tap")
-            }
-            Button("缩放查看原帧", systemImage: "arrow.up.left.and.arrow.down.right") { zoom = picture }
-        } else if store.loading {
-            ProgressView(store.frameStage)
-        } else if let error = store.frameIssue {
-            Label(error, systemImage: "exclamationmark.triangle")
-            Button("重试取帧", systemImage: "arrow.clockwise") { store.refresh() }
-        }
-        if store.local != nil && !store.loading {
-            Button("人工预览时间", systemImage: "clock") {
-                previewTime = String(request.time_ms)
-                enteringPreview = true
-            }
-        }
-        if let local = store.local {
-            LabeledContent("本地视频 · P\(request.source.part)", value: local.displayName)
-            Button("换绑本地视频", systemImage: "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
-            Button("解绑本地视频", systemImage: "link.badge.minus", role: .destructive) { confirmingDetach = true }
-        } else if store.canAttach {
-            Button("绑定本地视频", systemImage: "folder") { fileType = .video }
-                .accessibilityHint("导入对应来源及分 P 的完整授权视频副本")
-        }
-        if request.source.bvid != nil, !store.online, store.local == nil {
-            Button("读取授权 B站视频轨", systemImage: "film") { store.enableOnline() }
-        }
-    }
-
-    private func selection(_ value: String, apply: @escaping (inout Labels, String) -> Void) -> Binding<String> {
-        Binding(get: { value }, set: { newValue in store.update { apply(&$0, newValue) } })
-    }
-
-    private func picker(_ title: String, _ choices: [Choices.Entry], _ value: Binding<String>) -> some View {
-        Picker(title, selection: value) {
-            ForEach(choices, id: \.0) { key, title in Text(title).tag(key) }
-        }
-    }
-
-    private enum ImportKind: String, Identifiable {
-        case task, video
-        var id: String { rawValue }
-        var types: [UTType] {
-            switch self {
-            case .task: [.json]
-            case .video: [.mpeg4Movie, .quickTimeMovie] + [UTType(filenameExtension: "m4v")].compactMap { $0 }
-            }
-        }
+        .navigationTitle("帧列表")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

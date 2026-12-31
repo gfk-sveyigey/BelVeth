@@ -259,9 +259,11 @@ struct Workspace: Codable {
     var task: TaskFile
     var index = 0
     var lastExportedResults: [String: Mark]?
+    var drafts: [String: FrameDraft]?
+    var previousMarks: [String: Mark]?
     var hasUnexported: Bool {
         let current = task.results ?? [:]
-        return !current.isEmpty && current != (lastExportedResults ?? [:])
+        return drafts?.isEmpty == false || (!current.isEmpty && current != (lastExportedResults ?? [:]))
     }
     var videos = [String: LocalVideo]()
 }
