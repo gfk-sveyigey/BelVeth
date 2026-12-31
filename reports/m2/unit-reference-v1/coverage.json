@@ -643,7 +643,7 @@
     "asset_present": true,
     "synthetic_top1_of_four": 4,
     "own_board": 0,
-    "opponent_board": 1,
+    "opponent_board": 2,
     "bench": 0,
     "holdout_board_n": 1,
     "holdout_board_top1": 0

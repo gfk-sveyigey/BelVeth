@@ -642,6 +642,21 @@
         "DA_Yuumi19",
         "DA_Garen19"
       ]
+    },
+    {
+      "sample": "p1-2321250-775",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Rakan19",
+      "rank": 6,
+      "top5": [
+        "DA_Kaisa19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_Evelynn19",
+        "DA_Gragas19"
+      ]
     }
   ]
 }

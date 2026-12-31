@@ -538,5 +538,20 @@
       "DA_Malzahar19"
     ],
     "rank": 29
+  },
+  {
+    "sample": "p1-2321250-775",
+    "split": "train",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Rakan19",
+    "top5": [
+      "DA_Rakan19",
+      "DA_Aurora19",
+      "DA_Shyvana19",
+      "DA_Lux19",
+      "DA_BaronNashor19"
+    ],
+    "rank": 1
   }
 ]

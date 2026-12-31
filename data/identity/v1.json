@@ -836,6 +836,30 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 1196250,
       "evidence": "洛面板和后排目标脚下青圈同帧，鼠标在该单位身上；前排两枚虽同装备却均无选中圈，因此不裁前排。背后及右侧单位局部重叠。"
+    },
+    {
+      "sample_id": "p1-2321250-775",
+      "part": 1,
+      "pts_ms": 2321250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-2",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        775,
+        205,
+        815,
+        263
+      ],
+      "hero_id": "DA_Rakan19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 2321750,
+      "evidence": "同装粉色棋子有前后两枚。连续帧显示鼠标先移向前排右侧并点亮其脚下圈，2321750ms 洛面板出现且圈仍在此前排单位；稍后才转向后排。沿同一固定位置回溯半秒取无遮挡、无鼠标的身体裁图，不含装备栏。"
     }
   ]
 }
