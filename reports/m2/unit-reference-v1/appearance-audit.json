@@ -657,6 +657,36 @@
         "DA_Evelynn19",
         "DA_Gragas19"
       ]
+    },
+    {
+      "sample": "p2-1772250-623",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Sett19",
+      "rank": 1,
+      "top5": [
+        "DA_Sett19",
+        "DA_Kayn19",
+        "DA_Qiyana19",
+        "DA_Thresh19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "sample": "p2-2232250-662",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Elise19",
+      "rank": 1,
+      "top5": [
+        "DA_Elise19",
+        "DA_Shyvana19",
+        "DA_Gwen19",
+        "DA_MissFortune19",
+        "DA_Qiyana19"
+      ]
     }
   ]
 }

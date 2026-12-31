@@ -553,5 +553,35 @@
       "DA_BaronNashor19"
     ],
     "rank": 1
+  },
+  {
+    "sample": "p2-1772250-623",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Sett19",
+    "top5": [
+      "DA_Zeri19",
+      "DA_Sett19",
+      "DA_Vi19",
+      "DA_Amumu19",
+      "DA_Qiyana19"
+    ],
+    "rank": 2
+  },
+  {
+    "sample": "p2-2232250-662",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Elise19",
+    "top5": [
+      "DA_Elise19",
+      "DA_Briar19",
+      "DA_Shyvana19",
+      "DA_Aurora19",
+      "DA_Yone19"
+    ],
+    "rank": 1
   }
 ]

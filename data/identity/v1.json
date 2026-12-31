@@ -25,6 +25,12 @@
       "cid": 44913197078,
       "split": "holdout",
       "basis": "同场同血量顺位、同一俄洛伊体系，从P1末段3-6到P2前段4-3，保守并入同一留出组，不增加局数。"
+    },
+    "2B": {
+      "match_id": "BV1xK2kzwE2a-P2-observed-game-C",
+      "cid": 44913197078,
+      "split": "holdout",
+      "basis": "P2 1212750ms 为 6-6，1398250ms 已重新开始 1-2；后段 2-5、3-4 单独成局，不沿用 P2 前段局号。"
     }
   },
   "samples": [
@@ -860,6 +866,56 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 2321750,
       "evidence": "同装粉色棋子有前后两枚。连续帧显示鼠标先移向前排右侧并点亮其脚下圈，2321750ms 洛面板出现且圈仍在此前排单位；稍后才转向后排。沿同一固定位置回溯半秒取无遮挡、无鼠标的身体裁图，不含装备栏。"
+    },
+    {
+      "sample_id": "p2-1772250-623",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 1772250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-5",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        623,
+        399,
+        666,
+        460
+      ],
+      "hero_id": "DA_Sett19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 1772250,
+      "evidence": "瑟提面板与己方后排左侧目标脚下青圈、鼠标一致；备战席另有同外观单位，不裁备战席。"
+    },
+    {
+      "sample_id": "p2-2232250-662",
+      "part": 2,
+      "match_key": "2B",
+      "pts_ms": 2232250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "3-4",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        662,
+        245,
+        705,
+        305
+      ],
+      "hero_id": "DA_Elise19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 2232250,
+      "evidence": "选秀期间切回己方棋盘，不取选秀场。伊莉丝面板显示的两件装备与中央前排头顶图标顺序一致，脚下有青色选中圈。"
     }
   ]
 }
