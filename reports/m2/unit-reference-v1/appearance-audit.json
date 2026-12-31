@@ -582,6 +582,36 @@
         "DA_AkaliKDA19",
         "DA_Swain19"
       ]
+    },
+    {
+      "sample": "p2-1194750-758",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Alistar19",
+      "rank": 1,
+      "top5": [
+        "DA_Alistar19",
+        "DA_Bard19",
+        "DA_Wukong19",
+        "DA_Galio19",
+        "DA_Yuumi19"
+      ]
+    },
+    {
+      "sample": "p2-1212750-829",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Ekko19",
+      "rank": 1,
+      "top5": [
+        "DA_Ekko19",
+        "DA_Yone19",
+        "DA_Kennen19",
+        "DA_Syndra19",
+        "DA_Katarina19"
+      ]
     }
   ]
 }

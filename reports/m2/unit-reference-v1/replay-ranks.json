@@ -478,5 +478,35 @@
       "DA_Vi19"
     ],
     "rank": 21
+  },
+  {
+    "sample": "p2-1194750-758",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Alistar19",
+    "top5": [
+      "DA_BaronNashor19",
+      "DA_Alistar19",
+      "DA_Evelynn19",
+      "DA_Jhin19",
+      "DA_Kayle19"
+    ],
+    "rank": 2
+  },
+  {
+    "sample": "p2-1212750-829",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Ekko19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Aphelios19",
+      "DA_Ekko19",
+      "DA_Senna19",
+      "DA_Zeri19"
+    ],
+    "rank": 3
   }
 ]

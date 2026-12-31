@@ -740,6 +740,54 @@
       "evidence_kind": "panel_selection",
       "evidence": "侦察阿陈棋盘；右侧两星蒙多医生无装备，鼠标指在前排中央无装备的衬衫领带单位身上，脚下有淡青色圈，造型与面板一致。",
       "evidence_pts_ms": 2300250
+    },
+    {
+      "sample_id": "p2-1194750-758",
+      "part": 2,
+      "pts_ms": 1194750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        758,
+        192,
+        833,
+        268
+      ],
+      "hero_id": "DA_Alistar19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 1194750,
+      "evidence": "右侧两星阿利斯塔面板的三件装备为一红两蓝，对手前排最右牛角单位头顶三枚图标的图案及顺序逐一相同；同屏其他单位没有该组合。"
+    },
+    {
+      "sample_id": "p2-1212750-829",
+      "part": 2,
+      "pts_ms": 1212750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "6-6",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        829,
+        215,
+        890,
+        270
+      ],
+      "hero_id": "DA_Ekko19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 1212750,
+      "evidence": "右侧两星艾克面板；对手前排最右无装备单位脚下有青色选中圈，鼠标停在其身上。裁图保留原画面鼠标，不含面板。"
     }
   ]
 }
