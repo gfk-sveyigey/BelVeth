@@ -17,6 +17,78 @@ enum BilibiliHosts {
     }
 }
 
+enum MediaDNS: Equatable, Sendable {
+    case publicIPv4, publicIPv6, publicDualStack, noRecords, timedOut, temporaryFailure, nonPublic, mixedAddresses, failed
+
+    var usable: Bool { self == .publicIPv4 || self == .publicIPv6 || self == .publicDualStack }
+    var description: String {
+        switch self {
+        case .publicIPv4: "有效公网 IPv4"
+        case .publicIPv6: "有效公网 IPv6"
+        case .publicDualStack: "有效公网 IPv4 和 IPv6"
+        case .noRecords: "没有 A/AAAA 地址记录"
+        case .timedOut: "DNS 查询超时"
+        case .temporaryFailure: "DNS 暂时无法解析"
+        case .nonPublic: "DNS 只返回非公网地址"
+        case .mixedAddresses: "DNS 同时返回公网与非公网地址，已拒绝"
+        case .failed: "DNS 查询失败"
+        }
+    }
+}
+
+enum MediaCandidateFailure: Error {
+    case retry(String)
+}
+
+enum MediaCandidateSearch {
+    static func run(
+        published: () async throws -> [URL],
+        lookup: (String) async -> MediaDNS,
+        download: (URL) async throws -> Void
+    ) async throws {
+        var failures = [String]()
+        func add(_ message: String) {
+            if !failures.contains(message) { failures.append(message) }
+        }
+        for round in 0...1 {
+            try Task.checkCancellation()
+            let urls: [URL]
+            do { urls = try await published() }
+            catch {
+                try Task.checkCancellation()
+                if round == 0 { throw error }
+                add("刷新公开播放信息失败：\(error.localizedDescription)")
+                break
+            }
+            if urls.isEmpty { add("播放 API 未提供合格的独立 AVC 轨。") }
+            var answers = [String: MediaDNS]()
+            for url in urls {
+                try Task.checkCancellation()
+                guard let host = url.host else { continue }
+                let dns: MediaDNS
+                if let previous = answers[host] {
+                    dns = previous
+                } else {
+                    dns = await lookup(host)
+                    answers[host] = dns
+                }
+                try Task.checkCancellation()
+                guard dns.usable else {
+                    add("\(host)：\(dns.description)")
+                    continue
+                }
+                do {
+                    try await download(url)
+                    return
+                } catch MediaCandidateFailure.retry(let message) {
+                    add(message)
+                }
+            }
+        }
+        throw LabelError((["独立视频轨不可用。已尝试公布的候选轨。"] + failures).joined(separator: "\n"))
+    }
+}
+
 enum PublicMediaHost {
     static func eligibleName(_ host: String) -> Bool {
         let name = host.lowercased()
@@ -41,7 +113,13 @@ enum PublicMediaHost {
             if a == 198 && (b == 18 || b == 19 || (b == 51 && c == 100)) { return false }
             return !(a == 203 && b == 0 && c == 113)
         case 16:
-            // Global unicast only. This excludes mapped IPv4, ULA, link-local, multicast and NAT64.
+            // RFC 6052 well-known DNS64 prefix and mapped IPv4 are valid only for public embedded IPv4.
+            let dns64: [UInt8] = [0x00, 0x64, 0xff, 0x9b, 0, 0, 0, 0, 0, 0, 0, 0]
+            let mapped = [UInt8](repeating: 0, count: 10) + [255, 255]
+            if bytes.starts(with: dns64) || bytes.starts(with: mapped) {
+                return publicAddress(Array(bytes.suffix(4)))
+            }
+            // Other addresses must be global IPv6 unicast.
             return (bytes[0] & 0xe0) == 0x20 &&
                 !(bytes[0] == 0x20 && bytes[1] == 0x01 && (bytes[2] < 0x02 || (bytes[2] == 0x0d && bytes[3] == 0xb8))) &&
                 !(bytes[0] == 0x20 && bytes[1] == 0x02) &&
@@ -51,43 +129,92 @@ enum PublicMediaHost {
         }
     }
 
-    static func resolvesPublicly(_ host: String) -> Bool {
-        guard eligibleName(host) else { return false }
+    static func classify(_ addresses: [[UInt8]]) -> MediaDNS {
+        guard !addresses.isEmpty else { return .noRecords }
+        let allowed = addresses.filter(publicAddress)
+        guard !allowed.isEmpty else { return .nonPublic }
+        guard allowed.count == addresses.count else { return .mixedAddresses }
+        let hasV4 = allowed.contains { $0.count == 4 }
+        let hasV6 = allowed.contains { $0.count == 16 }
+        return hasV4 && hasV6 ? .publicDualStack : (hasV4 ? .publicIPv4 : .publicIPv6)
+    }
+
+    private final class Lookup: @unchecked Sendable {
+        private let lock = NSLock()
+        private var result: MediaDNS = .failed
+
+        func store(_ value: MediaDNS) {
+            lock.lock()
+            result = value
+            lock.unlock()
+        }
+
+        func read() -> MediaDNS {
+            lock.lock()
+            defer { lock.unlock() }
+            return result
+        }
+    }
+
+    static func resolve(_ host: String) -> MediaDNS {
+        guard eligibleName(host) else { return .nonPublic }
+        let done = DispatchSemaphore(value: 0)
+        let lookup = Lookup()
+        DispatchQueue.global(qos: .utility).async {
+            lookup.store(systemResolve(host))
+            done.signal()
+        }
+        guard done.wait(timeout: .now() + 5) == .success else { return .timedOut }
+        return lookup.read()
+    }
+
+    private static func systemResolve(_ host: String) -> MediaDNS {
         var hints = addrinfo()
         hints.ai_family = AF_UNSPEC
         var result: UnsafeMutablePointer<addrinfo>?
-        guard getaddrinfo(host, nil, &hints, &result) == 0, let first = result else { return false }
+        let error = getaddrinfo(host, nil, &hints, &result)
+        if error == EAI_NONAME { return .noRecords }
+        #if canImport(Darwin)
+        if error == EAI_NODATA { return .noRecords }
+        #endif
+        if error == EAI_AGAIN { return .temporaryFailure }
+        guard error == 0 else { return .failed }
+        guard let first = result else { return .noRecords }
         defer { freeaddrinfo(first) }
+        var addresses = [[UInt8]]()
         var entry: UnsafeMutablePointer<addrinfo>? = first
         while let current = entry {
             let address = current.pointee
-            guard let pointer = address.ai_addr else { return false }
-            let allowed: Bool
-            switch address.ai_family {
-            case AF_INET:
-                let ip = UnsafeRawPointer(pointer).assumingMemoryBound(to: sockaddr_in.self).pointee.sin_addr
-                allowed = withUnsafeBytes(of: ip) { publicAddress(Array($0)) }
-            case AF_INET6:
-                let ip = UnsafeRawPointer(pointer).assumingMemoryBound(to: sockaddr_in6.self).pointee.sin6_addr
-                allowed = withUnsafeBytes(of: ip) { publicAddress(Array($0)) }
-            default:
-                return false
+            if let pointer = address.ai_addr {
+                switch address.ai_family {
+                case AF_INET:
+                    let ip = UnsafeRawPointer(pointer).assumingMemoryBound(to: sockaddr_in.self).pointee.sin_addr
+                    addresses.append(withUnsafeBytes(of: ip) { Array($0) })
+                case AF_INET6:
+                    let ip = UnsafeRawPointer(pointer).assumingMemoryBound(to: sockaddr_in6.self).pointee.sin6_addr
+                    addresses.append(withUnsafeBytes(of: ip) { Array($0) })
+                default: break
+                }
             }
-            guard allowed else { return false }
             entry = address.ai_next
         }
-        return true
+        return classify(addresses)
     }
 }
 
 struct RedirectFailure: Error, Equatable {
-    enum Reason: Equatable { case access, untrusted, unavailable, loop, insecureTransport }
+    enum Reason: Equatable { case access, untrusted, unavailable, loop, insecureTransport, dns(MediaDNS) }
     let reason: Reason
     let status: Int
     let origin: String
     let destination: String
 
-    var canTryBackup: Bool { reason == .unavailable || reason == .loop || reason == .insecureTransport }
+    var canTryBackup: Bool {
+        switch reason {
+        case .unavailable, .loop, .insecureTransport, .dns: true
+        default: false
+        }
+    }
 
     var message: String {
         let summary: String
@@ -95,6 +222,7 @@ struct RedirectFailure: Error, Equatable {
         case .access: summary = "服务要求登录、验证或访问授权"
         case .untrusted: summary = "目标不符合 HTTPS 或可信站点要求"
         case .unavailable: summary = "没有可用的重定向目标"
+        case .dns(let result): summary = result.description
         case .loop: summary = "重定向循环或超过跳转次数"
         case .insecureTransport: summary = "视频轨跳转到 HTTP，已拦截，将尝试播放 API 提供的 HTTPS 备用轨"
         }
@@ -107,13 +235,13 @@ final class BilibiliRedirects: NSObject, URLSessionTaskDelegate, @unchecked Send
     private let original: URLRequest
     private let lock = NSLock()
     private let publicMedia: Bool
-    private let resolvePublic: @Sendable (String) -> Bool
+    private let resolvePublic: @Sendable (String) -> MediaDNS
     private var visited: Set<URL>
     private var rejection: RedirectFailure?
     private static let statuses = [301, 302, 303, 307, 308]
 
     init(_ original: URLRequest, publicMedia: Bool = false,
-         resolvePublic: @escaping @Sendable (String) -> Bool = { PublicMediaHost.resolvesPublicly($0) }) {
+         resolvePublic: @escaping @Sendable (String) -> MediaDNS = { PublicMediaHost.resolve($0) }) {
         self.original = original
         self.publicMedia = publicMedia
         self.resolvePublic = resolvePublic
@@ -158,7 +286,10 @@ final class BilibiliRedirects: NSObject, URLSessionTaskDelegate, @unchecked Send
 
         let allowed: Bool
         if publicMedia {
-            allowed = PublicMediaHost.eligibleName(host) && resolvePublic(host)
+            guard PublicMediaHost.eligibleName(host) else { return reject(.untrusted) }
+            let result = resolvePublic(host)
+            guard result.usable else { return reject(.dns(result)) }
+            allowed = true
         } else if start == "b23.tv" {
             allowed = BilibiliHosts.pages.contains(host)
         } else {

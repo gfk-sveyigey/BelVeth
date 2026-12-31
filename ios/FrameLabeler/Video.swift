@@ -124,7 +124,9 @@ final class Bilibili {
         components.queryItems = query
         guard let url = components.url else { throw LabelError("无法构造 B站请求。") }
         let stage = path == "/x/web-interface/view" ? "B站 API · 分 P 信息" : "B站 API · 播放信息"
-        let (data, response) = try await metadata(request(url), stage: stage)
+        var apiRequest = request(url)
+        apiRequest.cachePolicy = .reloadIgnoringLocalCacheData
+        let (data, response) = try await metadata(apiRequest, stage: stage)
         try check(response, stage: stage)
         guard let envelope = try? JSONDecoder().decode(Envelope<Payload>.self, from: data) else {
             throw LabelError("\(stage)响应格式不受支持。")
@@ -144,6 +146,14 @@ final class Bilibili {
     }
 
     func downloadVideo(bvid: String, cid: Int64, to target: URL) async throws {
+        try await MediaCandidateSearch.run(
+            published: { try await self.publishedVideoURLs(bvid: bvid, cid: cid) },
+            lookup: { host in await Task.detached { PublicMediaHost.resolve(host) }.value },
+            download: { url in try await self.downloadCandidate(url, bvid: bvid, to: target) }
+        )
+    }
+
+    private func publishedVideoURLs(bvid: String, cid: Int64) async throws -> [URL] {
         let play: PlayInfo = try await api("/x/player/playurl", [
             .init(name: "bvid", value: bvid), .init(name: "cid", value: String(cid)),
             .init(name: "qn", value: "80"), .init(name: "fnval", value: "16")
@@ -166,81 +176,62 @@ final class Bilibili {
                 urls.append(url)
             }
         }
-        guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
-        var lastError: Error = LabelError("独立视频轨不可用。")
-        var downgrade: RedirectFailure?
-        func reportedError(_ error: Error) -> Error {
-            guard let downgrade else { return error }
-            return LabelError("\(downgrade.message)\n备用轨：\(error.localizedDescription)")
+        return urls
+    }
+
+    private func downloadCandidate(_ url: URL, bvid: String, to target: URL) async throws {
+        func rejectRedirect(_ failure: RedirectFailure) throws -> Never {
+            let message = "独立视频轨重定向：\(failure.message)"
+            if failure.canTryBackup { throw MediaCandidateFailure.retry(message) }
+            throw LabelError(message)
         }
-        for url in urls {
-            guard let host = url.host, await Task.detached(operation: { PublicMediaHost.resolvesPublicly(host) }).value else {
-                lastError = LabelError("独立视频轨的主机未解析到有效公网地址（\(url.host ?? "未知")）。")
-                continue
-            }
+
+        var download = request(url)
+        let host = url.host ?? "未知"
+        download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
+        let redirects = BilibiliRedirects(download, publicMedia: true)
+        let temporary: URL
+        let response: URLResponse
+        do { (temporary, response) = try await session.download(for: download, delegate: redirects) }
+        catch {
             try Task.checkCancellation()
-            var download = request(url)
-            download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
-            let redirects = BilibiliRedirects(download, publicMedia: true)
-            let temporary: URL
-            let response: URLResponse
-            do { (temporary, response) = try await session.download(for: download, delegate: redirects) }
-            catch {
-                try Task.checkCancellation()
-                if let failure = redirects.failure {
-                    if failure.reason == RedirectFailure.Reason.insecureTransport { downgrade = failure }
-                    else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
-                    if failure.canTryBackup { continue }
-                    throw reportedError(lastError)
-                }
-                if let error = error as? URLError,
-                   [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
-                    .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .appTransportSecurityRequiresSecureConnection].contains(error.code) {
-                    throw reportedError(networkFailure(error, stage: "独立视频轨"))
-                }
-                lastError = networkFailure(error, stage: "独立视频轨")
-                continue
+            if let failure = redirects.failure { try rejectRedirect(failure) }
+            if let error = error as? URLError,
+               [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
+                .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .appTransportSecurityRequiresSecureConnection].contains(error.code) {
+                throw networkFailure(error, stage: "独立视频轨")
             }
-            defer { try? FileManager.default.removeItem(at: temporary) }
-            if let failure = redirects.finalFailure(for: response) {
-                if failure.reason == RedirectFailure.Reason.insecureTransport { downgrade = failure }
-                else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
-                if failure.canTryBackup { continue }
-                throw reportedError(lastError)
-            }
+            throw MediaCandidateFailure.retry("\(host)：\(networkFailure(error, stage: "独立视频轨").localizedDescription)")
+        }
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        if let failure = redirects.finalFailure(for: response) { try rejectRedirect(failure) }
+        do { try check(response, stage: "独立视频轨下载") }
+        catch {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            do { try check(response, stage: "独立视频轨下载") }
-            catch {
-                lastError = error
-                if status == 404 || (500...599).contains(status) { continue }
-                throw reportedError(error)
+            if status == 404 || (500...599).contains(status) {
+                throw MediaCandidateFailure.retry(error.localizedDescription)
             }
-            guard ["video/mp4", "application/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
-                throw reportedError(LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。"))
+            throw error
+        }
+        guard ["video/mp4", "application/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
+            throw LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。")
+        }
+        try Task.checkCancellation()
+        try FileManager.default.moveItem(at: temporary, to: target)
+        do {
+            let asset = AVURLAsset(url: target)
+            let video = try await asset.loadTracks(withMediaType: .video)
+            let audio = try await asset.loadTracks(withMediaType: .audio)
+            let playable = try await asset.load(.isPlayable)
+            let protected = try await asset.load(.hasProtectedContent)
+            guard video.count == 1, audio.isEmpty, playable, !protected else {
+                throw LabelError("响应需要是一条可解码的无音频公开视频轨。")
             }
+        } catch {
+            try? FileManager.default.removeItem(at: target)
             try Task.checkCancellation()
-            try FileManager.default.moveItem(at: temporary, to: target)
-            do {
-                let asset = AVURLAsset(url: target)
-                let video = try await asset.loadTracks(withMediaType: .video)
-                let audio = try await asset.loadTracks(withMediaType: .audio)
-                let playable = try await asset.load(.isPlayable)
-                let protected = try await asset.load(.hasProtectedContent)
-                guard video.count == 1, audio.isEmpty, playable, !protected else {
-                    throw LabelError("响应需要是一条可解码的无音频公开视频轨。")
-                }
-            } catch {
-                try? FileManager.default.removeItem(at: target)
-                try Task.checkCancellation()
-                lastError = LabelError("独立视频轨校验失败，服务器未返回可解码的无音频公开视频。")
-                continue
-            }
-            return
+            throw MediaCandidateFailure.retry("\(host)：服务器未返回可解码的无音频公开视频。")
         }
-        if let downgrade, urls.count == 1 {
-            throw LabelError("\(downgrade.message)\n播放 API 未提供其它符合条件的备用轨。")
-        }
-        throw reportedError(lastError)
     }
 }
 
