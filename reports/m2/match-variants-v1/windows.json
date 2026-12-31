@@ -1,0 +1,12 @@
+{
+  "patch": "19.2",
+  "bvid": "BV1xK2kzwE2a",
+  "frozen_implementation": "baa5197",
+  "windows": [
+    {"match_id": "BV1xK2kzwE2a-D-QinChuiWei-P7P8", "cid": 44921785194, "part": 7, "pts_ms": 339750, "round": "2-3", "unit_id": null, "heading_visible": false, "evidence": "面板尚未打开。"},
+    {"match_id": "BV1xK2kzwE2a-D-QinChuiWei-P7P8", "cid": 44921785194, "part": 7, "pts_ms": 341250, "round": "2-3", "unit_id": "DA_Karthus19", "heading_visible": true, "evidence": "琴吹唯棋盘，卡尔萨斯实名选中，光标指向面板合奏行。卡尔萨斯在备战席。列表首格为戴帽头像，第三格为侧脸头像，第四格为宽头盔头像。"},
+    {"match_id": "BV1xK2kzwE2a-P8-ShenChao-new", "cid": 44923488000, "part": 8, "pts_ms": 3198250, "round": "1-3", "unit_id": null, "heading_visible": false, "evidence": "重开后，棋盘凯南面板已打开，合奏提示框未展示，走拒识分支。"},
+    {"match_id": "BV1xK2kzwE2a-P8-ShenChao-new", "cid": 44923488000, "part": 8, "pts_ms": 3374250, "round": "2-2", "unit_id": "DA_Kennen19", "heading_visible": true, "evidence": "神超棋盘，凯南实名面板同屏，备战席有选中圈，展开的合奏列表首格和第三、四格均不同于琴吹唯局；光标此时悬于第二格卡尔萨斯，仍保留所选凯南的面板。"},
+    {"match_id": "BV1xK2kzwE2a-P8-ShenChao-new", "cid": 44923488000, "part": 8, "pts_ms": 3377250, "round": "2-2", "unit_id": null, "heading_visible": false, "evidence": "战斗继续，面板和提示框消失。"}
+  ]
+}

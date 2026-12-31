@@ -778,5 +778,65 @@
       "DA_Shyvana19"
     ],
     "rank": 1
+  },
+  {
+    "sample": "d29-p3-955250-456",
+    "split": "train",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Syndra19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Yone19",
+      "DA_Malzahar19",
+      "DA_Ekko19",
+      "DA_Aphelios19"
+    ],
+    "rank": 32
+  },
+  {
+    "sample": "d29-p4-1595750-352",
+    "split": "train",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_Draven19",
+    "top5": [
+      "DA_Draven19",
+      "DA_Janna19",
+      "DA_Katarina19",
+      "DA_Xayah19",
+      "DA_BaronNashor19"
+    ],
+    "rank": 1
+  },
+  {
+    "sample": "d30-p8-2419500-547",
+    "split": "holdout",
+    "area": "board",
+    "view": "opponent_scout",
+    "truth": "DA_BaronNashor19",
+    "top5": [
+      "DA_BaronNashor19",
+      "DA_Braum19",
+      "DA_Jhin19",
+      "DA_Illaoi19",
+      "DA_RenataGlasc19"
+    ],
+    "rank": 1
+  },
+  {
+    "sample": "d30-p8-3198250-525",
+    "split": "holdout",
+    "area": "board",
+    "view": "own",
+    "truth": "DA_Kennen19",
+    "top5": [
+      "DA_Amumu19",
+      "DA_Rell19",
+      "DA_Zeri19",
+      "DA_Vi19",
+      "DA_Senna19"
+    ],
+    "rank": 38
   }
 ]

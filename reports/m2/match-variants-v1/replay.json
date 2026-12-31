@@ -1,0 +1,52 @@
+[
+  {
+    "part": 7,
+    "pts_ms": 339750,
+    "match_reset": false,
+    "previous_match_hidden": null,
+    "heading_score": 0.396154,
+    "heading_visible": false,
+    "without_identity": false,
+    "accepted_unit": null
+  },
+  {
+    "part": 7,
+    "pts_ms": 341250,
+    "match_reset": false,
+    "previous_match_hidden": null,
+    "heading_score": 0.890805,
+    "heading_visible": true,
+    "without_identity": false,
+    "accepted_unit": "DA_Karthus19"
+  },
+  {
+    "part": 8,
+    "pts_ms": 3198250,
+    "match_reset": true,
+    "previous_match_hidden": true,
+    "heading_score": 0.549273,
+    "heading_visible": false,
+    "without_identity": false,
+    "accepted_unit": null
+  },
+  {
+    "part": 8,
+    "pts_ms": 3374250,
+    "match_reset": false,
+    "previous_match_hidden": null,
+    "heading_score": 0.915052,
+    "heading_visible": true,
+    "without_identity": false,
+    "accepted_unit": "DA_Kennen19"
+  },
+  {
+    "part": 8,
+    "pts_ms": 3377250,
+    "match_reset": false,
+    "previous_match_hidden": null,
+    "heading_score": 0.553226,
+    "heading_visible": false,
+    "without_identity": false,
+    "accepted_unit": null
+  }
+]

@@ -83,6 +83,32 @@
       "cid": 44920143946,
       "split": "holdout",
       "basis": "30日P6早段4-6，晚段重开后4-3；同一分P全部留出。"
+    },
+    "29B-P3": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-29B",
+      "cid": 44886593177,
+      "split": "train",
+      "basis": "29日P2前局弃徒与P3早段保守同组；同为弃徒己方与一歪、七月逆流等对手，沿用开发划分，不增加独立局数。"
+    },
+    "29P4B1": {
+      "bvid": "BV1Gh2KzuEWq",
+      "match_id": "BV1Gh2KzuEWq-P4-Flancy-before-1-3",
+      "cid": 44888361131,
+      "split": "train",
+      "basis": "29日B组Flancy 4-4在其后重开的1-3之前，沿用29日开发划分。"
+    },
+    "30P8D": {
+      "match_id": "BV1xK2kzwE2a-D-QinChuiWei-P7P8",
+      "cid": 44923488000,
+      "split": "holdout",
+      "basis": "30日D组琴吹唯：P8 5-4侦察与P7早段同参赛名单，保守同组。"
+    },
+    "30P8E": {
+      "match_id": "BV1xK2kzwE2a-P8-ShenChao-new",
+      "cid": 44923488000,
+      "split": "holdout",
+      "basis": "P8先侦察5-4，后重新开到1-3。P8后局与P9延续录像按同一留出局处理。"
     }
   },
   "samples": [
@@ -1293,6 +1319,106 @@
       "evidence_kind": "panel_unique_items",
       "evidence_pts_ms": 2480750,
       "evidence": "蕾欧娜面板两星、三件装备，前排右端唯一三件图标按序匹配，脚下青圈。取金色羁绊特效出现前的单位图。"
+    },
+    {
+      "sample_id": "d29-p3-955250-456",
+      "part": 3,
+      "match_key": "29B-P3",
+      "pts_ms": 955250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-5",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        456,
+        393,
+        490,
+        444
+      ],
+      "hero_id": "DA_Syndra19",
+      "visibility": "partial",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 955250,
+      "evidence": "辛德拉一星667/667无装，弃徒己方战斗时左下绿条满血且没有装备，选中圈与鼠标在该蓝绿色远程棋子脚下；小小英雄遮挡右侧。"
+    },
+    {
+      "sample_id": "d29-p4-1595750-352",
+      "part": 4,
+      "match_key": "29P4B1",
+      "pts_ms": 1595750,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "4-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        352,
+        398,
+        409,
+        468
+      ],
+      "hero_id": "DA_Draven19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 1595750,
+      "evidence": "Flancy为所跟玩家，画面切至侦察。左下单位青色选中圈，血条下三件装备同面板且顺序相同，实名德莱文。"
+    },
+    {
+      "sample_id": "d30-p8-2419500-547",
+      "part": 8,
+      "match_key": "30P8D",
+      "pts_ms": 2419500,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "5-4",
+      "view": "opponent_scout",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        547,
+        278,
+        633,
+        450
+      ],
+      "hero_id": "DA_BaronNashor19",
+      "visibility": "clear",
+      "evidence_kind": "panel_unique_items",
+      "evidence_pts_ms": 2419500,
+      "evidence": "琴吹唯侦察视角，中央巨大单位的三件装备颜色和顺序与纳什男爵面板一致；重叠血条中仅下排装备对应目标。"
+    },
+    {
+      "sample_id": "d30-p8-3198250-525",
+      "part": 8,
+      "match_key": "30P8E",
+      "pts_ms": 3198250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "1-3",
+      "view": "own",
+      "area": "board",
+      "cell": null,
+      "crop_xyxy": [
+        525,
+        171,
+        559,
+        216
+      ],
+      "hero_id": "DA_Kennen19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 3198250,
+      "evidence": "神超己方野怪回合结束后，场上左上无装棋子脚底青圈及光标与一星700/700凯南面板同屏；底边备战席分开。"
     }
   ]
 }

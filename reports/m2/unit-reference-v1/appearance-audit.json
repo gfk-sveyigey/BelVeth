@@ -882,6 +882,66 @@
         "DA_Locke19",
         "DA_Vayne19"
       ]
+    },
+    {
+      "sample": "d29-p3-955250-456",
+      "split": "train",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Syndra19",
+      "rank": 45,
+      "top5": [
+        "DA_Graves19",
+        "DA_Malzahar19",
+        "DA_Janna19",
+        "DA_Senna19",
+        "DA_Zoe19"
+      ]
+    },
+    {
+      "sample": "d29-p4-1595750-352",
+      "split": "train",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_Draven19",
+      "rank": 1,
+      "top5": [
+        "DA_Draven19",
+        "DA_Xayah19",
+        "DA_Yuumi19",
+        "DA_Wukong19",
+        "DA_Jhin19"
+      ]
+    },
+    {
+      "sample": "d30-p8-2419500-547",
+      "split": "holdout",
+      "view": "opponent_scout",
+      "area": "board",
+      "truth": "DA_BaronNashor19",
+      "rank": 3,
+      "top5": [
+        "DA_Kayle19",
+        "DA_Rell19",
+        "DA_BaronNashor19",
+        "DA_Draven19",
+        "DA_Braum19"
+      ]
+    },
+    {
+      "sample": "d30-p8-3198250-525",
+      "split": "holdout",
+      "view": "own",
+      "area": "board",
+      "truth": "DA_Kennen19",
+      "rank": 7,
+      "top5": [
+        "DA_Lulu19",
+        "DA_Pyke19",
+        "DA_Vayne19",
+        "DA_Varus19",
+        "DA_Mel19"
+      ]
     }
   ]
 }
