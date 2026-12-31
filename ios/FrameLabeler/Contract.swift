@@ -47,8 +47,10 @@ struct Labels: Codable, Equatable {
     var overlays = [String]()
     var overlay_status = "unknown"
     var units: UnitLabels?
+    var observations: [SparseObservation]?
 
     var requiredSchema: Int {
+        if observations?.isEmpty == false { return 4 }
         if ["lobby", "transition", "other"].contains(game_state) ||
             ["outside", "not_applicable"].contains(boundary) { return 3 }
         return units == nil ? 1 : 2
@@ -137,9 +139,9 @@ struct TaskFile: Codable, Equatable {
     var results: [String: Mark]?
 
     func validated() throws -> Self {
-        guard (1...3).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
+        guard (1...4).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
               Set(frames.map(\.id)).count == frames.count else {
-            throw LabelError("需要版本 1 至 3、任务 ID 和至少一个帧 ID 不重复的时间戳。")
+            throw LabelError("需要版本 1 至 4、任务 ID 和至少一个帧 ID 不重复的时间戳。")
         }
         var cids = [String: Int64]()
         for frame in frames {
@@ -177,7 +179,10 @@ struct TaskFile: Codable, Equatable {
                 }
             }
             if let labels = mark.labels, !Choices.valid(labels) ||
-                schema_version < labels.requiredSchema || (labels.units.map { !$0.valid } ?? false) {
+                schema_version < labels.requiredSchema || (labels.units.map { !$0.valid } ?? false) ||
+                (labels.observations.map { records in
+                    Set(records.map(\.id)).count != records.count || records.contains { !$0.valid }
+                } ?? false) {
                 throw LabelError("帧 \(id) 包含未知标签代码。")
             }
         }
@@ -262,5 +267,103 @@ struct WorkspaceLibrary: Codable {
         if selected == id { selected = workspaces.keys.sorted().first }
         let retained = Set(workspaces.values.flatMap { $0.videos.values.map(\.filename) })
         return Set(removed.videos.values.map(\.filename)).subtracting(retained)
+    }
+}
+
+struct ObservationField: Identifiable {
+    enum Catalog: String { case items, traits, champions }
+    let id: String
+    let title: String
+    let locationPrompt: String?
+    let numeric: Bool
+    let catalog: Catalog?
+
+    init(_ id: String, _ title: String, at location: String? = nil, numeric: Bool = false, catalog: Catalog? = nil) {
+        self.id = id
+        self.title = title
+        locationPrompt = location
+        self.numeric = numeric
+        self.catalog = catalog
+    }
+
+    static let groups: [(String, [Self])] = [
+        ("HUD 与操作控件", [
+            .init("hud_player", "HUD 玩家"), .init("hud_gold", "金币", numeric: true),
+            .init("hud_level", "等级", numeric: true), .init("hud_xp_current", "当前经验", numeric: true),
+            .init("hud_xp_threshold", "经验门槛", numeric: true), .init("hud_hp", "血量", numeric: true),
+            .init("hud_round", "回合"), .init("hud_countdown", "倒计时（秒）", numeric: true),
+            .init("hud_population", "已上场人口", numeric: true), .init("hud_population_cap", "人口上限", numeric: true),
+            .init("hud_streak", "连胜 / 连败"), .init("hud_control", "按钮状态或可见价签", at: "控件名，如经验、刷新、锁店")
+        ]),
+        ("装备、物品与战利品", [
+            .init("unit_item", "棋子携带装备 / 散件", at: "棋盘行列或备战席槽 ＋ 装备槽", catalog: .items),
+            .init("inventory_item", "装备栏装备 / 散件", at: "装备栏位置或槽号", catalog: .items),
+            .init("consumable", "消耗品", at: "可见位置或槽号", catalog: .items),
+            .init("ground_drop", "地面掉落", at: "画面位置，如棋盘左下", catalog: .items),
+            .init("pending_loot", "待领战利品", at: "界面位置或奖励槽", catalog: .items)
+        ]),
+        ("羁绊与选择", [
+            .init("trait", "羁绊", at: "羁绊栏行号", catalog: .traits),
+            .init("trait_count", "羁绊当前人数", at: "羁绊栏行号", numeric: true),
+            .init("trait_tier", "羁绊当前或下一档", at: "羁绊栏行号"),
+            .init("augment_choice", "强化选项", at: "面板及候选槽"),
+            .init("equipment_choice", "装备选项", at: "面板及候选槽", catalog: .items),
+            .init("season_choice", "赛季资源 / 战利品选项", at: "面板及候选槽", catalog: .items),
+            .init("carousel_unit", "选秀棋子", at: "环形位置，如 3 点位", catalog: .champions),
+            .init("carousel_item", "选秀棋子携带装备", at: "环形位置，如 3 点位", catalog: .items),
+            .init("choice_control", "选择 / 刷新 / 倒计时", at: "面板和对应控件")
+        ]),
+        ("右侧玩家与对手", [
+            .init("sidebar_player", "玩家名", at: "玩家行号"),
+            .init("sidebar_hp", "玩家血量", at: "玩家行号", numeric: true),
+            .init("sidebar_rank", "可见名次", at: "玩家行号", numeric: true),
+            .init("sidebar_event", "玩家事件（升级 / 升星等）", at: "玩家行号和同一行内的事件位置"),
+            .init("potential_opponent", "下一轮潜在对手标记", at: "玩家行号"),
+            .init("potential_opponent_coverage", "候选集合可见范围"),
+            .init("actual_opponent", "当前实际交战对手")
+        ]),
+        ("战斗、规划器与其它", [
+            .init("combat_stats_state", "战斗统计面板状态"),
+            .init("combat_stats_unit", "统计行的棋子", at: "阵营 ＋ 行号", catalog: .champions),
+            .init("combat_stats_value", "统计数值", at: "阵营 ＋ 行号 ＋ 指标列", numeric: true),
+            .init("planner_state", "规划器展开 / 收起"),
+            .init("planner_slot", "规划器阵容槽", at: "阵容槽号", catalog: .champions),
+            .init("planner_shop_mark", "商店规划器标记", at: "商店槽号（1–5）"),
+            .init("unit_star", "棋子星级", at: "棋盘行列或备战席槽", numeric: true),
+            .init("unit_detail", "棋子详情 / 临时状态", at: "目标位置"),
+            .init("placement", "结算名次", numeric: true),
+            .init("other_visible", "其它可见信息", at: "位置或项目")
+        ])
+    ]
+
+    static let byID = Dictionary(uniqueKeysWithValues: groups.flatMap { $0.1 }.map { ($0.id, $0) })
+}
+
+struct SparseObservation: Codable, Equatable, Identifiable {
+    var id = UUID()
+    var field: String
+    var state = "unknown"
+    var position: String?
+    var owner: String?
+    var visibility: String?
+    var name: String?
+    var stable_id: String?
+    var catalog_version: String?
+    var number: Int?
+    var count: Int?
+    var note: String?
+
+    var valid: Bool {
+        guard let type = ObservationField.byID[field],
+              ["known", "empty", "hidden", "unknown", "not_applicable"].contains(state),
+              owner.map({ value in Choices.owner.contains { $0.0 == value } }) ?? true,
+              visibility.map({ value in Choices.visibility.contains { $0.0 == value } }) ?? true,
+              (count ?? 0) >= 0,
+              (stable_id == nil) == (catalog_version == nil) else { return false }
+        if type.locationPrompt != nil && position?.isEmpty != false { return false }
+        if state != "known" { return name == nil && stable_id == nil && number == nil && count == nil }
+        if type.numeric { return number != nil && name == nil && stable_id == nil && count == nil }
+        return number == nil && name?.isEmpty == false &&
+            (stable_id == nil || (stable_id?.isEmpty == false && catalog_version?.isEmpty == false && type.catalog != nil))
     }
 }

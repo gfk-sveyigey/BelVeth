@@ -17,6 +17,7 @@ struct LabelerView: View {
     @State private var exporting = false
     @State private var exportTask: TaskFile?
     @State private var unitPosition: UnitPosition?
+    @State private var observationEdit: ObservationEdit?
     @State private var confirmingDetach = false
     @State private var creating = false
     @State private var zoom: UIImage?
@@ -104,6 +105,21 @@ struct LabelerView: View {
                     if let exportTask { store.recordExport(exportTask) }
                 case .failure(let error):
                     store.issue = "无法导出 JSON。\(error.localizedDescription)"
+                }
+            }
+            .sheet(item: $observationEdit) { edit in
+                ObservationEditor(edit: edit) { replacement in
+                    guard store.request?.id == edit.frameID else { return }
+                    store.update { labels in
+                        var records = labels.observations ?? []
+                        if let id = edit.record?.id, let index = records.firstIndex(where: { $0.id == id }) {
+                            if let replacement { records[index] = replacement }
+                            else { records.remove(at: index) }
+                        } else if let replacement {
+                            records.append(replacement)
+                        }
+                        labels.observations = records.isEmpty ? nil : records
+                    }
                 }
             }
             .sheet(item: $unitPosition) { position in
@@ -204,6 +220,9 @@ struct LabelerView: View {
                             }))
                         }
                     }
+                }
+                Section("可见信息 · 可选") {
+                    SparseObservationFields(observations: labels.observations ?? [], frameID: request.id) { observationEdit = $0 }
                 }
                 Section("棋子 · 可选") {
                     ForEach(UnitRegion.allCases) { region in

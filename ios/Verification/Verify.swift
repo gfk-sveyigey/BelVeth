@@ -72,6 +72,32 @@ struct Verify {
                 try require(roundTrip == v3, "Independent scene, boundary or partial annotations did not round trip.")
             }
 
+            var v4 = v2
+            v4.schema_version = 4
+            let observations: [SparseObservation] = [
+                .init(field: "hud_gold", state: "known", owner: "self", visibility: "visible", number: 0),
+                .init(field: "unit_item", state: "known", position: "board:1,2/item:3", owner: "self",
+                      name: "暴风大剑", stable_id: "DA_Component_BFSword", catalog_version: "19.2"),
+                .init(field: "inventory_item", state: "empty", position: "slot:2"),
+                .init(field: "ground_drop", state: "hidden", position: "lower-left", visibility: "hidden"),
+                .init(field: "augment_choice", state: "known", position: "slot:1", name: "仅画面可见名称"),
+                .init(field: "potential_opponent", state: "unknown", position: "row:3"),
+                .init(field: "combat_stats_value", state: "known", position: "self/row:2/damage", number: 1200)
+            ]
+            v4.results?[first.id]?.labels?.observations = observations
+            let extended = try decoder.decode(TaskFile.self, from: v4.json()).validated()
+            try require(extended == v4 && extended.results?[first.id]?.labels?.units == v2.results?[first.id]?.labels?.units,
+                        "Sparse cross-area observations or older unit labels changed.")
+            try require(extended.results?[first.id]?.labels?.observations?.contains { $0.field == "hud_hp" } == false,
+                        "Unannotated fields became observations.")
+            v4.results?[first.id]?.labels?.observations?[0].number = 2
+            v4.results?[first.id]?.labels?.observations?.remove(at: 2)
+            let editedObservations = try decoder.decode(TaskFile.self, from: v4.json()).validated()
+            try require(editedObservations == v4 && editedObservations.results?[first.id]?.labels?.observations?[0].id == observations[0].id,
+                        "Observation edit changed its identity or did not remove a cleared observation.")
+            v4.results?[first.id]?.labels?.observations?[0].state = "hidden"
+            try require((try? v4.validated()) == nil, "Hidden reading retained a ground-truth number.")
+
             var library = WorkspaceLibrary(selected: "remove", workspaces: [
                 "remove": Workspace(task: edited, videos: ["x": .init(filename: "delete.mp4", displayName: "delete"),
                                                            "y": .init(filename: "shared.mp4", displayName: "shared")]),
@@ -96,7 +122,7 @@ struct Verify {
             invalid = edited
             invalid.results?[first.id]?.labels?.view = "invalid"
             try require((try? invalid.validated()) == nil, "Invalid label was accepted.")
-            print("\(name): v1 scene-only import/export, v2 sparse unit edit/restore, independent v3 scene/boundary, task delete and cache isolation")
+            print("\(name): v1 scene-only import/export, v2 sparse unit edit/restore, independent v3 scene/boundary, v4 sparse cross-region observations, task delete and cache isolation")
         }
     }
 }
