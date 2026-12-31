@@ -40,3 +40,12 @@ SwiftUI 工具用于从授权录像抽取单帧并标注场景。任务、视频
 截图是主要证据，入口以系统 Form、Picker、Toggle、ProgressView 和 ShareLink 组织。大字和系统配色由原生控件继承。缩放手势有可见按钮可替代。设计依据见 Apple HIG 的 [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)、[Pickers](https://developer.apple.com/design/human-interface-guidelines/pickers)、[Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures) 与 [Activity views](https://developer.apple.com/design/human-interface-guidelines/activity-views)。
 
 开发环境是 Linux x86_64。这里可用 Swift 和 FFmpeg 运行 `./Verification/verify.sh` 检查语法、共享 JSON 契约往返和本地视频实际时间戳。Xcode 构建、AVFoundation 取帧、iOS 界面和真机安装需要 macOS、Xcode、iOS 17+ SDK/运行时或相应设备。当前环境没有这些组件，也没有可用的 Apple 签名团队、配置描述文件或 TestFlight 渠道。
+
+## GitHub Actions 打包
+
+打开仓库的 **Actions → iOS Frame Labeler**，选择运行记录，在页面底部 **Artifacts** 下载。需登录 GitHub，产物保留 7 天。也可用 `gh run download RUN_ID -n ARTIFACT_NAME` 下载。
+
+- 推送涉及 iOS 工程的分支会运行 `unsigned`。它在 macOS 上构建 iOS 模拟器版本，并归档面向真机的 Release 版本。`FrameLabeler-unsigned-xcarchive` 内含未签名的 `.xcarchive.zip`，供 Xcode 检查。
+- 配置签名后，通过 **Run workflow** 选受信任的分支，启用 `signed`。当工作流位于默认分支后，GitHub 才会提供手动入口。成功时下载 `FrameLabeler-ad-hoc-ipa`，解压 GitHub 外层下载包后得到 `FrameLabeler.ipa`。
+- 签名环境名为 `ios-signing`。由仓库维护者配置允许的分支和环境审批，再放入环境级变量 `IOS_TEAM_ID`、`IOS_BUNDLE_ID` 与环境级 secrets `IOS_DIST_P12_BASE64`（Apple Distribution 证书及其私钥的 P12，Base64 编码）、`IOS_DIST_P12_PASSWORD`、`IOS_ADHOC_PROFILE_BASE64`（匹配团队、显式 Bundle ID、证书和设备的 Ad Hoc provisioning profile，Base64 编码）。工作流在临时钥匙串签名，使用 Xcode 的 `release-testing` 导出方式。
+- IPA 仅可安装到 provisioning profile 已登记的设备，且受证书及描述文件有效期限制。可通过 Apple Configurator 将 IPA 安装到已配对设备。本仓库是公开仓库，已登录的 GitHub 用户可下载公开 Actions artifact。仅在允许公开下载 IPA 的情况下运行签名上传。

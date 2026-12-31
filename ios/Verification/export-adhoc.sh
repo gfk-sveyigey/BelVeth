@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+archive="$RUNNER_TEMP/FrameLabeler.xcarchive"
 
 for name in IOS_TEAM_ID IOS_BUNDLE_ID IOS_DIST_P12_BASE64 IOS_DIST_P12_PASSWORD IOS_ADHOC_PROFILE_BASE64; do
     if [[ -z "${!name:-}" ]]; then
@@ -75,11 +76,11 @@ installed_profile="$profile_dir/$uuid.mobileprovision"
 cp "$scratch/profile.mobileprovision" "$installed_profile"
 
 xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
-    -destination 'generic/platform=iOS' -archivePath "$ARCHIVE" \
+    -destination 'generic/platform=iOS' -archivePath "$archive" \
     CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" \
     DEVELOPMENT_TEAM="$IOS_TEAM_ID" PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" \
     PROVISIONING_PROFILE_SPECIFIER="$uuid" "OTHER_CODE_SIGN_FLAGS=--keychain $keychain" archive
-xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$RUNNER_TEMP/ipa" \
+xcodebuild -exportArchive -archivePath "$archive" -exportPath "$RUNNER_TEMP/ipa" \
     -exportOptionsPlist "$scratch/ExportOptions.plist"
 
 ipa="$RUNNER_TEMP/ipa/FrameLabeler.ipa"
