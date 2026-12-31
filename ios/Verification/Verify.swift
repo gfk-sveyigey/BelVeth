@@ -74,10 +74,14 @@ struct Verify {
 
             var v4 = v2
             v4.schema_version = 4
+            v4.results?[first.id]?.labels?.units?[.board]["1,7"]?.display_name = "阿狸"
             let observations: [SparseObservation] = [
                 .init(field: "hud_gold", state: "known", owner: "self", visibility: "visible", number: 0),
-                .init(field: "unit_item", state: "known", position: "board:1,2/item:3", owner: "self",
-                      name: "暴风大剑", stable_id: "DA_Component_BFSword", catalog_version: "19.2"),
+                .init(field: "unit_star", state: "known", position: "board:1,7", number: 3),
+                .init(field: "unit_item", state: "known", position: "board:1,7/item:1", owner: "self",
+                      holder_position: "board:1,7", name: "暴风大剑", stable_id: "DA_Component_BFSword", catalog_version: "19.2"),
+                .init(field: "unit_item", state: "known", position: "board:1,7/item:2", owner: "self",
+                      holder_position: "board:1,7", name: "适应性头盔", stable_id: "DA_AdaptiveHelm", catalog_version: "19.2"),
                 .init(field: "inventory_item", state: "empty", position: "slot:2"),
                 .init(field: "ground_drop", state: "hidden", position: "lower-left", visibility: "hidden"),
                 .init(field: "augment_choice", state: "known", position: "slot:1", name: "仅画面可见名称"),
@@ -86,15 +90,18 @@ struct Verify {
             ]
             v4.results?[first.id]?.labels?.observations = observations
             let extended = try decoder.decode(TaskFile.self, from: v4.json()).validated()
-            try require(extended == v4 && extended.results?[first.id]?.labels?.units == v2.results?[first.id]?.labels?.units,
+            try require(extended == v4 && extended.results?[first.id]?.labels?.units?[.board]["1,7"]?.display_name == "阿狸",
                         "Sparse cross-area observations or older unit labels changed.")
             try require(extended.results?[first.id]?.labels?.observations?.contains { $0.field == "hud_hp" } == false,
                         "Unannotated fields became observations.")
             v4.results?[first.id]?.labels?.observations?[0].number = 2
-            v4.results?[first.id]?.labels?.observations?.remove(at: 2)
+            v4.results?[first.id]?.labels?.observations?.remove(at: 4)
             let editedObservations = try decoder.decode(TaskFile.self, from: v4.json()).validated()
             try require(editedObservations == v4 && editedObservations.results?[first.id]?.labels?.observations?[0].id == observations[0].id,
                         "Observation edit changed its identity or did not remove a cleared observation.")
+            var unsupportedStar = v4
+            unsupportedStar.results?[first.id]?.labels?.observations?[1].number = 5
+            try require((try? unsupportedStar.validated()) == nil, "A star count outside the supported range was accepted.")
             v4.results?[first.id]?.labels?.observations?[0].state = "hidden"
             try require((try? v4.validated()) == nil, "Hidden reading retained a ground-truth number.")
 

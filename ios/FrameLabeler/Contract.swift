@@ -50,7 +50,7 @@ struct Labels: Codable, Equatable {
     var observations: [SparseObservation]?
 
     var requiredSchema: Int {
-        if observations?.isEmpty == false { return 4 }
+        if observations?.isEmpty == false || units?.hasDisplayNames == true { return 4 }
         if ["lobby", "transition", "other"].contains(game_state) ||
             ["outside", "not_applicable"].contains(boundary) { return 3 }
         return units == nil ? 1 : 2
@@ -86,10 +86,12 @@ struct UnitMark: Codable, Equatable {
     var state: String
     var champion_id: String?
     var patch: String?
+    var display_name: String?
 
     var valid: Bool {
-        if state == "known" { return champion_id?.isEmpty == false && patch?.isEmpty == false }
-        return ["empty", "occupied_unknown", "hidden"].contains(state) && champion_id == nil && patch == nil
+        if state == "known" { return champion_id?.isEmpty == false && patch?.isEmpty == false && display_name?.isEmpty != true }
+        if state == "visible_name" { return display_name?.isEmpty == false && champion_id == nil && patch == nil }
+        return ["empty", "occupied_unknown", "hidden"].contains(state) && champion_id == nil && patch == nil && display_name == nil
     }
 }
 
@@ -116,6 +118,7 @@ struct UnitLabels: Codable, Equatable {
         }
     }
 
+    var hasDisplayNames: Bool { UnitRegion.allCases.contains { self[$0].values.contains { $0.display_name != nil } } }
     var isEmpty: Bool { UnitRegion.allCases.allSatisfy { self[$0].isEmpty } }
     var valid: Bool {
         UnitRegion.allCases.allSatisfy { region in
@@ -288,7 +291,10 @@ struct ObservationField: Identifiable {
 
     static let groups: [(String, [Self])] = [
         ("HUD 与操作控件", [
-            .init("hud_player", "HUD 玩家"), .init("hud_gold", "金币", numeric: true),
+            .init("hud_player", "HUD 玩家"), .init("local_player", "本机玩家"),
+            .init("observed_player", "被观察玩家"), .init("game_mode", "可见游戏模式"),
+            .init("view_control", "观战 / 回放 / 返回控件", at: "界面位置"),
+            .init("hud_free_refresh", "可见免费刷新次数", numeric: true), .init("hud_gold", "金币", numeric: true),
             .init("hud_level", "等级", numeric: true), .init("hud_xp_current", "当前经验", numeric: true),
             .init("hud_xp_threshold", "经验门槛", numeric: true), .init("hud_hp", "血量", numeric: true),
             .init("hud_round", "回合"), .init("hud_countdown", "倒计时（秒）", numeric: true),
@@ -305,19 +311,31 @@ struct ObservationField: Identifiable {
         ("羁绊与选择", [
             .init("trait", "羁绊", at: "羁绊栏行号", catalog: .traits),
             .init("trait_count", "羁绊当前人数", at: "羁绊栏行号", numeric: true),
-            .init("trait_tier", "羁绊当前或下一档", at: "羁绊栏行号"),
+            .init("trait_tier", "羁绊当前档 / 激活状态", at: "羁绊栏行号"),
+            .init("trait_next", "羁绊下一档条件", at: "羁绊栏行号"),
+            .init("trait_detail", "羁绊详情", at: "羁绊栏行号"),
             .init("augment_choice", "强化选项", at: "面板及候选槽"),
             .init("equipment_choice", "装备选项", at: "面板及候选槽", catalog: .items),
             .init("season_choice", "赛季资源 / 战利品选项", at: "面板及候选槽", catalog: .items),
             .init("carousel_unit", "选秀棋子", at: "环形位置，如 3 点位", catalog: .champions),
             .init("carousel_item", "选秀棋子携带装备", at: "环形位置，如 3 点位", catalog: .items),
-            .init("choice_control", "选择 / 刷新 / 倒计时", at: "面板和对应控件")
+            .init("choice_control", "选择 / 刷新控件状态", at: "面板和对应控件"),
+            .init("choice_timer", "选择面板倒计时（秒）", at: "面板", numeric: true),
+            .init("choice_remaining", "选择 / 刷新剩余次数", at: "面板和对应控件", numeric: true),
+            .init("choice_detail", "稀有度、效果或提示文字", at: "面板及候选槽"),
+            .init("carousel_state", "选秀释放 / 移动 / 已选线索", at: "环形位置或玩家"),
+            .init("carousel_coverage", "选秀候选可见范围")
         ]),
         ("右侧玩家与对手", [
             .init("sidebar_player", "玩家名", at: "玩家行号"),
             .init("sidebar_hp", "玩家血量", at: "玩家行号", numeric: true),
             .init("sidebar_rank", "可见名次", at: "玩家行号", numeric: true),
             .init("sidebar_event", "玩家事件（升级 / 升星等）", at: "玩家行号和同一行内的事件位置"),
+            .init("sidebar_event_unit", "事件棋子", at: "玩家行号和事件位置", catalog: .champions),
+            .init("sidebar_event_level", "事件目标等级", at: "玩家行号和事件位置", numeric: true),
+            .init("sidebar_event_star", "事件目标星级", at: "玩家行号和事件位置", numeric: true),
+            .init("sidebar_player_state", "存活 / 高亮 / 连胜徽标", at: "玩家行号"),
+            .init("sidebar_coverage", "玩家列表可见范围"),
             .init("potential_opponent", "下一轮潜在对手标记", at: "玩家行号"),
             .init("potential_opponent_coverage", "候选集合可见范围"),
             .init("actual_opponent", "当前实际交战对手")
@@ -330,7 +348,17 @@ struct ObservationField: Identifiable {
             .init("planner_slot", "规划器阵容槽", at: "阵容槽号", catalog: .champions),
             .init("planner_shop_mark", "商店规划器标记", at: "商店槽号（1–5）"),
             .init("unit_star", "棋子星级", at: "棋盘行列或备战席槽", numeric: true),
-            .init("unit_detail", "棋子详情 / 临时状态", at: "目标位置"),
+            .init("unit_detail", "棋子详情 / 选中 / 临时状态", at: "目标位置"),
+            .init("unit_combat_side", "棋子可见阵营与存活状态", at: "目标位置"),
+            .init("unit_health_mana", "棋子血量 / 法力线索", at: "目标位置 ＋ 指标"),
+            .init("unit_drag", "拖动起点 / 悬浮 / 高亮", at: "目标位置"),
+            .init("shop_control", "商店面板与按钮状态"),
+            .init("shop_card_state", "卡面禁用、赛季标或直接可见价签", at: "商店槽号（1–5）"),
+            .init("region_coverage", "区域完整性", at: "棋盘、备战席、商店等区域"),
+            .init("overlay_instance", "叠加层实例、归属及覆盖位置", at: "界面位置或弹层编号"),
+            .init("season_variant", "赛季变体、解锁与计数", at: "可见面板 / 资源位置"),
+            .init("terminal_player_state", "终局称号、结果或继续观看按钮", at: "玩家行或控件"),
+            .init("inventory_control", "物品使用、结算或领取控件", at: "栏位 / 面板位置"),
             .init("placement", "结算名次", numeric: true),
             .init("other_visible", "其它可见信息", at: "位置或项目")
         ])
@@ -346,6 +374,7 @@ struct SparseObservation: Codable, Equatable, Identifiable {
     var position: String?
     var owner: String?
     var visibility: String?
+    var holder_position: String?
     var name: String?
     var stable_id: String?
     var catalog_version: String?
@@ -362,7 +391,11 @@ struct SparseObservation: Codable, Equatable, Identifiable {
               (stable_id == nil) == (catalog_version == nil) else { return false }
         if type.locationPrompt != nil && position?.isEmpty != false { return false }
         if state != "known" { return name == nil && stable_id == nil && number == nil && count == nil }
-        if type.numeric { return number != nil && name == nil && stable_id == nil && count == nil }
+        if type.numeric {
+            guard let number, name == nil, stable_id == nil, count == nil else { return false }
+            if field == "unit_star" || field == "sidebar_event_star" { return (1...4).contains(number) }
+            return true
+        }
         return number == nil && name?.isEmpty == false &&
             (stable_id == nil || (stable_id?.isEmpty == false && catalog_version?.isEmpty == false && type.catalog != nil))
     }

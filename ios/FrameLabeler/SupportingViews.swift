@@ -252,6 +252,13 @@ struct UnitRoster: Decodable {
     struct Champion: Decodable, Identifiable {
         let id: String
         let name: String
+        let icon_path: String?
+
+        var iconURL: URL? {
+            guard let icon_path,
+                  icon_path.range(of: "^tft-(champion|item)/[A-Za-z0-9_.-]+[.]png$", options: .regularExpression) != nil else { return nil }
+            return URL(string: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/\(icon_path)")
+        }
     }
 
     let patch: String
@@ -267,6 +274,7 @@ struct UnitRoster: Decodable {
 
     static func display(_ mark: UnitMark?) -> String {
         guard let mark else { return "未标注" }
+        if let name = mark.display_name { return name }
         if mark.state == "known" {
             if let roster = bundled, roster.patch == mark.patch,
                let champion = roster.units.first(where: { $0.id == mark.champion_id }) {
@@ -305,16 +313,15 @@ struct UnitPicker: View {
                         let matches = roster.units.filter {
                             search.isEmpty || $0.name.localizedStandardContains(search) || $0.id.localizedStandardContains(search)
                         }
-                        if matches.isEmpty { Text("未找到棋子").foregroundStyle(.secondary) }
-                        ForEach(matches) { champion in
-                            Button {
-                                set(UnitMark(state: "known", champion_id: champion.id, patch: roster.patch))
-                            } label: {
-                                VStack(alignment: .leading) {
-                                    Text(champion.name)
-                                    Text(champion.id).font(.footnote).foregroundStyle(.secondary)
-                                }
+                        if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                           !matches.contains(where: { $0.name == search }) {
+                            Button("记录可见名称“\(search)”") {
+                                set(UnitMark(state: "visible_name", display_name: search.trimmingCharacters(in: .whitespacesAndNewlines)))
                             }
+                        }
+                        if matches.isEmpty { Text("未找到名录棋子").foregroundStyle(.secondary) }
+                        GalleryGrid(entries: matches, selected: current?.champion_id) { champion in
+                            set(UnitMark(state: "known", champion_id: champion.id, patch: roster.patch, display_name: champion.name))
                         }
                     }
                 } else {
@@ -335,6 +342,72 @@ struct UnitPicker: View {
     private func set(_ mark: UnitMark?) {
         choose(mark)
         dismiss()
+    }
+}
+
+struct GalleryGrid: View {
+    let entries: [UnitRoster.Champion]
+    let selected: String?
+    let choose: (UnitRoster.Champion) -> Void
+    @ScaledMetric(relativeTo: .body) private var tileWidth = 94.0
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: tileWidth), spacing: 8)], spacing: 12) {
+            ForEach(entries) { entry in
+                Button {
+                    choose(entry)
+                } label: {
+                    VStack(spacing: 4) {
+                        AsyncImage(url: entry.iconURL) { phase in
+                            if let image = phase.image {
+                                image.resizable().scaledToFit()
+                            } else {
+                                Image(systemName: "square.dashed").foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(width: 44, height: 44)
+                        .accessibilityHidden(true)
+                        Text(entry.name).foregroundStyle(.primary)
+                        if entries.contains(where: { $0.id != entry.id && $0.name == entry.name }) {
+                            Text(entry.id).font(.caption2).foregroundStyle(.secondary)
+                        }
+                        if selected == entry.id {
+                            Image(systemName: "checkmark.circle.fill").accessibilityHidden(true)
+                        }
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 68)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel(entry.name)
+                .accessibilityHint(entry.id)
+                .accessibilityAddTraits(selected == entry.id ? .isSelected : [])
+            }
+        }
+    }
+}
+
+struct ObservationGallery: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var search = ""
+    let roster: UnitRoster
+    let selected: String?
+    let choose: (UnitRoster.Champion) -> Void
+
+    var body: some View {
+        let entries = roster.units.filter {
+            search.isEmpty || $0.name.localizedStandardContains(search) || $0.id.localizedStandardContains(search)
+        }
+        ScrollView {
+            if entries.isEmpty { ContentUnavailableView.search(text: search) }
+            GalleryGrid(entries: entries, selected: selected) { entry in
+                choose(entry)
+                dismiss()
+            }
+            .padding()
+        }
+        .searchable(text: $search, prompt: "搜索中文名或 ID")
+        .navigationTitle("图鉴 · 补丁 \(roster.patch)")
     }
 }
 
@@ -387,6 +460,9 @@ struct ObservationEditor: View {
                         Text("未标").tag("")
                         ForEach(Choices.owner, id: \.0) { key, title in Text(title).tag(key) }
                     }
+                    if edit.field.id == "unit_item" {
+                        TextField("所属棋子位置，如 board:1,2", text: optional($draft.holder_position))
+                    }
                     Picker("区域可见性", selection: optional($draft.visibility)) {
                         Text("未标").tag("")
                         ForEach(Choices.visibility, id: \.0) { key, title in Text(title).tag(key) }
@@ -394,11 +470,18 @@ struct ObservationEditor: View {
                 }
                 if draft.state == "known" {
                     Section {
-                        TextField(edit.field.numeric ? "可见整数" : "画面名称或可见状态", text: $reading)
-                            .keyboardType(edit.field.numeric ? .numbersAndPunctuation : .default)
-                            .onChange(of: reading) { _, name in
-                                if name != draft.name { draft.stable_id = nil; draft.catalog_version = nil }
+                        if edit.field.id == "unit_star" || edit.field.id == "sidebar_event_star" {
+                            Picker("可见星级", selection: $reading) {
+                                Text("请选择").tag("")
+                                ForEach(1...4, id: \.self) { count in Text("\(count) 星").tag(String(count)) }
                             }
+                        } else {
+                            TextField(edit.field.numeric ? "可见整数" : "画面名称或可见状态", text: $reading)
+                                .keyboardType(edit.field.numeric ? .numbersAndPunctuation : .default)
+                                .onChange(of: reading) { _, name in
+                                    if name != draft.name { draft.stable_id = nil; draft.catalog_version = nil }
+                                }
+                        }
                         if !edit.field.numeric {
                             TextField("可见数量（可留空）", text: $count).keyboardType(.numberPad)
                             catalogMatches
@@ -433,34 +516,25 @@ struct ObservationEditor: View {
     @ViewBuilder private var catalogMatches: some View {
         if let choice = edit.field.catalog,
            let roster = choice == .champions ? UnitRoster.bundled : Self.catalogs[choice.rawValue] {
-            if let id = draft.stable_id {
-                LabeledContent("名录 ID", value: id)
-            } else {
-                let search = reading.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !search.isEmpty {
-                    let matches = roster.units.filter {
-                        $0.name.localizedStandardContains(search) || $0.id.localizedStandardContains(search)
-                    }
-                    if !matches.isEmpty {
-                        DisclosureGroup("使用补丁 \(roster.patch) 名录") {
-                            ForEach(matches.prefix(20)) { entry in
-                                Button("\(entry.name) · \(entry.id)") {
-                                    draft.name = entry.name
-                                    reading = entry.name
-                                    draft.stable_id = entry.id
-                                    draft.catalog_version = roster.patch
-                                }
-                            }
-                        }
-                    }
+            NavigationLink("打开可搜索图鉴") {
+                ObservationGallery(roster: roster, selected: draft.stable_id) { entry in
+                    draft.name = entry.name
+                    reading = entry.name
+                    draft.stable_id = entry.id
+                    draft.catalog_version = roster.patch
                 }
             }
+            if let id = draft.stable_id {
+                LabeledContent("名录 ID", value: id)
+            }
+
         }
     }
 
     private var prepared: SparseObservation {
         var result = draft
         result.position = clean(draft.position)
+        result.holder_position = clean(draft.holder_position)
         result.note = clean(draft.note)
         result.name = draft.state == "known" && !edit.field.numeric ? clean(reading) : nil
         result.number = draft.state == "known" && edit.field.numeric ? clean(reading).flatMap { Int($0) } : nil
