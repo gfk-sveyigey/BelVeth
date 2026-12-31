@@ -166,6 +166,11 @@ final class Bilibili {
         }
         guard !urls.isEmpty else { throw LabelError("视频轨不可用：该分 P 未提供受支持的独立 AVC 轨。") }
         var lastError: Error = LabelError("独立视频轨不可用。")
+        var mirrorFailure: RedirectFailure?
+        func reportedError(_ error: Error) -> Error {
+            guard let mirrorFailure else { return error }
+            return LabelError("\(mirrorFailure.message)\n备用轨：\(error.localizedDescription)")
+        }
         for url in urls {
             var download = request(url)
             download.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
@@ -176,43 +181,44 @@ final class Bilibili {
             catch {
                 try Task.checkCancellation()
                 if let failure = redirects.failure {
-                    lastError = LabelError("独立视频轨重定向：\(failure.message)")
+                    if failure.reason == .unverifiedMirror { mirrorFailure = failure }
+                    else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                     if failure.canTryBackup { continue }
-                    throw lastError
+                    throw reportedError(lastError)
                 }
                 if let error = error as? URLError,
                    [.secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
                     .serverCertificateNotYetValid, .serverCertificateHasUnknownRoot, .appTransportSecurityRequiresSecureConnection].contains(error.code) {
-                    throw networkFailure(error, stage: "独立视频轨")
+                    throw reportedError(networkFailure(error, stage: "独立视频轨"))
                 }
                 lastError = networkFailure(error, stage: "独立视频轨")
                 continue
             }
             defer { try? FileManager.default.removeItem(at: temporary) }
-            if let failure = redirects.failure {
-                lastError = LabelError("独立视频轨重定向：\(failure.message)")
+            if let failure = redirects.finalFailure(for: response) {
+                if failure.reason == .unverifiedMirror { mirrorFailure = failure }
+                else { lastError = LabelError("独立视频轨重定向：\(failure.message)") }
                 if failure.canTryBackup { continue }
-                throw lastError
+                throw reportedError(lastError)
             }
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             do { try check(response, stage: "独立视频轨下载") }
             catch {
                 lastError = error
-                if status == 404 || (500...599).contains(status) ||
-                    ([301, 302, 303, 307, 308].contains(status) &&
-                     (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Location") == nil) {
-                    continue
-                }
-                throw error
+                if status == 404 || (500...599).contains(status) { continue }
+                throw reportedError(error)
             }
             guard ["video/mp4", "application/mp4", "application/octet-stream"].contains(response.mimeType ?? "") else {
-                throw LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。")
+                throw reportedError(LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。"))
             }
             try Task.checkCancellation()
             try FileManager.default.moveItem(at: temporary, to: target)
             return
         }
-        throw lastError
+        if let mirrorFailure, urls.count == 1 {
+            throw LabelError("\(mirrorFailure.message)\n播放 API 未提供其它符合条件的备用轨。")
+        }
+        throw reportedError(lastError)
     }
 }
 

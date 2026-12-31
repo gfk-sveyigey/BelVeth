@@ -69,6 +69,41 @@ enum VerifyRedirects {
             try Verify.require((bounded.redirected(from: response, proposed: candidate) != nil) == (hop <= 5),
                                "Redirect hop limit was incorrect.")
         }
-        print("302: CDN accepted, approved headers retained, credentials removed, permission and unsafe destinations rejected, loops bounded.")
+        let hw = URL(string: "https://upos-sz-mirrorhw.bilivideo.com/track.m4s?token=one")!
+        let target = "sd15.huatongcloud.com"
+        for scheme in ["http", "https"] {
+            let redirected = URL(string: "\(scheme)://\(target)/track.m4s?signature=private")!
+            let reported = HTTPURLResponse(url: hw, statusCode: 302, httpVersion: "HTTP/1.1",
+                                           headerFields: ["Location": redirected.absoluteString])!
+            let policy = BilibiliRedirects(URLRequest(url: hw))
+            try Verify.require(policy.redirected(from: reported, proposed: redirected) == nil &&
+                               policy.failure?.reason == .unverifiedMirror && policy.failure?.canTryBackup == true,
+                               "Reported mirror must not be contacted; use an API-provided alternate.")
+            let final = BilibiliRedirects(URLRequest(url: hw)).finalFailure(for: reported)
+            try Verify.require(final == policy.failure && final?.message.contains(target) == true &&
+                               final?.message.contains("signature") == false,
+                               "Final 302 did not preserve safe diagnostics and backup classification.")
+            let fromOtherOrigin = BilibiliRedirects(request)
+            let foreign = HTTPURLResponse(url: primary, statusCode: 302, httpVersion: "HTTP/1.1",
+                                          headerFields: ["Location": redirected.absoluteString])!
+            try Verify.require(fromOtherOrigin.redirected(from: foreign, proposed: redirected) == nil &&
+                               fromOtherOrigin.failure?.canTryBackup == false,
+                               "An unverified mirror request from an unrelated source was treated as a mirror failure.")
+        }
+        let fakeTargets = [
+            "ftp://sd15.huatongcloud.com/track.m4s",
+            "https://sd15.huatongcloud.com:444/track.m4s",
+            "https://sd15.huatongcloud.com.example.org/track.m4s",
+            "https://127.0.0.1/track.m4s",
+            "https://sd15.huatongcloud.com/login"
+        ]
+        let hwResponse = HTTPURLResponse(url: hw, statusCode: 302, httpVersion: "HTTP/1.1", headerFields: nil)!
+        for fake in fakeTargets {
+            let policy = BilibiliRedirects(URLRequest(url: hw))
+            try Verify.require(policy.redirected(from: hwResponse, proposed: URL(string: fake)) == nil &&
+                               policy.failure?.canTryBackup == false,
+                               "Invalid scheme, private destination, lookalike or login was accepted.")
+        }
+        print("302: CDN accepted, approved headers retained, credentials removed, permission and unsafe destinations rejected, loops bounded; unverified Huatong endpoint is never contacted and uses API alternate only.")
     }
 }

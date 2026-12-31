@@ -18,13 +18,13 @@ enum BilibiliHosts {
 }
 
 struct RedirectFailure: Error, Equatable {
-    enum Reason: Equatable { case access, untrusted, unavailable, loop }
+    enum Reason: Equatable { case access, untrusted, unavailable, loop, unverifiedMirror }
     let reason: Reason
     let status: Int
     let origin: String
     let destination: String
 
-    var canTryBackup: Bool { reason == .unavailable || reason == .loop }
+    var canTryBackup: Bool { reason == .unavailable || reason == .loop || reason == .unverifiedMirror }
 
     var message: String {
         let summary: String
@@ -33,6 +33,7 @@ struct RedirectFailure: Error, Equatable {
         case .untrusted: summary = "目标不符合 HTTPS 或可信站点要求"
         case .unavailable: summary = "没有可用的重定向目标"
         case .loop: summary = "重定向循环或超过跳转次数"
+        case .unverifiedMirror: summary = "无法确认该镜像的公开 HTTPS 视频响应，将尝试播放 API 提供的备用轨"
         }
         return "HTTP \(status) · \(summary)\n来源主机 \(origin)\n目标主机 \(destination)"
     }
@@ -75,12 +76,20 @@ final class BilibiliRedirects: NSObject, URLSessionTaskDelegate, @unchecked Send
         }
         guard Self.statuses.contains(response.statusCode), let start = original.url?.host,
               let proposed, let host = proposed.host else { return reject(.unavailable) }
-        guard BilibiliHosts.secure(proposed), proposed.fragment == nil else { return reject(.untrusted) }
         let accessPaths = Set(["login", "signin", "sign-in", "passport", "captcha", "verify", "challenge"])
         if host == "passport.bilibili.com" ||
             proposed.pathComponents.contains(where: { accessPaths.contains($0.lowercased()) }) {
             return reject(.access)
         }
+        // This reported hop has not been verified as a media endpoint. Do not request it.
+        // A fresh API-issued alternate stays within the original public playback contract.
+        if response.statusCode == 302, start == "upos-sz-mirrorhw.bilivideo.com", origin == start,
+           host == "sd15.huatongcloud.com", proposed.user == nil, proposed.password == nil,
+           proposed.fragment == nil,
+           (BilibiliHosts.secure(proposed) || (proposed.scheme == "http" && (proposed.port == nil || proposed.port == 80))) {
+            return reject(.unverifiedMirror)
+        }
+        guard BilibiliHosts.secure(proposed), proposed.fragment == nil else { return reject(.untrusted) }
 
         let allowed: Bool
         if start == "b23.tv" {
@@ -101,6 +110,17 @@ final class BilibiliRedirects: NSObject, URLSessionTaskDelegate, @unchecked Send
             next.setValue(original.value(forHTTPHeaderField: header), forHTTPHeaderField: header)
         }
         return next
+    }
+
+    func finalFailure(for response: URLResponse) -> RedirectFailure? {
+        if let failure { return failure }
+        guard let http = response as? HTTPURLResponse, Self.statuses.contains(http.statusCode) else { return nil }
+        let url = http.value(forHTTPHeaderField: "Location").flatMap {
+            URL(string: $0, relativeTo: http.url)?.absoluteURL
+        }
+        _ = redirected(from: http, proposed: url)
+        return failure ?? RedirectFailure(reason: .unavailable, status: http.statusCode,
+                                          origin: http.url?.host ?? "未知", destination: url?.host ?? "无目标")
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
