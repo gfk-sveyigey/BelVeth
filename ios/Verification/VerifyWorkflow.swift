@@ -25,6 +25,9 @@ enum VerifyWorkflow {
         recovered.jobs[id]?.phase = .downloading
         recovered.reconcile(liveAttempts: [], stagedAttempts: [])
         try require(recovered.jobs[id]?.phase == .failed, "A missing system task stayed active forever.")
+        recovered.jobs[id]?.phase = .verifying
+        recovered.reconcile(liveAttempts: [], stagedAttempts: [])
+        try require(recovered.jobs[id]?.phase == .failed, "A lost incoming file stayed in verification forever.")
         for terminal in [DownloadPhase.cancelled, .failed, .ready] {
             recovered.jobs[id]?.finish(terminal)
             recovered.jobs[id]?.progress(attempt: attempt, received: 99999, expected: 100000)

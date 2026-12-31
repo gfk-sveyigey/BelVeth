@@ -78,6 +78,7 @@ final class DownloadManager: ObservableObject {
     func retry(_ id: UUID) {
         guard ledger.jobs[id] != nil else { return }
         work[id]?.cancel()
+        work[id] = nil; workTokens[id] = nil
         let old = ledger.jobs[id]?.attempt
         guard change(id, { job in
             job.phase = .resolving; job.issue = nil; job.attempt = nil; job.sessionTaskID = nil
@@ -123,7 +124,8 @@ final class DownloadManager: ObservableObject {
         do { try persist(changed) }
         catch { issue = "未使用的视频记录未能清理。"; return }
         if let attempt = job.attempt { transport.discard(attempt) }
-        if let filename = job.filename, filename == job.id.uuidString + ".mp4" {
+        if let filename = job.filename, filename == job.id.uuidString + ".mp4",
+           FileManager.default.fileExists(atPath: directory.appending(path: filename).path) {
             do { try FileManager.default.removeItem(at: directory.appending(path: filename)) }
             catch { issue = "任务已删除，专用视频缓存未能清理。" }
         }
@@ -164,7 +166,7 @@ final class DownloadManager: ObservableObject {
             }
             for job in ledger.jobs.values where job.phase.active {
                 if let attempt = job.attempt, staged.contains(attempt), !live.contains(attempt), let receipt = transport.receipt(attempt) {
-                    verify(job.id, receipt: receipt)
+                    handleReceipt(job.id, receipt: receipt)
                 } else if job.phase == .resolving, work[job.id] == nil { scheduleNext(job.id) }
             }
             updateActivities()
@@ -242,14 +244,19 @@ final class DownloadManager: ObservableObject {
         case .waiting:
             _ = change(id) { $0.issue = "等待网络连接，系统会继续传输。" }
         case .completed(_, let receipt):
-            if let code = receipt.errorCode {
-                let retryable = code != URLError.cancelled.rawValue &&
-                    !Bilibili.isTLSFailure(URLError(URLError.Code(rawValue: code))) && code != NSFileWriteUnknownError
-                failAttempt(id, attempt: attempt, message: "系统下载失败（代码 \(code)）。请检查网络和存储空间。", retryable: retryable)
-            } else { verify(id, receipt: receipt) }
+            handleReceipt(id, receipt: receipt)
         }
     }
+    private func handleReceipt(_ id: UUID, receipt: TransferReceipt) {
+        if let code = receipt.errorCode {
+            let retryable = code != URLError.cancelled.rawValue &&
+                !Bilibili.isTLSFailure(URLError(URLError.Code(rawValue: code))) && code != NSFileWriteUnknownError
+            failAttempt(id, attempt: receipt.attempt, message: "系统下载失败（代码 \(code)）。请检查网络和存储空间。", retryable: retryable)
+        } else { verify(id, receipt: receipt) }
+    }
     private func failAttempt(_ id: UUID, attempt: UUID, message: String, retryable: Bool) {
+        work[id]?.cancel()
+        work[id] = nil; workTokens[id] = nil
         transport.discard(attempt)
         guard change(id, { job in
             job.attempt = nil; job.sessionTaskID = nil

@@ -15,7 +15,7 @@
 | accessibility.md › Vision：“Support larger text sizes.” | 系统字体、语义颜色、按钮以 44 pt 为常规触达目标，状态同时含文字与图标；大字号与键盘场景纳入模拟器验证。 |
 | layout.md › Visual hierarchy：“Use progressive disclosure to make layouts cleaner and easier to interact with.” | 场景/阶段/视角优先；棋子、观测、区域及校准折叠；导出留在获取页。 |
 | typography.md › Using system fonts：“Consider using the built-in text styles.” | body 17、headline 17 semibold、subheadline 15、footnote 13、caption 12 pt，均为动态系统样式；时间与字节用 monospacedDigit。 |
-| color.md › Best practices：“Make sure all your app’s colors work well in light, dark, and increased contrast contexts.” | 优先 primary/secondary、system grouped/secondary system background 与原生 tint；不写死深浅外观。 |
+| color.md › Best practices：“Make sure all your app’s colors work well” | 优先 primary/secondary、system grouped/secondary system background 与原生 tint，适配深浅色和增加对比度；不写死外观。 |
 | designing-for-ios.md › Best practices | 使用 NavigationStack 返回和底部常用操作，少量控件服务当前任务。 |
 | scroll-views.md › Best practices：“Avoid putting a scroll view inside another scroll view with the same orientation.” | 图片在 Form 外；只有下方 Form 垂直滚动，保持系统滚动行为。 |
 | entering-data.md › Best practices：“When possible, offer choices instead of requiring text entry.” | Picker 菜单、稀疏字段选择与可搜索名录；不把推测或未填项变成真值。 |
@@ -65,9 +65,13 @@
 - [URLSessionTaskDelegate 重定向回调](https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:willperformhttpredirection:newrequest:completionhandler:))：回调只用于 default/ephemeral，会话换成 background 不能继承同样的逐跳控制。
 - [Displaying live data with Live Activities](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities)：前台请求，后台可更新/结束，恢复时认领现有活动；活动通常最多 8 小时，不使进程常驻。
 
-因此媒体候选先沿原有前台 BilibiliRedirects 进行 HEAD 直达预检，保留公网 DNS、HTTPS/TLS、身份/登录路径、最多五跳和 API/页面隔离规则；只把直达地址与公共 UA/Referer 交给系统后台下载，禁用 cookies、凭据和缓存。后台返回必须与预检 URL 完全一致，已观测到的重定向计数必须为零，再核对公网 DNS、HTTP、MIME、单条可解码无音频且非保护视频。失败按原候选/单次播放 API 刷新规则回退；TLS/访问等硬错误不会被当成可用媒体。
+因此媒体候选先沿原有前台 BilibiliRedirects 进行 Range GET 直达预检，仅等响应头即取消探测，保留公网 DNS、HTTPS/TLS、身份/登录路径、最多五跳和 API/页面隔离规则；只把直达地址与公共 UA/Referer 交给系统后台下载，禁用 cookies、凭据和缓存。后台返回必须与预检 URL 完全一致，已观测到的重定向计数必须为零，再核对公网 DNS、HTTP、MIME、单条可解码无音频且非保护视频。失败按原候选/单次播放 API 刷新规则回退；TLS/访问等硬错误不会被当成可用媒体。
 
 这里没有声称后台逐跳策略与前台等价：若服务端在预检后改变响应，系统可能已请求后续 HTTPS 目标，App 只能拒收。后台度量缺失时不虚构计数，仍要求最终 URL 一致；绕回同 URL 的不可观测跳转不能仅凭最终 URL 证明不存在。原有 DNS 预检和系统 ATS 保留，没有新增 HTTP 例外。用户可见影响与系统强退/进度刷新边界放在 [README](../README.md#后台下载与实时活动)。
+
+## 公开视频端点兼容性复核
+
+2026-12-31，本机对既有授权片源 BV1MZ2zzZEmz / CID 44905204107 的公开 API 获取候选。upos-hz-mirrorakam.akamaized.net 的 HEAD 为 403、upos-sz-mirrorcosov.bilivideo.com 的 HEAD 为 567；相同地址的 Range GET 均为 206、video/mp4，完整视频页 Referer 与通用公开 Referer 均可用。因此直达探测使用 Range GET 流，仅等响应头后取消，不把 HEAD 拒绝当作下载鉴权失败。这是当前网络/端点的检查，不替代 iOS 后台完整传输实测，不记录签名 URL。
 
 ## 验证与交付状态
 

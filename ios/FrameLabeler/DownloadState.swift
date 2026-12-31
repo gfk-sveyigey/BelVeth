@@ -74,7 +74,7 @@ struct DownloadLedger: Codable {
             guard let job = jobs[id], job.phase.active else { continue }
             if let attempt = job.attempt, stagedAttempts.contains(attempt) {
                 jobs[id]?.phase = .verifying
-            } else if job.phase == .downloading,
+            } else if [.downloading, .verifying].contains(job.phase),
                       job.attempt.map({ !liveAttempts.contains($0) }) ?? true {
                 jobs[id]?.finish(.failed, issue: "系统传输已结束或被移除。点重试重新获取；已有标注不受影响。")
             }

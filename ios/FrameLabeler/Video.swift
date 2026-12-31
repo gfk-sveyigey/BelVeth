@@ -184,11 +184,19 @@ final class Bilibili {
         }
         let dns = await Task.detached { PublicMediaHost.resolve(host) }.value
         guard dns.usable else { throw MediaCandidateFailure.retry("\(host)：\(dns.description)") }
-        var probe = request(url, method: "HEAD")
+        var probe = request(url)
+        probe.setValue("bytes=0-0", forHTTPHeaderField: "Range")
         probe.setValue("https://www.bilibili.com/video/\(bvid)/", forHTTPHeaderField: "Referer")
         let redirects = BilibiliRedirects(probe, publicMedia: true)
         let response: URLResponse
-        do { (_, response) = try await session.data(for: probe, delegate: redirects) }
+        do {
+            // Some eligible CDNs reject HEAD while serving GET correctly. Stream only
+            // until response headers, then cancel; a server ignoring Range cannot make
+            // this preflight buffer the complete movie or become the real download.
+            let (bytes, received) = try await session.bytes(for: probe, delegate: redirects)
+            bytes.task.cancel()
+            response = received
+        }
         catch {
             try Task.checkCancellation()
             if let failure = redirects.failure {
@@ -206,7 +214,7 @@ final class Bilibili {
         if status == 404 || status == 405 || (500...599).contains(status) {
             throw MediaCandidateFailure.retry("\(host)：直达地址预检 HTTP \(status)。")
         }
-        try check(response, stage: "独立视频轨预检")
+        if status != 206 { try check(response, stage: "独立视频轨预检") }
         guard let direct = response.url, BilibiliHosts.secure(direct), direct.fragment == nil,
               direct.host.map(PublicMediaHost.eligibleName) == true else {
             throw LabelError("预检未返回合格的直达 HTTPS 地址。")
@@ -214,7 +222,10 @@ final class Bilibili {
         var download = request(direct)
         // Only public, nonidentifying headers cross into the system-owned transfer.
         download.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
-        return (download, response.expectedContentLength > 0 ? response.expectedContentLength : nil)
+        let rangeTotal = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Range")?
+            .split(separator: "/").last.flatMap { Int64($0) }
+        let expected = status == 206 ? rangeTotal : (response.expectedContentLength > 0 ? response.expectedContentLength : nil)
+        return (download, expected)
     }
 
     static func isTLSFailure(_ error: URLError) -> Bool {
