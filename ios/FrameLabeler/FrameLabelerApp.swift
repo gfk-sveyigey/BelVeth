@@ -33,9 +33,9 @@ struct LabelerView: View {
                     } description: {
                         Text("导入时间戳 JSON，或用授权视频建立新任务。")
                     } actions: {
-                        Button("导入任务 JSON") { fileType = .task }
+                        Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
                             .buttonStyle(.borderedProminent)
-                        Button("新建任务") { creating = true }
+                        Button("新建任务", systemImage: "plus") { creating = true }
                             .buttonStyle(.bordered)
                     }
                 }
@@ -48,7 +48,7 @@ struct LabelerView: View {
                         Button("新建任务", systemImage: "plus") { creating = true }
                         Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
                         if store.workspace != nil {
-                            Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: "folder") { fileType = .video }
+                            Button(store.local == nil ? "绑定本地视频" : "更换本地视频", systemImage: store.local == nil ? "folder" : "arrow.trianglehead.clockwise.rotate.90") { fileType = .video }
                                 .disabled(!store.canAttach)
                         }
                         Button("任务列表", systemImage: "list.bullet") { showingTasks = true }
@@ -137,13 +137,13 @@ struct LabelerView: View {
                 if let zoom { ZoomScreen(image: zoom) }
             }
             .alert("解绑当前分 P 的本地视频？", isPresented: $confirmingDetach) {
-                Button("解绑", role: .destructive) { store.detach() }
-                Button("取消", role: .cancel) {}
+                Button("解绑", systemImage: "link.badge.minus", role: .destructive) { store.detach() }
+                Button("取消", systemImage: "xmark", role: .cancel) {}
             } message: {
                 Text("任务和已有标签会保留。本机导入的视频副本将移除。")
             }
             .alert("操作未完成", isPresented: Binding(get: { store.issue != nil }, set: { if !$0 { store.issue = nil } })) {
-                Button("好", role: .cancel) { store.issue = nil }
+                Button("好", systemImage: "checkmark", role: .cancel) { store.issue = nil }
             } message: {
                 Text(store.issue ?? "")
             }
@@ -238,7 +238,11 @@ struct LabelerView: View {
                                 Button {
                                     unitPosition = position
                                 } label: {
-                                    LabeledContent(position.title, value: UnitRoster.display(marks[position.key]))
+                                    LabeledContent {
+                                        Text(UnitRoster.display(marks[position.key]))
+                                    } label: {
+                                        Label(position.title, systemImage: "square.grid.2x2")
+                                    }
                                 }
                                 .accessibilityHint("打开棋子标注")
                             }
@@ -249,9 +253,9 @@ struct LabelerView: View {
             .disabled(store.frame == nil)
             Section {
                 if store.mark?.labels == nil, store.frame != nil {
-                    Button("保存当前标签") { store.update { _ in } }
+                    Button("保存当前标签", systemImage: "checkmark") { store.update { _ in } }
                 }
-                Button("跳过此帧") { store.skip() }
+                Button("跳过此帧", systemImage: "forward.end") { store.skip() }
                     .disabled(store.mark?.disposition == "skipped")
             }
         }
@@ -279,6 +283,13 @@ struct LabelerView: View {
             } label: {
                 Image(uiImage: frame.image).resizable().scaledToFit()
                     .frame(maxWidth: .infinity)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .padding(8)
+                            .background(.regularMaterial, in: Circle())
+                            .padding(6)
+                            .accessibilityHidden(true)
+                    }
             }
             .buttonStyle(.plain)
             .accessibilityLabel("打开并缩放当前原帧")
@@ -291,10 +302,7 @@ struct LabelerView: View {
             ProgressView(store.frameStage)
         } else if let error = store.frameIssue {
             Label(error, systemImage: "exclamationmark.triangle")
-            Button("复制取帧诊断", systemImage: "doc.on.doc") {
-                UIPasteboard.general.string = error
-            }
-            Button("重试取帧") { store.refresh() }
+            Button("重试取帧", systemImage: "arrow.clockwise") { store.refresh() }
         }
         if let local = store.local {
             LabeledContent("本地视频 · P\(request.source.part)", value: local.displayName)

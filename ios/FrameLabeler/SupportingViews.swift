@@ -40,10 +40,10 @@ struct NewTaskView: View {
             .navigationTitle("新建标注任务")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }.disabled(store.importing)
+                    Button("取消", systemImage: "xmark") { dismiss() }.disabled(store.importing)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("创建") { submit() }
+                    Button("创建", systemImage: "plus") { submit() }
                         .disabled(store.importing || timestamps.isEmpty ||
                                   (!link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !authorized))
                 }
@@ -86,7 +86,7 @@ struct ZoomScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("关闭") { dismiss() }
+                        Button("关闭", systemImage: "xmark") { dismiss() }
                     }
                     ToolbarItemGroup(placement: .primaryAction) {
                         Button("缩小", systemImage: "minus.magnifyingglass") {
@@ -202,7 +202,7 @@ struct TaskListView: View {
                             if store.library.selected == id { dismiss() }
                         } label: {
                             VStack(alignment: .leading) {
-                                Text(workspace.task.frames.first?.source.title ?? id).font(.headline)
+                                Label(workspace.task.frames.first?.source.title ?? id, systemImage: "doc.text").font(.headline)
                                 Text(id).font(.footnote).foregroundStyle(.secondary)
                                 if store.library.selected == id {
                                     Label("当前任务", systemImage: "checkmark")
@@ -228,8 +228,8 @@ struct TaskListView: View {
         .navigationTitle("任务列表")
         .alert("删除此任务？", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                presenting: deleting) { id in
-            Button("删除", role: .destructive) { store.removeTask(id) }
-            Button("取消", role: .cancel) {}
+            Button("删除", systemImage: "trash", role: .destructive) { store.removeTask(id) }
+            Button("取消", systemImage: "xmark", role: .cancel) {}
         } message: { id in
             let warning = store.library.workspaces[id]?.hasUnexported == true
                 ? "此任务有未导出的标注。删除后无法恢复。"
@@ -300,10 +300,10 @@ struct UnitPicker: View {
                     Section("位置状态") {
                         LabeledContent("当前标注", value: UnitRoster.display(current))
                         ForEach(UnitRoster.statuses, id: \.0) { state, label in
-                            Button(label) { set(UnitMark(state: state)) }
+                            Button(label, systemImage: positionSymbol(state)) { set(UnitMark(state: state)) }
                         }
                         if current != nil {
-                            Button("恢复为未标注", role: .destructive) { set(nil) }
+                            Button("恢复为未标注", systemImage: "eraser", role: .destructive) { set(nil) }
                         }
                     }
                 }
@@ -315,7 +315,7 @@ struct UnitPicker: View {
                         }
                         if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                            !matches.contains(where: { $0.name == search }) {
-                            Button("记录可见名称“\(search)”") {
+                            Button("记录可见名称“\(search)”", systemImage: "text.cursor") {
                                 set(UnitMark(state: "visible_name", display_name: search.trimmingCharacters(in: .whitespacesAndNewlines)))
                             }
                         }
@@ -333,9 +333,17 @@ struct UnitPicker: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button("取消", systemImage: "xmark") { dismiss() }
                 }
             }
+        }
+    }
+
+    private func positionSymbol(_ state: String) -> String {
+        switch state {
+        case "empty": "square.dashed"
+        case "hidden": "eye.slash"
+        default: "questionmark.circle"
         }
     }
 
@@ -491,7 +499,7 @@ struct ObservationEditor: View {
                 Section {
                     TextField("同帧细节（可留空）", text: optional($draft.note), axis: .vertical)
                     if edit.record != nil {
-                        Button("恢复为未标", role: .destructive) {
+                        Button("恢复为未标", systemImage: "eraser", role: .destructive) {
                             save(nil)
                             dismiss()
                         }
@@ -501,9 +509,9 @@ struct ObservationEditor: View {
             .navigationTitle(edit.field.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("取消", systemImage: "xmark") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") {
+                    Button("保存", systemImage: "checkmark") {
                         save(prepared)
                         dismiss()
                     }
@@ -516,13 +524,15 @@ struct ObservationEditor: View {
     @ViewBuilder private var catalogMatches: some View {
         if let choice = edit.field.catalog,
            let roster = choice == .champions ? UnitRoster.bundled : Self.catalogs[choice.rawValue] {
-            NavigationLink("打开可搜索图鉴") {
+            NavigationLink {
                 ObservationGallery(roster: roster, selected: draft.stable_id) { entry in
                     draft.name = entry.name
                     reading = entry.name
                     draft.stable_id = entry.id
                     draft.catalog_version = roster.patch
                 }
+            } label: {
+                Label("打开可搜索图鉴", systemImage: "square.grid.2x2")
             }
             if let id = draft.stable_id {
                 LabeledContent("名录 ID", value: id)
@@ -579,7 +589,7 @@ struct SparseObservationFields: View {
             ForEach(fields) { field in
                 let records = observations.filter { $0.field == field.id }
                 if records.isEmpty {
-                    Button(field.title) { edit(ObservationEdit(frameID: frameID, field: field, record: nil)) }
+                    Button(field.title, systemImage: "plus.circle") { edit(ObservationEdit(frameID: frameID, field: field, record: nil)) }
                         .accessibilityHint("此字段未标")
                 } else {
                     DisclosureGroup("\(field.title) · \(records.count) 条") {
@@ -587,7 +597,11 @@ struct SparseObservationFields: View {
                             Button {
                                 edit(ObservationEdit(frameID: frameID, field: field, record: record))
                             } label: {
-                                LabeledContent(record.position ?? field.title, value: summary(record))
+                                LabeledContent {
+                                    Text(summary(record))
+                                } label: {
+                                    Label(record.position ?? field.title, systemImage: "pencil")
+                                }
                             }
                         }
                         if field.locationPrompt != nil {
