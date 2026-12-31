@@ -853,5 +853,20 @@
       "DA_Yunara19"
     ],
     "rank": 44
+  },
+  {
+    "sample": "d30-p7-341250-bench-karthus",
+    "split": "holdout",
+    "area": "bench",
+    "view": "own",
+    "truth": "DA_Karthus19",
+    "top5": [
+      "DA_Rell19",
+      "DA_Viego19",
+      "DA_Yorick19",
+      "DA_Zeri19",
+      "DA_AkaliKDA19"
+    ],
+    "rank": 15
   }
 ]

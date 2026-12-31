@@ -1444,6 +1444,31 @@
       "evidence_kind": "panel_selection",
       "evidence_pts_ms": 880000,
       "evidence": "30日P8己方棋盘，右侧实名面板读作卡特琳娜，棋盘中央选中圈及鼠标指向同一短发双刃单位，三名上阵单位分离可见。"
+    },
+    {
+      "sample_id": "d30-p7-341250-bench-karthus",
+      "part": 7,
+      "match_key": "30P8D",
+      "pts_ms": 341250,
+      "frame_size": [
+        1280,
+        720
+      ],
+      "round": "2-3",
+      "view": "own",
+      "area": "bench",
+      "cell": null,
+      "crop_xyxy": [
+        727,
+        470,
+        790,
+        552
+      ],
+      "hero_id": "DA_Karthus19",
+      "visibility": "clear",
+      "evidence_kind": "panel_selection",
+      "evidence_pts_ms": 341250,
+      "evidence": "合奏面板实名卡尔萨斯，面板打开时棋子位于己方棋盘底边备战席，选中圈在同一单位脚下；与场上单位分离。"
     }
   ]
 }
