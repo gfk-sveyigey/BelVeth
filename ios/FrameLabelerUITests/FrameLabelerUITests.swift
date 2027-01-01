@@ -1,12 +1,28 @@
 import XCTest
 
 final class FrameLabelerUITests: XCTestCase {
-    override func setUpWithError() throws { continueAfterFailure = false }
-    private func launch(large: Bool = false) -> XCUIApplication {
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        continueAfterFailure = false
+        let appearance = XCUIDevice.shared.appearance
+        // Teardown blocks run in reverse order, so the fixture app stops before
+        // restoring system appearance. A following test never owns its cleanup.
+        addTeardownBlock {
+            XCUIDevice.shared.orientation = .portrait
+            XCUIDevice.shared.appearance = appearance
+        }
+    }
+    private func stop(_ app: XCUIApplication) {
+        if app.state != .notRunning { app.terminate() }
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10), "测试结束后 App 必须完全退出")
+    }
+    private func launch(large: Bool = false, extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-fixture"]
+        app.launchArguments = ["--ui-fixture"] + extraArguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+        addTeardownBlock { self.stop(app) }
         app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
         return app
     }
     private func capture(_ name: String) {
@@ -82,16 +98,14 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
         capture("07-landscape")
         XCUIDevice.shared.orientation = .portrait
-        app.terminate()
-        let previousAppearance = XCUIDevice.shared.appearance
-        defer { XCUIDevice.shared.appearance = previousAppearance }
+        stop(app)
         XCUIDevice.shared.appearance = .dark
         XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
-        let dark = XCUIApplication()
-        dark.launchArguments = ["--ui-fixture", "--ui-dark-appearance"]
-        dark.launch()
-        openFrame(dark)
-        XCTAssertEqual(dark.buttons["complete-frame"].value as? String, "dark")
+        app.launchArguments = ["--ui-fixture", "--ui-dark-appearance"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        openFrame(app)
+        XCTAssertEqual(app.buttons["complete-frame"].value as? String, "dark")
         capture("08-dark")
     }
     func testSingleTapCompletionWithoutKeyboard() throws {
@@ -160,9 +174,7 @@ final class FrameLabelerUITests: XCTestCase {
     }
 
     func testCompletionSaveFailureKeepsInput() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["--ui-fixture", "--ui-save-failure"]
-        app.launch()
+        let app = launch(extraArguments: ["--ui-save-failure"])
         openFrame(app)
         let match = revealMatchField(app)
         match.tap()
@@ -296,9 +308,7 @@ final class FrameLabelerUITests: XCTestCase {
         capture("27-sheet-unit-slot-preserved")
     }
     func testLiveActivityDisplaySample() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["--ui-fixture", "--ui-activity-sample"]
-        app.launch()
+        let app = launch(extraArguments: ["--ui-activity-sample"])
         XCTAssertTrue(app.buttons["open-frame-list"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["activity-evidence-status"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["activity-evidence-status"].label.contains("已请求：active"))

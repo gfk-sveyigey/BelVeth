@@ -67,6 +67,8 @@ jobs:
           xcrun simctl list devices available > "$RUNNER_TEMP/ios-evidence/simulators.txt"
           if test -d "$RUNNER_TEMP/FrameLabeler-UI.xcresult"; then
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" --output-path "$RUNNER_TEMP/ios-evidence/screenshots" || true
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" \
+              --format json > "$RUNNER_TEMP/ios-evidence/test-summary.json" || true
           fi
           printf '%s\n' "Commit: $GITHUB_SHA" "Build: 1.1 ($BUILD_NUMBER)" > "$RUNNER_TEMP/ios-evidence/build.txt"
       - uses: actions/upload-artifact@v4
