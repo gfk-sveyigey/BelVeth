@@ -220,7 +220,11 @@ struct FrameEditorView: View {
     }
     private func completionButton(keyboard: Bool = false) -> some View {
         let frameID = store.request?.id
-        return Button {
+        return ToolbarCompletionButton(
+            enabled: store.frame != nil && !store.loading && !store.importing && !store.completing && !submitting,
+            identifier: keyboard ? "complete-frame-keyboard" : "complete-frame",
+            evidenceValue: completionEvidenceValue
+        ) {
             guard !submitting, let frameID else { return }
             submitting = true
             matchFocused = false
@@ -232,14 +236,9 @@ struct FrameEditorView: View {
                 defer { submitting = false }
                 if store.finishFrame(expectedID: frameID) == .finished { dismiss() }
             }
-        } label: {
-            Text("完成").frame(minWidth: 56, minHeight: 44)
         }
-        .disabled(store.frame == nil || store.loading || store.importing || store.completing || submitting)
-        .accessibilityLabel("完成")
-        .accessibilityHint("保存本帧并进入下一帧；最后一帧返回列表")
-        .accessibilityIdentifier(keyboard ? "complete-frame-keyboard" : "complete-frame")
-        .accessibilityValue(completionEvidenceValue)
+        .frame(minWidth: 56, minHeight: 44)
+        .fixedSize()
     }
 
     private var completionEvidenceValue: String {
@@ -280,5 +279,47 @@ struct FrameEditorView: View {
             Button("收起键盘") { matchFocused = false }
             completionButton(keyboard: true)
         }
+    }
+}
+
+// An automatic SwiftUI toolbar Button becomes a 36pt native bar item, ignoring
+// a minimum frame on its Text label. Host a standard UIButton as a custom item
+// so its intrinsic control/hit area (not only the text) remains at least 44pt.
+private struct ToolbarCompletionButton: UIViewRepresentable {
+    let enabled: Bool
+    let identifier: String
+    let evidenceValue: String
+    let action: () -> Void
+
+    final class Control: UIButton {
+        override var intrinsicContentSize: CGSize {
+            let size = super.intrinsicContentSize
+            return CGSize(width: max(56, size.width), height: max(44, size.height))
+        }
+    }
+    final class Coordinator {
+        var action: () -> Void
+        init(action: @escaping () -> Void) { self.action = action }
+    }
+    func makeCoordinator() -> Coordinator { Coordinator(action: action) }
+    func makeUIView(context: Context) -> Control {
+        let button = Control(type: .system)
+        button.setTitle("完成", for: .normal)
+        button.titleLabel?.font = .preferredFont(forTextStyle: .body)
+        button.titleLabel?.adjustsFontForContentSizeCategory = true
+        button.setContentCompressionResistancePriority(.required, for: .vertical)
+        button.addAction(UIAction { [coordinator = context.coordinator] _ in coordinator.action() }, for: .touchUpInside)
+        return button
+    }
+    func updateUIView(_ button: Control, context: Context) {
+        context.coordinator.action = action
+        button.isEnabled = enabled
+        button.accessibilityLabel = "完成"
+        button.accessibilityHint = "保存本帧并进入下一帧；最后一帧返回列表"
+        button.accessibilityIdentifier = identifier
+        button.accessibilityValue = evidenceValue
+    }
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: Control, context: Context) -> CGSize? {
+        uiView.intrinsicContentSize
     }
 }

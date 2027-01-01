@@ -114,9 +114,13 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertFalse(app.keyboards.firstMatch.exists)
         let done = app.buttons["complete-frame"]
         XCTAssertEqual(done.label, "完成")
+        capture("12-complete-text-only")
+        let dimensions = XCTAttachment(string: "Done actual frame: \(done.frame)\n" + app.debugDescription)
+        dimensions.name = "Completion-native-control-frame"
+        dimensions.lifetime = .keepAlways
+        add(dimensions)
         XCTAssertGreaterThanOrEqual(done.frame.width, 44)
         XCTAssertGreaterThanOrEqual(done.frame.height, 44)
-        capture("12-complete-text-only")
         done.tap()
         let preview = app.buttons["fixed-frame-preview"]
         expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
