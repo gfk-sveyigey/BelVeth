@@ -65,8 +65,7 @@ final class FrameLabelerUITests: XCTestCase {
         expectation(for: correct, evaluatedWith: preview)
         waitForExpectations(timeout: 10)
         capture("04-next-frame")
-        app.buttons["保存"].tap()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.buttons["complete-frame"].tap()
         XCTAssertTrue(app.buttons["第 2 帧一键重标"].waitForExistence(timeout: 5))
         app.buttons["第 2 帧一键重标"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
@@ -84,8 +83,7 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertEqual(app.buttons["fixed-frame-preview"].value as? String, "sample-1")
         capture("06-keyboard-fixed-image")
         app.buttons["收起键盘"].tap()
-        app.buttons["保存"].tap()
-        app.buttons["下一帧"].tap()
+        app.buttons["complete-frame"].tap()
         let preview = app.buttons["fixed-frame-preview"]
         expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
         waitForExpectations(timeout: 10)
@@ -104,11 +102,89 @@ final class FrameLabelerUITests: XCTestCase {
         XCUIDevice.shared.appearance = .dark
         XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
         let dark = XCUIApplication()
-        dark.launchArguments = ["--ui-fixture"]
+        dark.launchArguments = ["--ui-fixture", "--ui-dark-appearance"]
         dark.launch()
         openFrame(dark)
+        XCTAssertEqual(dark.buttons["complete-frame"].value as? String, "dark")
         capture("08-dark")
     }
+    func testSingleTapCompletionWithoutKeyboard() throws {
+        let app = launch()
+        openFrame(app)
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        let done = app.buttons["complete-frame"]
+        XCTAssertEqual(done.label, "完成")
+        XCTAssertGreaterThanOrEqual(done.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(done.frame.height, 44)
+        capture("12-complete-text-only")
+        done.tap()
+        let preview = app.buttons["fixed-frame-preview"]
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        capture("13-complete-next-without-keyboard")
+        XCTAssertFalse(app.buttons["第 1 帧一键重标"].exists)
+        app.buttons["complete-frame"].tap()
+        XCTAssertTrue(app.navigationBars["帧列表"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["第 1 帧一键重标"].exists)
+        XCTAssertTrue(app.buttons["第 2 帧一键重标"].exists)
+        capture("14-complete-last-frame-list")
+        app.buttons["第 1 帧一键重标"].tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        XCTAssertEqual(preview.value as? String, "sample-1")
+    }
+
+    func testSingleTapCompletionWithKeyboard() throws {
+        let app = launch()
+        openFrame(app)
+        let match = revealMatchField(app)
+        match.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+        match.typeText("latest-first")
+        capture("15-complete-keyboard-latest-input")
+        // One actual tap, without dismissing the keyboard or retrying the action.
+        app.buttons["complete-frame-keyboard"].tap()
+        let preview = app.buttons["fixed-frame-preview"]
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        capture("16-complete-next-with-keyboard")
+        let second = revealMatchField(app)
+        XCTAssertNotEqual(second.value as? String, "latest-first")
+        second.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+        second.typeText("latest-second")
+        app.buttons["complete-frame-keyboard"].tap()
+        XCTAssertTrue(app.navigationBars["帧列表"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["第 1 帧一键重标"].exists)
+        XCTAssertTrue(app.buttons["第 2 帧一键重标"].exists)
+        app.buttons["第 1 帧一键重标"].tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        XCTAssertEqual(preview.value as? String, "sample-1")
+        XCTAssertEqual(revealMatchField(app).value as? String, "latest-first")
+        capture("17-complete-first-saved-value")
+        app.buttons["下一帧"].tap()
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        XCTAssertEqual(revealMatchField(app).value as? String, "latest-second")
+        capture("18-complete-second-saved-value")
+    }
+
+    func testCompletionSaveFailureKeepsInput() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-fixture", "--ui-save-failure"]
+        app.launch()
+        openFrame(app)
+        let match = revealMatchField(app)
+        match.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
+        match.typeText("keep-on-failure")
+        app.buttons["complete-frame-keyboard"].tap()
+        XCTAssertTrue(app.alerts["操作未完成"].waitForExistence(timeout: 8))
+        capture("19-complete-save-failure")
+        app.alerts.buttons["好"].tap()
+        XCTAssertEqual(app.buttons["fixed-frame-preview"].value as? String, "sample-1")
+        XCTAssertEqual(app.textFields["match-field"].value as? String, "keep-on-failure")
+    }
+
     func testAccessibilityTextSize() throws {
         let app = launch(large: true)
         openFrame(app)

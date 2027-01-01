@@ -5,7 +5,15 @@ import UniformTypeIdentifiers
 @main
 struct FrameLabelerApp: App {
     @UIApplicationDelegateAdaptor(DownloadAppDelegate.self) private var delegate
-    var body: some Scene { WindowGroup { LabelerView() } }
+    var body: some Scene {
+        WindowGroup {
+            #if DEBUG
+            LabelerView().preferredColorScheme(ProcessInfo.processInfo.arguments.contains("--ui-dark-appearance") ? .dark : nil)
+            #else
+            LabelerView()
+            #endif
+        }
+    }
 }
 
 final class DownloadAppDelegate: NSObject, UIApplicationDelegate {
@@ -169,7 +177,7 @@ struct LabelerView: View {
             Section {
                 DisclosureGroup("使用与构建信息") {
                     Text("下载交给系统后台传输。切后台后进度可能稍后更新；返回 App 会对齐状态。系统强退后需重新打开 App 并重试。")
-                    Text("只使用你有权标注的视频。标注保存在本机，导出仅含已保存结果；草稿需在对应帧点保存。")
+                    Text("只使用你有权标注的视频。标注保存在本机，导出仅含已保存结果；草稿需在对应帧点完成或保存本帧。")
                     Text(buildIdentity).monospacedDigit()
                 }
                 .font(.footnote).foregroundStyle(.secondary)
@@ -207,7 +215,14 @@ private struct SourceAcquisitionView: View {
                 Button("换绑本地视频", systemImage: "folder") { attach() }
                 Button("解绑本地视频", systemImage: "link.badge.minus", role: .destructive) { detach() }
             } else if let job = downloads.job(for: clip) {
-                Label(job.phase.title, systemImage: job.phase == .ready ? "checkmark.circle" : "arrow.down.circle")
+                Label(job.phase == .ready && !job.meetsVideoQuality ? "旧缓存待升级" : job.phase.title,
+                      systemImage: job.phase == .ready && job.meetsVideoQuality ? "checkmark.circle" : "arrow.down.circle")
+                if job.phase == .ready, let dimensions = job.verifiedDimensions, job.meetsVideoQuality {
+                    Text("已校验 \(dimensions.description) · 720p 及以上").font(.subheadline).foregroundStyle(.secondary)
+                } else if job.phase == .ready, !job.meetsVideoQuality {
+                    Text("旧视频未通过 720p 尺寸校验，请重新获取。原文件与已有标注保留。")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
                 if job.phase == .downloading {
                     if let fraction = job.fraction { ProgressView(value: fraction) }
                     else { ProgressView().progressViewStyle(.linear) }
@@ -232,7 +247,7 @@ private struct SourceAcquisitionView: View {
                         .frame(minHeight: 44)
                 }
                 Button("绑定本地视频", systemImage: "folder") { attach() }.frame(minHeight: 44)
-                Text("同一视频与分 P 共用一份下载。")
+                Text("获取至少 720p 的独立视频轨；不满足时会说明原因。同一视频与分 P 共用一份下载。")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -268,7 +283,7 @@ struct FrameListView: View {
                                 .accessibilityLabel("第 \(index + 1) 帧\(mark == nil ? "标注" : "一键重标")")
                         }
                     }
-                } footer: { Text("草稿自动保存在本机。点保存后更新标注；重标保留旧记录与帧身份。") }
+                } footer: { Text("草稿自动保存在本机。点完成保存并进入下一帧，最后一帧返回此列表；重标保留旧记录与帧身份。") }
             }
         }
         .navigationTitle("帧列表")

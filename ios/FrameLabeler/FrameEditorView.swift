@@ -4,12 +4,15 @@ import UIKit
 struct FrameEditorView: View {
     @ObservedObject var store: LabelStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @State private var unitPosition: UnitPosition?
     @State private var observationEdit: ObservationEdit?
     @State private var zoom: UIImage?
     @State private var previewTime = ""
     @State private var enteringPreview = false
     @State private var confirmingCandidate = false
+    @State private var submitting = false
+    @FocusState private var matchFocused: Bool
     private var picture: UIImage? { (store.frame ?? store.candidate).map { UIImage(cgImage: $0.image) } }
 
     var body: some View {
@@ -123,7 +126,7 @@ struct FrameEditorView: View {
                     DisclosureGroup("可见信息 · \(labels.observations?.count ?? 0) 条") {
                         SparseObservationFields(observations: labels.observations ?? [], frameID: request.id) { observationEdit = $0 }
                     }
-                    DisclosureGroup("区域、边界与叠加层") { advancedFields(labels) }
+                    DisclosureGroup("区域、边界与叠加层") { advancedFields(labels, frameID: request.id) }
                 }
                 Section {
                     if let status = store.status { Text(status).font(.footnote).foregroundStyle(.secondary) }
@@ -176,11 +179,15 @@ struct FrameEditorView: View {
             }
         }
     }
-    private func advancedFields(_ labels: Labels) -> some View {
+    private func advancedFields(_ labels: Labels, frameID: String) -> some View {
         Group {
             picker("边界", Choices.boundary, labels.boundary) { $0.boundary = $1 }
-            TextField("局号（留空为未知）", text: Binding(get: { store.editingLabels?.match ?? "" }, set: { value in store.update { $0.match = value } }))
-                .textInputAutocapitalization(.never).autocorrectionDisabled().accessibilityIdentifier("match-field")
+            TextField("局号（留空为未知）", text: Binding(get: { store.editingLabels?.match ?? "" }, set: { value in
+                guard store.request?.id == frameID else { return }
+                store.update { $0.match = value }
+            }))
+                .textInputAutocapitalization(.never).autocorrectionDisabled().focused($matchFocused)
+                .accessibilityIdentifier("match-field")
             ForEach(Choices.regions, id: \.0) { key, name in
                 DisclosureGroup(name) {
                     picker("归属", Choices.owner, labels.owners[key] ?? "unknown") { $0.owners[key] = $1 }
@@ -211,9 +218,43 @@ struct FrameEditorView: View {
         }
         .pickerStyle(.menu)
     }
+    private func completionButton(keyboard: Bool = false) -> some View {
+        let frameID = store.request?.id
+        return Button {
+            guard !submitting, let frameID else { return }
+            submitting = true
+            matchFocused = false
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            // End text editing before taking the snapshot. Retain the originating ID
+            // so a late binding/second tap cannot write into the following frame.
+            Task { @MainActor in
+                await Task.yield()
+                defer { submitting = false }
+                if store.finishFrame(expectedID: frameID) == .finished { dismiss() }
+            }
+        } label: {
+            Text("完成").frame(minWidth: 56, minHeight: 44)
+        }
+        .disabled(store.frame == nil || store.loading || store.importing || store.completing || submitting)
+        .accessibilityLabel("完成")
+        .accessibilityHint("保存本帧并进入下一帧；最后一帧返回列表")
+        .accessibilityIdentifier(keyboard ? "complete-frame-keyboard" : "complete-frame")
+        .accessibilityValue(completionEvidenceValue)
+    }
+
+    private var completionEvidenceValue: String {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-fixture") { return colorScheme == .dark ? "dark" : "light" }
+        #endif
+        return ""
+    }
+
     @ToolbarContentBuilder private var editorToolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
+                Button("保存本帧") { _ = store.completeFrame() }
+                    .disabled(store.frame == nil || submitting)
+                    .accessibilityIdentifier("save-frame")
                 Button("一键重标", systemImage: "pencil.circle") { store.beginRelabel() }
                     .disabled(store.frame == nil)
                 Button("清空本帧草稿", systemImage: "eraser") { store.beginRelabel(clear: true) }
@@ -224,25 +265,20 @@ struct FrameEditorView: View {
         ToolbarItem(placement: .bottomBar) {
             Button("上一帧", systemImage: "chevron.left") { if let index = store.workspace?.index { store.openFrame(index - 1) } }
                 .labelStyle(.iconOnly).accessibilityLabel("上一帧")
-                .disabled(store.workspace?.index == 0 || store.importing)
+                .disabled(store.workspace?.index == 0 || store.importing || submitting || store.completing)
         }
         ToolbarSpacer(.flexible, placement: .bottomBar)
-        ToolbarItem(placement: .bottomBar) {
-            Button("保存", systemImage: "checkmark") { _ = store.completeFrame() }
-                .disabled(store.frame == nil).accessibilityIdentifier("save-frame")
-        }
-        ToolbarItem(placement: .bottomBar) {
-            Button("完成") { if store.completeFrame() { dismiss() } }.disabled(store.frame == nil)
-        }
+        ToolbarItem(placement: .bottomBar) { completionButton() }
         ToolbarSpacer(.flexible, placement: .bottomBar)
         ToolbarItem(placement: .bottomBar) {
             Button("下一帧", systemImage: "chevron.right") { if let index = store.workspace?.index { store.openFrame(index + 1) } }
                 .labelStyle(.iconOnly).accessibilityLabel("下一帧")
-                .disabled(store.workspace.map { $0.index + 1 >= $0.task.frames.count } ?? true || store.importing)
+                .disabled((store.workspace.map { $0.index + 1 >= $0.task.frames.count } ?? true) || store.importing || submitting || store.completing)
         }
         ToolbarItemGroup(placement: .keyboard) {
             Spacer()
-            Button("收起键盘") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+            Button("收起键盘") { matchFocused = false }
+            completionButton(keyboard: true)
         }
     }
 }

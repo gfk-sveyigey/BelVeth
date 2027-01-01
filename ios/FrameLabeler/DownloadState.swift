@@ -32,6 +32,13 @@ struct VideoDownload: Codable, Equatable, Identifiable {
     var hasPublished = false
     var issue: String?
     var filename: String?
+    var previousFilenames: [String]?
+    var verifiedDimensions: VideoDimensions?
+    var verifiedQualityPolicy: Int?
+    var candidateQualityPolicy: Int?
+    var meetsVideoQuality: Bool {
+        BilibiliVideoQuality.reusable(dimensions: verifiedDimensions, policy: verifiedQualityPolicy)
+    }
     var updated = Date()
     var fraction: Double? {
         guard let expected, expected > 0 else { return nil }

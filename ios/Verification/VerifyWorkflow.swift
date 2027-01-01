@@ -87,6 +87,24 @@ enum VerifyWorkflow {
         try require(workspace.task.results?[first.id]?.labels == Labels(), "Unknown fields were promoted to true labels.")
         let exported = try JSONDecoder().decode(TaskFile.self, from: workspace.task.json()).validated()
         try require(exported.results?[first.id]?.evidence == evidence && exported.frames == [first, second], "Relabeling changed video/time/pixel identity.")
+
+        // Completion is one replacement transaction; caller persists before publishing it.
+        var sequential = Workspace(task: TaskFile(task_id: "complete", frames: [first, second]))
+        try sequential.editFrame(first, evidence: evidence, cid: clip.cid) { $0.match = "latest-first" }
+        let untouched = sequential
+        let (advanced, outcome) = try sequential.completingFrame(expectedID: first.id, evidence: evidence, cid: clip.cid, advance: true)
+        try require(outcome == .next && advanced.index == 1 && advanced.task.results?[first.id]?.labels?.match == "latest-first" &&
+                    advanced.task.results?[second.id] == nil && advanced.drafts?[first.id] == nil,
+                    "One completion did not save the latest field and advance exactly one frame.")
+        try require(sequential.index == untouched.index && sequential.task == untouched.task && sequential.drafts == untouched.drafts, "Preparing completion mutated state before persistence succeeded.")
+        try require((try? advanced.completingFrame(expectedID: first.id, evidence: evidence, cid: clip.cid, advance: true)) == nil,
+                    "A repeated completion saved the previous frame into its neighbor.")
+        sequential = advanced
+        try sequential.editFrame(second, evidence: secondEvidence, cid: clip.cid) { $0.match = "latest-second" }
+        let (finished, last) = try sequential.completingFrame(expectedID: second.id, evidence: secondEvidence, cid: clip.cid, advance: true)
+        try require(last == .finished && finished.index == 1 && finished.task.results?.count == 2 &&
+                    finished.task.results?[first.id]?.labels?.match == "latest-first" &&
+                    finished.task.results?[second.id]?.labels?.match == "latest-second", "Last-frame completion or frame isolation failed.")
         print("Download recovery, true/unknown progress, cancellation, ActivityKit terminal/duplicate/denial policy, redirect boundary, isolated drafts, safe clear/relabel and rollback verified.")
     }
 }

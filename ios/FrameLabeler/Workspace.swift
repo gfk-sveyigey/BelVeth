@@ -12,6 +12,7 @@ final class LabelStore: ObservableObject {
     @Published private(set) var replacingFrame = false
     @Published private(set) var loading = false
     @Published private(set) var importing = false
+    @Published private(set) var completing = false
     @Published private(set) var online = false
     @Published var issue: String?
     @Published var frameIssue: String?
@@ -87,6 +88,14 @@ final class LabelStore: ObservableObject {
     #endif
 
     private func save(_ changed: WorkspaceLibrary) throws {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-save-failure"),
+           let id = changed.selected,
+           changed.workspaces[id]?.task.results != library.workspaces[id]?.task.results,
+           library.workspaces[id] != nil {
+            throw LabelError("验证保存失败；输入应保留。")
+        }
+        #endif
         try JSONEncoder().encode(changed).write(to: stateURL, options: .atomic)
         library = changed
     }
@@ -301,10 +310,8 @@ final class LabelStore: ObservableObject {
         if let local = workspace.videos[clip.key] { return directory.appending(path: local.filename) }
         let cid = expectedCID(clip, in: workspace)
         if let cached = DownloadManager.shared.file(for: clip, expectedCID: cid) { return cached }
-        if let cid {
-            let legacy = remoteDirectory(workspace.task.task_id).appending(path: "video-\(cid).mp4")
-            if FileManager.default.fileExists(atPath: legacy.path) { return legacy }
-        }
+        // Unverified legacy network files stay on disk but cannot satisfy a new
+        // 720p acquisition. Existing labels remain available for export/restoration.
         return nil
     }
 
@@ -378,7 +385,14 @@ final class LabelStore: ObservableObject {
             try workspace.editFrame(request, evidence: frame.evidence, cid: frame.cid ?? request.source.cid, edit: edit)
             try save(workspace)
             status = "草稿已保存"
-        } catch { issue = "草稿未保存，请检查存储空间后重试。\(error.localizedDescription)" }
+        } catch {
+            // Keep the latest input in memory even when the atomic disk write fails.
+            // Done will retry this draft and must not save an older field value.
+            var retained = library
+            retained.workspaces[workspace.task.task_id] = workspace
+            library = retained
+            issue = "草稿未写入磁盘，输入仍保留。请检查存储空间后重试。\(error.localizedDescription)"
+        }
     }
 
     func beginRelabel(clear: Bool = false) {
@@ -393,14 +407,28 @@ final class LabelStore: ObservableObject {
     }
 
     @discardableResult func completeFrame() -> Bool {
-        guard let frame, let request, var workspace, !importing else { return false }
+        guard let id = request?.id else { return false }
+        return finishFrame(expectedID: id, advance: false) != nil
+    }
+
+    func finishFrame(expectedID: String, advance: Bool = true) -> FrameCompletion? {
+        guard !completing, !importing, !loading, let frame, let request,
+              request.id == expectedID, let workspace else { return nil }
+        completing = true
+        defer { completing = false }
         do {
-            try workspace.commitFrame(request, evidence: frame.evidence, cid: frame.cid ?? request.source.cid)
-            try save(workspace)
+            let (changed, outcome) = try workspace.completingFrame(expectedID: expectedID,
+                evidence: frame.evidence, cid: frame.cid ?? request.source.cid, advance: advance)
+            // Save both the mark and next index together. A failed write changes neither.
+            try save(changed)
             replacingFrame = false
+            if outcome == .next { refresh() }
             status = "已保存标注"
-            return true
-        } catch { issue = "标注未保存，旧记录仍保留。\(error.localizedDescription)"; return false }
+            return outcome
+        } catch {
+            issue = "标注未保存，仍停留在本帧，输入和旧记录保留。\(error.localizedDescription)"
+            return nil
+        }
     }
 
     func restoreDraft(undoClear: Bool = false) {

@@ -59,3 +59,22 @@ extension Workspace {
         drafts?[request.id] = nil
     }
 }
+
+// Return a replacement value: the owner persists mark + position in one atomic write.
+// A stale completion from the previous frame cannot commit onto the next frame.
+enum FrameCompletion: Equatable { case saved, next, finished }
+extension Workspace {
+    func completingFrame(expectedID: String, evidence: Evidence, cid: Int64?, advance: Bool) throws -> (Workspace, FrameCompletion) {
+        guard task.frames.indices.contains(index), task.frames[index].id == expectedID else {
+            throw LabelError("当前帧已变化，未重复保存或跳帧。")
+        }
+        var changed = self
+        try changed.commitFrame(task.frames[index], evidence: evidence, cid: cid)
+        guard advance else { return (changed, .saved) }
+        if index + 1 < task.frames.count {
+            changed.index += 1
+            return (changed, .next)
+        }
+        return (changed, .finished)
+    }
+}

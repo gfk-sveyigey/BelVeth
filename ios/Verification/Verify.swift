@@ -8,6 +8,7 @@ struct Verify {
 
     static func main() async throws {
         try VerifyWorkflow.run()
+        try VerifyVideoQuality.run()
         try await VerifyRedirects.run()
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let decoder = JSONDecoder()

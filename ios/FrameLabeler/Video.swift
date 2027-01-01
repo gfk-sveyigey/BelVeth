@@ -97,24 +97,6 @@ final class Bilibili {
         var pages: [Page]
     }
 
-    private struct PlayInfo: Decodable {
-        struct Dash: Decodable {
-            struct Track: Decodable {
-                var baseUrl: String?
-                var base_url: String?
-                var mimeType: String?
-                var mime_type: String?
-                var codecs: String?
-                var backupUrl: [String]?
-                var backup_url: [String]?
-                var bandwidth: Int?
-                var height: Int?
-            }
-            var video: [Track]?
-        }
-        var dash: Dash?
-    }
-
     private func api<Payload: Decodable>(_ path: String, _ query: [URLQueryItem]) async throws -> Payload {
         var components = URLComponents()
         components.scheme = "https"
@@ -153,29 +135,13 @@ final class Bilibili {
     }
 
     func publishedVideoURLs(bvid: String, cid: Int64) async throws -> [URL] {
-        let play: PlayInfo = try await api("/x/player/playurl", [
+        let play: BilibiliVideoQuality.PlayInfo = try await api("/x/player/playurl", [
             .init(name: "bvid", value: bvid), .init(name: "cid", value: String(cid)),
             .init(name: "qn", value: "80"), .init(name: "fnval", value: "16")
         ])
-        // Only DASH video representations are eligible. The audio and muxed lists are never decoded.
-        let tracks = play.dash?.video?.filter {
-            ($0.mimeType ?? $0.mime_type) == "video/mp4" && $0.codecs?.hasPrefix("avc1") == true
-        }.sorted {
-            ($0.height ?? 0, $0.bandwidth ?? 0) > ($1.height ?? 0, $1.bandwidth ?? 0)
-        } ?? []
-        var seen = Set<URL>()
-        var urls = [URL]()
-        for track in tracks {
-            let primary = track.baseUrl ?? track.base_url ?? ""
-            let backups = track.backupUrl ?? track.backup_url ?? []
-            for address in [primary] + backups {
-                guard let url = URL(string: address), BilibiliHosts.secure(url),
-                      let host = url.host, PublicMediaHost.eligibleName(host),
-                      seen.insert(url).inserted else { continue }
-                urls.append(url)
-            }
-        }
-        return urls
+        // Audio and muxed representations are never eligible. Check the actual
+        // response dimensions even when the platform silently downgrades qn=80.
+        return try BilibiliVideoQuality.candidates(in: play)
     }
 
     func prepareBackground(_ url: URL, bvid: String) async throws -> (URLRequest, Int64?) {
@@ -274,18 +240,11 @@ final class Bilibili {
         try Task.checkCancellation()
         try FileManager.default.moveItem(at: temporary, to: target)
         do {
-            let asset = AVURLAsset(url: target)
-            let video = try await asset.loadTracks(withMediaType: .video)
-            let audio = try await asset.loadTracks(withMediaType: .audio)
-            let playable = try await asset.load(.isPlayable)
-            let protected = try await asset.load(.hasProtectedContent)
-            guard video.count == 1, audio.isEmpty, playable, !protected else {
-                throw LabelError("响应需要是一条可解码的无音频公开视频轨。")
-            }
+            _ = try await RemoteVideoValidation.dimensions(at: target)
         } catch {
             try? FileManager.default.removeItem(at: target)
             try Task.checkCancellation()
-            throw MediaCandidateFailure.retry("\(host)：服务器未返回可解码的无音频公开视频。")
+            throw MediaCandidateFailure.retry("\(host)：\(error.localizedDescription)")
         }
     }
 }
@@ -325,6 +284,7 @@ enum FrameDecoder {
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
         generator.apertureMode = .encodedPixels
+        generator.maximumSize = .zero // Keep original pixels; preview layout alone scales the image.
         func image(within limit: Double) async throws -> (image: CGImage, actualTime: CMTime) {
             let tolerance = CMTime(seconds: limit / 1000, preferredTimescale: 1_000_000)
             generator.requestedTimeToleranceBefore = tolerance
@@ -368,6 +328,7 @@ enum FrameDecoder {
         let width = decoded.image.width
         let height = decoded.image.height
         guard width > 0, height > 0 else { throw LabelError("解码器返回无效像素尺寸。") }
+        if videoOnly { try BilibiliVideoQuality.require(VideoDimensions(width: width, height: height)) }
         guard let bitmap = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                      bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
@@ -384,5 +345,27 @@ enum FrameDecoder {
                                                selection: selection, delta_ms: offset,
                                                tolerance_ms: selection == "nearest" ? (restore?.tolerance_ms ?? automatic) : nil),
                             cid: cid)
+    }
+}
+
+// Validate the completed media before accepting it into the shared download cache.
+enum RemoteVideoValidation {
+    static func dimensions(at url: URL) async throws -> VideoDimensions {
+        let asset = AVURLAsset(url: url)
+        let videos = try await asset.loadTracks(withMediaType: .video)
+        let audio = try await asset.loadTracks(withMediaType: .audio)
+        let playable = try await asset.load(.isPlayable)
+        let protected = try await asset.load(.hasProtectedContent)
+        guard videos.count == 1, let track = videos.first, audio.isEmpty, playable, !protected else {
+            throw LabelError("服务器未返回可解码的无音频独立视频。")
+        }
+        let size = try await track.load(.naturalSize)
+        guard size.width.isFinite, size.height.isFinite,
+              size.width > 0, size.height > 0, size.width < 100_000, size.height < 100_000 else {
+            throw LabelError("下载视频缺少有效尺寸，无法确认 720p。" + BilibiliVideoQuality.nextStep)
+        }
+        let dimensions = VideoDimensions(width: Int(size.width.rounded()), height: Int(size.height.rounded()))
+        try BilibiliVideoQuality.require(dimensions)
+        return dimensions
     }
 }
