@@ -117,18 +117,26 @@ final class FrameLabelerUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["open-frame-list"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["activity-evidence-status"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["activity-evidence-status"].label.contains("已请求：active"))
         capture("10-activitykit-request-result")
         XCUIDevice.shared.press(.home)
-        Thread.sleep(forTimeInterval: 5)
-        capture("10-activitykit-display-sample-home")
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        // Activity.request being active doesn't mean WidgetKit has rendered its
+        // separate system view yet. Wait for actual compact content before expanding.
+        let compactProgress = springboard.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "25%")).firstMatch
+        XCTAssertTrue(compactProgress.waitForExistence(timeout: 30), "系统紧凑活动应实际显示样例进度")
+        capture("10-activitykit-display-sample-home")
         springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).press(forDuration: 1.2)
+        let expandedContent = springboard.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "展示样例")).firstMatch
+        XCTAssertTrue(expandedContent.waitForExistence(timeout: 30), "系统展开活动应实际呈现标题和进度")
         capture("11-activitykit-display-sample-expanded")
         let hierarchy = XCTAttachment(string: springboard.debugDescription)
         hierarchy.name = "ActivityKit-system-accessibility"
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
-        XCTAssertTrue(springboard.debugDescription.contains("展示样例"), "系统活动应实际呈现，不能只依据请求结果判定成功")
+        XCTAssertTrue(expandedContent.isHittable, "系统活动应实际呈现，不能只依据请求结果判定成功")
         // The explicit display sample expires after 60 seconds and is excluded from release builds.
         app.activate()
     }
