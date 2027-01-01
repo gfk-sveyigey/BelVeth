@@ -1,0 +1,609 @@
+[
+  {
+    "part": 1,
+    "pts_ms": 410000,
+    "file": "bv720-1-410.png",
+    "labels": {
+      "gold": 0,
+      "level": 2,
+      "xp": [
+        0,
+        2
+      ],
+      "shop_costs": [
+        null,
+        1,
+        null,
+        1,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 440000,
+    "file": "bv720-1-440.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 0,
+      "level": 3,
+      "xp": [
+        0,
+        6
+      ],
+      "hp": 100,
+      "health_y": 296,
+      "shop_costs": [
+        1,
+        null,
+        1,
+        2,
+        1
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 449000,
+    "file": "bv720-1-449.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 0,
+      "level": 3,
+      "xp": [
+        0,
+        6
+      ],
+      "hp": 100,
+      "health_y": 296,
+      "shop_costs": [
+        1,
+        null,
+        1,
+        2,
+        1
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 500000,
+    "file": "bv720-1-500.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 3,
+      "level": 4,
+      "xp": [
+        0,
+        10
+      ],
+      "hp": 103,
+      "health_y": 188,
+      "shop_costs": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 527000,
+    "file": "bv720-1-527.png",
+    "labels": {
+      "gold": 0,
+      "level": 4,
+      "xp": [
+        0,
+        10
+      ],
+      "hp": 103,
+      "health_y": 188,
+      "choice": "closed",
+      "hud": "open",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 650000,
+    "file": "bv720-1-650.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 11,
+      "level": 4,
+      "xp": [
+        4,
+        10
+      ],
+      "hp": 91,
+      "health_y": 458,
+      "shop_costs": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 700000,
+    "file": "bv720-1-700.png",
+    "labels": {
+      "gold": 12,
+      "level": 4,
+      "xp": [
+        4,
+        10
+      ],
+      "hp": 85,
+      "health_y": 458,
+      "shop_costs": [
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 900000,
+    "file": "bv720-1-900.png",
+    "labels": {
+      "gold": 28,
+      "level": 5,
+      "xp": [
+        0,
+        20
+      ],
+      "hp": 85,
+      "health_y": 296,
+      "shop_costs": [
+        3,
+        1,
+        1,
+        null,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 1100000,
+    "file": "bv720-1-1100.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 57,
+      "level": 6,
+      "xp": [
+        8,
+        36
+      ],
+      "hp": 69,
+      "health_y": 350,
+      "shop_costs": [
+        2,
+        3,
+        null,
+        2,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 1380000,
+    "file": "bv720-1-1380.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 5,
+      "level": 8,
+      "xp": [
+        0,
+        68
+      ],
+      "hp": 49,
+      "health_y": 350,
+      "choice": "closed",
+      "hud": "open",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 1450000,
+    "file": "bv720-1-1450.png",
+    "labels": {
+      "gold": 17,
+      "level": 8,
+      "xp": [
+        4,
+        68
+      ],
+      "hp": 49,
+      "health_y": 350,
+      "shop_costs": [
+        2,
+        3,
+        1,
+        4,
+        3
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 1600000,
+    "file": "bv720-1-1600.png",
+    "labels": {
+      "hp": 49,
+      "health_y": 242,
+      "choice": "carousel",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 1780000,
+    "file": "bv720-1-1780.png",
+    "labels": {
+      "gold": 43,
+      "level": 8,
+      "xp": [
+        20,
+        68
+      ],
+      "hp": 49,
+      "health_y": 242,
+      "shop_costs": [
+        4,
+        4,
+        1,
+        3,
+        4
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 1,
+    "pts_ms": 2200000,
+    "file": "bv720-1-2200.png",
+    "labels": {
+      "hp": 0,
+      "health_y": 350,
+      "choice": "closed",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 4,
+    "pts_ms": 2608000,
+    "file": "bv720-4-2608.png",
+    "labels": {
+      "phase": "combat",
+      "gold": 48,
+      "level": 7,
+      "xp": [
+        6,
+        60
+      ],
+      "hp": 50,
+      "health_y": 132,
+      "shop_costs": [
+        3,
+        1,
+        2,
+        null,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 4,
+    "pts_ms": 2620000,
+    "file": "bv720-4-2620.png",
+    "labels": {
+      "hp": 50,
+      "health_y": 242,
+      "choice": "carousel",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 2590000,
+    "file": "bv720-5-2590.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 2,
+      "level": 3,
+      "xp": [
+        0,
+        6
+      ],
+      "hp": 100,
+      "health_y": 242,
+      "shop_costs": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 2820000,
+    "file": "bv720-5-2820.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 15,
+      "level": 4,
+      "xp": [
+        0,
+        10
+      ],
+      "hp": 95,
+      "health_y": 350,
+      "shop_costs": [
+        null,
+        1,
+        1,
+        null,
+        2
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 2900000,
+    "file": "bv720-5-2900.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 18,
+      "level": 4,
+      "xp": [
+        2,
+        10
+      ],
+      "hp": 95,
+      "health_y": 242,
+      "shop_costs": [
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 3040000,
+    "file": "bv720-5-3040.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 38,
+      "level": 4,
+      "xp": [
+        6,
+        10
+      ],
+      "shop_costs": [
+        2,
+        3,
+        1,
+        1,
+        2
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 3595000,
+    "file": "bv720-5-3595.png",
+    "labels": {
+      "phase": "combat",
+      "gold": 71,
+      "level": 7,
+      "xp": [
+        6,
+        60
+      ],
+      "hp": 60,
+      "health_y": 296,
+      "shop_costs": [
+        2,
+        3,
+        null,
+        1,
+        null
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 6,
+    "pts_ms": 310000,
+    "file": "bv720-6-310.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 6,
+      "level": 8,
+      "xp": [
+        6,
+        68
+      ],
+      "hp": 24,
+      "health_y": 458,
+      "shop_costs": [
+        4,
+        4,
+        2,
+        3,
+        4
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 6,
+    "pts_ms": 400000,
+    "file": "bv720-6-400.png",
+    "labels": {
+      "phase": "planning",
+      "gold": 6,
+      "level": 8,
+      "xp": [
+        8,
+        68
+      ],
+      "hp": 13,
+      "health_y": 512,
+      "shop_costs": [
+        3,
+        4,
+        4,
+        2,
+        5
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open",
+      "xp_price": 4
+    }
+  },
+  {
+    "part": 6,
+    "pts_ms": 440000,
+    "file": "bv720-6-440.png",
+    "labels": {
+      "hp": 13,
+      "health_y": 512,
+      "choice": "component_anvil",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 6,
+    "pts_ms": 465000,
+    "file": "bv720-6-465.png",
+    "labels": {
+      "phase": "combat",
+      "gold": 2,
+      "level": 8,
+      "xp": [
+        10,
+        68
+      ],
+      "hp": 13,
+      "health_y": 512,
+      "shop_costs": [
+        null,
+        3,
+        null,
+        3,
+        3
+      ],
+      "choice": "closed",
+      "hud": "open",
+      "shop": "open"
+    }
+  },
+  {
+    "part": 6,
+    "pts_ms": 505000,
+    "file": "bv720-6-505.png",
+    "labels": {
+      "hp": 0,
+      "health_y": 512,
+      "choice": "closed",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  },
+  {
+    "part": 5,
+    "pts_ms": 373000,
+    "file": "bv720-5-373.png",
+    "labels": {
+      "hp": 100,
+      "health_y": 188,
+      "choice": "augment",
+      "hud": "closed",
+      "shop": "closed"
+    }
+  }
+]

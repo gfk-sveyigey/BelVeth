@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def export(source, part, origin_ms, start_ms, end_ms, width, bvid=None):
-    manifest = json.loads((ROOT / 'data/identity/v1.json').read_text())
+    manifest = json.loads((ROOT / 'data/identity/v1.json').read_text(encoding="utf-8"))
     rows = [r for r in manifest['samples'] if r['part'] == part and
             manifest['matches'][r.get('match_key', str(part))].get('bvid', manifest['bvid']) == (bvid or manifest['bvid']) and
             r['frame_size'][0] == width and start_ms <= r['pts_ms'] <= end_ms]

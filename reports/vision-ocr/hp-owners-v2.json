@@ -1,0 +1,41 @@
+[
+  {
+    "id": "qitu-scout",
+    "file": "p1-1555676.png",
+    "source": "fresh",
+    "view": "scout",
+    "truth": 22,
+    "board_owner": "other",
+    "owner_context": {
+      "rgb_sha256": "8f52000c743b69d65b47a933e385dc6edb829d19b838d2be1177e55b3feecb8c",
+      "highlighted_row_y": 512,
+      "highlighted_player": "弃徒x"
+    }
+  },
+  {
+    "id": "qitu-post-elimination",
+    "file": "p1-2166030.png",
+    "source": "fresh",
+    "view": "post_elimination",
+    "truth": null,
+    "board_owner": "other",
+    "owner_context": {
+      "rgb_sha256": "db0459418f6af8e31d6ad07a20136e0c581e1965852dff4cb57345029e649bb7",
+      "highlighted_row_y": 456,
+      "highlighted_player": "弃徒x"
+    }
+  },
+  {
+    "id": "p9-scout",
+    "file": "burst720-9-850-2.png",
+    "source": "replay",
+    "view": "scout",
+    "truth": 35,
+    "board_owner": "other",
+    "owner_context": {
+      "rgb_sha256": "3dd5f7145035f81ecffa9c2b0c4658818b5f419aef7a355a4a4f86e9a2e74c50",
+      "highlighted_row_y": 350,
+      "highlighted_player": "P9 本机玩家"
+    }
+  }
+]

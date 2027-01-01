@@ -1,0 +1,3715 @@
+{
+  "version": 4,
+  "frames": [
+    {
+      "id": "shenchao-p1-440000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "file": "shenchao-p1-bv720-1-440.png",
+      "cache_key": "bv720-1-440.png",
+      "sha256": "84e63734bab140834b566e5d30f3e1349ea1d0a5d585d59a919c46990b5ea56c",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 440000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          235,
+          119,
+          983,
+          470
+        ],
+        "units": [
+          {
+            "side": "pve",
+            "xyxy": [
+              484,
+              150,
+              519,
+              185
+            ],
+            "foot_xy": [
+              501,
+              180
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              693,
+              148,
+              732,
+              185
+            ],
+            "foot_xy": [
+              712,
+              180
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              508,
+              187,
+              555,
+              228
+            ],
+            "foot_xy": [
+              537,
+              219
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              652,
+              187,
+              700,
+              226
+            ],
+            "foot_xy": [
+              682,
+              218
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              657,
+              245,
+              719,
+              302
+            ],
+            "foot_xy": [
+              680,
+              295
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              747,
+              249,
+              776,
+              304
+            ],
+            "foot_xy": [
+              761,
+              291
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              865,
+              402,
+              918,
+              457
+            ],
+            "foot_xy": [
+              903,
+              447
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              342,
+              481,
+              381,
+              536
+            ],
+            "foot_xy": [
+              361,
+              528
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              428,
+              480,
+              465,
+              537
+            ],
+            "foot_xy": [
+              449,
+              531
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              503,
+              481,
+              532,
+              546
+            ],
+            "foot_xy": [
+              512,
+              540
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p1-449000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "file": "shenchao-p1-bv720-1-449.png",
+      "cache_key": "bv720-1-449.png",
+      "sha256": "3412d58566e1c47716308bdefde346d00bc13b8730f9fb365d673eb8231e2117",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 449000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          235,
+          119,
+          983,
+          470
+        ],
+        "units": [
+          {
+            "side": "pve",
+            "xyxy": [
+              484,
+              150,
+              519,
+              185
+            ],
+            "foot_xy": [
+              501,
+              180
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              693,
+              148,
+              732,
+              185
+            ],
+            "foot_xy": [
+              712,
+              180
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              508,
+              187,
+              555,
+              228
+            ],
+            "foot_xy": [
+              537,
+              219
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              652,
+              187,
+              700,
+              226
+            ],
+            "foot_xy": [
+              682,
+              218
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              658,
+              245,
+              719,
+              302
+            ],
+            "foot_xy": [
+              680,
+              295
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              780,
+              408,
+              827,
+              455
+            ],
+            "foot_xy": [
+              812,
+              446
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              883,
+              404,
+              921,
+              457
+            ],
+            "foot_xy": [
+              905,
+              447
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              342,
+              484,
+              381,
+              539
+            ],
+            "foot_xy": [
+              362,
+              531
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              425,
+              483,
+              454,
+              535
+            ],
+            "foot_xy": [
+              443,
+              530
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              503,
+              481,
+              533,
+              546
+            ],
+            "foot_xy": [
+              513,
+              540
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p6-400000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P6-observed-game",
+      "file": "shenchao-p6-bv720-6-400.png",
+      "cache_key": "bv720-6-400.png",
+      "sha256": "195bfd6ba4120caead48c101c782c3d3b5ec185ad3969742fad84ef2a025efb2",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 400000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "complete": false,
+        "roi_xyxy": [
+          220,
+          95,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "xyxy": [
+              589,
+              98,
+              629,
+              139
+            ],
+            "foot_xy": [
+              609,
+              134
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              490,
+              137,
+              517,
+              179
+            ],
+            "foot_xy": [
+              499,
+              173
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              449,
+              180,
+              477,
+              221
+            ],
+            "foot_xy": [
+              461,
+              211
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              700,
+              139,
+              726,
+              180
+            ],
+            "foot_xy": [
+              714,
+              173
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              738,
+              179,
+              764,
+              221
+            ],
+            "foot_xy": [
+              752,
+              213
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              574,
+              244,
+              634,
+              316
+            ],
+            "foot_xy": [
+              607,
+              304
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              646,
+              249,
+              698,
+              315
+            ],
+            "foot_xy": [
+              680,
+              305
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              737,
+              241,
+              793,
+              318
+            ],
+            "foot_xy": [
+              766,
+              304
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              808,
+              239,
+              860,
+              312
+            ],
+            "foot_xy": [
+              833,
+              301
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              614,
+              393,
+              674,
+              445
+            ],
+            "foot_xy": [
+              639,
+              438
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              456,
+              218,
+              557,
+              331
+            ],
+            "note": "己方棋子与小小英雄重叠"
+          },
+          {
+            "xyxy": [
+              762,
+              380,
+              952,
+              480
+            ],
+            "note": "下缘棋子贴近备战席及特效，未补框"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "empty"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "occupied"
+          },
+          {
+            "slot": 9,
+            "state": "occupied"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              254,
+              472,
+              293,
+              531
+            ],
+            "foot_xy": [
+              284,
+              524
+            ],
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              716,
+              475,
+              775,
+              545
+            ],
+            "foot_xy": [
+              761,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 7
+          },
+          {
+            "xyxy": [
+              798,
+              477,
+              860,
+              536
+            ],
+            "foot_xy": [
+              833,
+              529
+            ],
+            "identity_status": "unknown",
+            "slot": 8
+          },
+          {
+            "xyxy": [
+              875,
+              466,
+              945,
+              534
+            ],
+            "foot_xy": [
+              914,
+              519
+            ],
+            "identity_status": "unknown",
+            "slot": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-342697",
+      "split": "holdout",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-342697.png",
+      "cache_key": "bv-fresh/frames/p1-342697.png",
+      "sha256": "ad26e1141ceff83e65701a3ed28b0b3d3ee56ca7968708b0f1095dae181387d9",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": 342697,
+      "seek_ms": null,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          324,
+          115,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "side": "pve",
+            "xyxy": [
+              484,
+              148,
+              522,
+              185
+            ],
+            "foot_xy": [
+              500,
+              182
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              506,
+              189,
+              557,
+              230
+            ],
+            "foot_xy": [
+              540,
+              224
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              648,
+              188,
+              700,
+              230
+            ],
+            "foot_xy": [
+              685,
+              224
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              359,
+              409,
+              400,
+              470
+            ],
+            "foot_xy": [
+              381,
+              458
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              451,
+              401,
+              517,
+              468
+            ],
+            "foot_xy": [
+              464,
+              456
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "unknown"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "unknown"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              260,
+              471,
+              308,
+              544
+            ],
+            "foot_xy": [
+              284,
+              532
+            ],
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              331,
+              462,
+              406,
+              545
+            ],
+            "foot_xy": [
+              358,
+              534
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-931608",
+      "split": "holdout",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-931608.png",
+      "cache_key": "bv-fresh/frames/p1-931608.png",
+      "sha256": "9fc94503186e50aac97ec200f59054b1af6d1507b8491b7f1e5ccddcd621c820",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": 931608,
+      "seek_ms": null,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          324,
+          115,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "side": "own",
+            "xyxy": [
+              496,
+              242,
+              546,
+              311
+            ],
+            "foot_xy": [
+              524,
+              300
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              786,
+              285,
+              830,
+              355
+            ],
+            "foot_xy": [
+              808,
+              343
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              699,
+              366,
+              748,
+              457
+            ],
+            "foot_xy": [
+              728,
+              449
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              869,
+              391,
+              924,
+              454
+            ],
+            "foot_xy": [
+              905,
+              447
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              588,
+              218,
+              708,
+              340
+            ],
+            "note": "小小英雄遮住中央棋子；不补全隐藏轮廓和落脚点"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "empty"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "occupied"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "occupied"
+          },
+          {
+            "slot": 9,
+            "state": "occupied"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              343,
+              476,
+              385,
+              536
+            ],
+            "foot_xy": [
+              367,
+              529
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              413,
+              474,
+              488,
+              544
+            ],
+            "foot_xy": [
+              443,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              495,
+              486,
+              532,
+              546
+            ],
+            "foot_xy": [
+              516,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          },
+          {
+            "xyxy": [
+              566,
+              477,
+              623,
+              545
+            ],
+            "foot_xy": [
+              596,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 5
+          },
+          {
+            "xyxy": [
+              648,
+              487,
+              695,
+              545
+            ],
+            "foot_xy": [
+              671,
+              537
+            ],
+            "identity_status": "unknown",
+            "slot": 6
+          },
+          {
+            "xyxy": [
+              724,
+              486,
+              777,
+              545
+            ],
+            "foot_xy": [
+              751,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 7
+          },
+          {
+            "xyxy": [
+              810,
+              471,
+              860,
+              539
+            ],
+            "foot_xy": [
+              830,
+              530
+            ],
+            "identity_status": "unknown",
+            "slot": 8
+          },
+          {
+            "xyxy": [
+              891,
+              474,
+              964,
+              547
+            ],
+            "foot_xy": [
+              912,
+              536
+            ],
+            "identity_status": "unknown",
+            "slot": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p5-250000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P5-early-observed-game",
+      "file": "shenchao-p5-bv720-5-250.png",
+      "cache_key": "bv720-5-250.png",
+      "sha256": "e07d507abce9bcbe1fe1d20b4595b7c64819b73876dd181da3fe4ca0b1957952",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 250000,
+      "phase": "pve_combat",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              359,
+              411,
+              399,
+              462
+            ],
+            "foot_xy": [
+              372,
+              452
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              311,
+              337,
+              482,
+              422
+            ],
+            "note": "野怪、特效和小小英雄互遮，未判足点"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "empty"
+          },
+          {
+            "slot": 2,
+            "state": "empty"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [],
+        "ignore": []
+      }
+    },
+    {
+      "id": "shenchao-p5-312000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P5-early-observed-game",
+      "file": "shenchao-p5-bv720-5-312.png",
+      "cache_key": "bv720-5-312.png",
+      "sha256": "704eb3758755194e2570f8e5d0a04446fce36f131ad175f7128ba82aa92b7307",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 312000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              485,
+              149,
+              524,
+              188
+            ],
+            "foot_xy": [
+              499,
+              179
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              694,
+              145,
+              730,
+              184
+            ],
+            "foot_xy": [
+              714,
+              177
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              512,
+              187,
+              558,
+              229
+            ],
+            "foot_xy": [
+              534,
+              218
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              649,
+              186,
+              699,
+              227
+            ],
+            "foot_xy": [
+              677,
+              218
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              513,
+              249,
+              540,
+              296
+            ],
+            "foot_xy": [
+              524,
+              289
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              585,
+              253,
+              627,
+              300
+            ],
+            "foot_xy": [
+              609,
+              292
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              351,
+              399,
+              413,
+              455
+            ],
+            "foot_xy": [
+              382,
+              446
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "unknown"
+          },
+          {
+            "slot": 9,
+            "state": "occupied"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              264,
+              470,
+              300,
+              531
+            ],
+            "foot_xy": [
+              283,
+              522
+            ],
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              347,
+              481,
+              385,
+              535
+            ],
+            "foot_xy": [
+              360,
+              529
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              421,
+              477,
+              489,
+              541
+            ],
+            "foot_xy": [
+              445,
+              533
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              496,
+              477,
+              537,
+              533
+            ],
+            "foot_xy": [
+              523,
+              524
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          },
+          {
+            "xyxy": [
+              567,
+              473,
+              637,
+              538
+            ],
+            "foot_xy": [
+              586,
+              529
+            ],
+            "identity_status": "unknown",
+            "slot": 5
+          },
+          {
+            "xyxy": [
+              875,
+              473,
+              935,
+              537
+            ],
+            "foot_xy": [
+              910,
+              529
+            ],
+            "identity_status": "unknown",
+            "slot": 9
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              794,
+              470,
+              853,
+              541
+            ],
+            "note": "第八格半透明目标，足点不可确认"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p5-2590000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P6-observed-game",
+      "file": "shenchao-p5-bv720-5-2590.png",
+      "cache_key": "bv720-5-2590.png",
+      "sha256": "fcb3c6018ab72454fe85b804d74a6aa728ff345e4d916677cfcc398913010fea",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 2590000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              484,
+              147,
+              522,
+              184
+            ],
+            "foot_xy": [
+              501,
+              176
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              693,
+              143,
+              732,
+              181
+            ],
+            "foot_xy": [
+              713,
+              174
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              508,
+              182,
+              556,
+              225
+            ],
+            "foot_xy": [
+              536,
+              217
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              649,
+              183,
+              701,
+              227
+            ],
+            "foot_xy": [
+              678,
+              216
+            ],
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              341,
+              243,
+              377,
+              295
+            ],
+            "foot_xy": [
+              365,
+              286
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              420,
+              247,
+              472,
+              307
+            ],
+            "foot_xy": [
+              447,
+              296
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              253,
+              486,
+              304,
+              535
+            ],
+            "foot_xy": [
+              277,
+              523
+            ],
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              335,
+              480,
+              385,
+              548
+            ],
+            "foot_xy": [
+              359,
+              535
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              411,
+              479,
+              459,
+              538
+            ],
+            "foot_xy": [
+              437,
+              526
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              491,
+              472,
+              541,
+              541
+            ],
+            "foot_xy": [
+              518,
+              532
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          },
+          {
+            "xyxy": [
+              570,
+              477,
+              615,
+              537
+            ],
+            "foot_xy": [
+              595,
+              526
+            ],
+            "identity_status": "unknown",
+            "slot": 5
+          }
+        ],
+        "ignore": []
+      }
+    },
+    {
+      "id": "shenchao-p6-440000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P6-observed-game",
+      "file": "shenchao-p6-bv720-6-440.png",
+      "cache_key": "bv720-6-440.png",
+      "sha256": "faf84306dfb37d57b2197db29c9b39137cc948531b48c6dd67a4da0e05038c71",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 440000,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              504,
+              235,
+              539,
+              302
+            ],
+            "foot_xy": [
+              528,
+              294
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              577,
+              242,
+              637,
+              308
+            ],
+            "foot_xy": [
+              604,
+              299
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              647,
+              249,
+              702,
+              312
+            ],
+            "foot_xy": [
+              683,
+              302
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              738,
+              242,
+              795,
+              316
+            ],
+            "foot_xy": [
+              764,
+              305
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              808,
+              237,
+              862,
+              307
+            ],
+            "foot_xy": [
+              834,
+              299
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              614,
+              392,
+              674,
+              448
+            ],
+            "foot_xy": [
+              641,
+              439
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              781,
+              402,
+              844,
+              468
+            ],
+            "foot_xy": [
+              816,
+              459
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              866,
+              391,
+              948,
+              468
+            ],
+            "foot_xy": [
+              908,
+              458
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "empty"
+          },
+          {
+            "slot": 2,
+            "state": "empty"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "occupied"
+          },
+          {
+            "slot": 9,
+            "state": "occupied"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              708,
+              476,
+              775,
+              551
+            ],
+            "foot_xy": [
+              763,
+              540
+            ],
+            "identity_status": "unknown",
+            "slot": 7
+          },
+          {
+            "xyxy": [
+              800,
+              479,
+              862,
+              542
+            ],
+            "foot_xy": [
+              829,
+              533
+            ],
+            "identity_status": "unknown",
+            "slot": 8
+          },
+          {
+            "xyxy": [
+              880,
+              457,
+              948,
+              535
+            ],
+            "foot_xy": [
+              912,
+              520
+            ],
+            "identity_status": "unknown",
+            "slot": 9
+          }
+        ],
+        "ignore": []
+      },
+      "overlays": [
+        "item_choice"
+      ]
+    },
+    {
+      "id": "shenchao-p7-350000",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P7-observed-game",
+      "file": "shenchao-p7-bv720-7-350.png",
+      "cache_key": "bv720-7-350.png",
+      "sha256": "2af2df0545895cea86b85d8a784959acf8455b9905c8ca784814d55997f356b0",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 350000,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              660,
+              248,
+              708,
+              317
+            ],
+            "foot_xy": [
+              681,
+              307
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              735,
+              248,
+              778,
+              318
+            ],
+            "foot_xy": [
+              759,
+              308
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              763,
+              293,
+              843,
+              351
+            ],
+            "foot_xy": [
+              800,
+              341
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              881,
+              397,
+              932,
+              456
+            ],
+            "foot_xy": [
+              909,
+              447
+            ],
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "occupied"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              240,
+              482,
+              314,
+              543
+            ],
+            "foot_xy": [
+              267,
+              534
+            ],
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              329,
+              483,
+              386,
+              531
+            ],
+            "foot_xy": [
+              353,
+              521
+            ],
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              410,
+              483,
+              462,
+              531
+            ],
+            "foot_xy": [
+              434,
+              521
+            ],
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              486,
+              472,
+              556,
+              540
+            ],
+            "foot_xy": [
+              509,
+              532
+            ],
+            "identity_status": "unknown",
+            "slot": 4
+          },
+          {
+            "xyxy": [
+              535,
+              451,
+              632,
+              530
+            ],
+            "foot_xy": [
+              598,
+              519
+            ],
+            "identity_status": "unknown",
+            "slot": 5
+          },
+          {
+            "xyxy": [
+              721,
+              490,
+              776,
+              540
+            ],
+            "foot_xy": [
+              751,
+              530
+            ],
+            "identity_status": "unknown",
+            "slot": 7
+          }
+        ],
+        "ignore": []
+      }
+    },
+    {
+      "id": "shenchao-p1-1588250",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "file": "shenchao-p1-yolo-v3-panel-1588250.png",
+      "cache_key": "yolo-v3-panel-1588250.png",
+      "sha256": "dc4dc891107ec11482516d827d915dd2844b093ba3803e3d82cf6e5c1d07464b",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 1588250,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          240,
+          75,
+          970,
+          470
+        ],
+        "units": [
+          {
+            "xyxy": [
+              453,
+              406,
+              489,
+              464
+            ],
+            "foot_xy": [
+              466,
+              459
+            ],
+            "identity_status": "known",
+            "side": "own",
+            "grid_status": "not_annotated",
+            "champion_id": "DA_TwistedFate19",
+            "identity_evidence": {
+              "kind": "panel_selection",
+              "shown_name": "崔斯特",
+              "panel_xyxy": [
+                1114,
+                123,
+                1280,
+                253
+              ],
+              "selection_xyxy": [
+                446,
+                423,
+                498,
+                472
+              ],
+              "note": "右侧详情显示崔斯特，棋盘后排红衣目标脚下有唯一青色选中圈"
+            }
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              290,
+              175,
+              963,
+              480
+            ],
+            "note": "实名专项帧只标记面板可绑定的单个目标，其余棋子不参与全区评分"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "unknown"
+          },
+          {
+            "slot": 3,
+            "state": "unknown"
+          },
+          {
+            "slot": 4,
+            "state": "unknown"
+          },
+          {
+            "slot": 5,
+            "state": "unknown"
+          },
+          {
+            "slot": 6,
+            "state": "unknown"
+          },
+          {
+            "slot": 7,
+            "state": "unknown"
+          },
+          {
+            "slot": 8,
+            "state": "unknown"
+          },
+          {
+            "slot": 9,
+            "state": "unknown"
+          }
+        ],
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              240,
+              455,
+              982,
+              572
+            ],
+            "note": "实名专项帧未逐格复核"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p2-1460000",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P2-observed-game-C",
+      "file": "shenchao-p2-unit-v4-p2-1460.png",
+      "cache_key": "unit-v4-p2-1460.png",
+      "sha256": "1417079595b4816454571b9f3f0bb78811ab3e228097fccfc05de5c6f89a3926",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 1460000,
+      "phase": "pve_prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "self",
+        "units": [
+          {
+            "xyxy": [
+              485,
+              148,
+              521,
+              187
+            ],
+            "foot_xy": [
+              499,
+              179
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              696,
+              146,
+              733,
+              185
+            ],
+            "foot_xy": [
+              714,
+              179
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              511,
+              182,
+              556,
+              223
+            ],
+            "foot_xy": [
+              536,
+              217
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              651,
+              183,
+              699,
+              223
+            ],
+            "foot_xy": [
+              680,
+              215
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              663,
+              237,
+              700,
+              290
+            ],
+            "foot_xy": [
+              686,
+              283
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              781,
+              400,
+              822,
+              456
+            ],
+            "foot_xy": [
+              812,
+              447
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              872,
+              400,
+              915,
+              455
+            ],
+            "foot_xy": [
+              901,
+              446
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "empty"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "occupied"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              264,
+              474,
+              332,
+              548
+            ],
+            "foot_xy": [
+              280,
+              539
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              578,
+              474,
+              614,
+              542
+            ],
+            "foot_xy": [
+              599,
+              531
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 5
+          },
+          {
+            "xyxy": [
+              656,
+              473,
+              723,
+              543
+            ],
+            "foot_xy": [
+              675,
+              534
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 6
+          },
+          {
+            "xyxy": [
+              738,
+              480,
+              776,
+              544
+            ],
+            "foot_xy": [
+              757,
+              535
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 7
+          }
+        ],
+        "ignore": []
+      }
+    },
+    {
+      "id": "shenchao-p2-1398250",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P2-observed-game-C",
+      "file": "shenchao-p2-unit-v4-p2-1398.250.png",
+      "cache_key": "unit-v4-p2-1398.250.png",
+      "sha256": "ddf376336376bc5de656ccf2a3e4b84104c2f07cd4ca7086cc3f6aeab5ec7bc3",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 1398250,
+      "phase": "pve_combat",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "self",
+        "units": [
+          {
+            "xyxy": [
+              589,
+              189,
+              628,
+              222
+            ],
+            "foot_xy": [
+              608,
+              214
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "pve",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              634,
+              208,
+              676,
+              273
+            ],
+            "foot_xy": [
+              656,
+              264
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              344,
+              477,
+              403,
+              548
+            ],
+            "foot_xy": [
+              357,
+              541
+            ],
+            "visibility": "clear",
+            "identity_status": "known",
+            "slot": 2,
+            "champion_id": "DA_Kayn19",
+            "identity_evidence": {
+              "kind": "panel_selection",
+              "shown_name": "凯隐",
+              "panel_xyxy": [
+                1113,
+                121,
+                1280,
+                266
+              ],
+              "selection_xyxy": [
+                337,
+                501,
+                396,
+                555
+              ],
+              "note": "凯隐详情与备战席第二格唯一青色选中圈同帧"
+            }
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              253,
+              468,
+              318,
+              548
+            ],
+            "note": "第一格淡蓝光效与目标重叠，难以判定"
+          }
+        ]
+      },
+      "overlays": [
+        "unit_details"
+      ]
+    },
+    {
+      "id": "shenchao-p2-1480000",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P2-observed-game-C",
+      "file": "shenchao-p2-unit-v4-p2-1480.png",
+      "cache_key": "unit-v4-p2-1480.png",
+      "sha256": "4cdf414a22962d551c179b18ff5a3ee6539f0d102154a1f633fdc032c65f9a2c",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 1480000,
+      "phase": "pve_combat",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "self",
+        "units": [
+          {
+            "xyxy": [
+              752,
+              260,
+              776,
+              309
+            ],
+            "foot_xy": [
+              765,
+              303
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              711,
+              310,
+              737,
+              354
+            ],
+            "foot_xy": [
+              725,
+              348
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              499,
+              116,
+              565,
+              210
+            ],
+            "note": "小小英雄和光效压住上方棋子"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "empty"
+          },
+          {
+            "slot": 3,
+            "state": "empty"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "occupied"
+          },
+          {
+            "slot": 7,
+            "state": "occupied"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              581,
+              466,
+              623,
+              535
+            ],
+            "foot_xy": [
+              598,
+              526
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 5
+          },
+          {
+            "xyxy": [
+              659,
+              482,
+              696,
+              546
+            ],
+            "foot_xy": [
+              680,
+              537
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 6
+          },
+          {
+            "xyxy": [
+              729,
+              473,
+              797,
+              547
+            ],
+            "foot_xy": [
+              750,
+              536
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 7
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              251,
+              489,
+              326,
+              564
+            ],
+            "note": "第一格上有淡色特效，底板不足以确认空位"
+          }
+        ]
+      },
+      "overlays": [
+        "combat_stats"
+      ]
+    },
+    {
+      "id": "shenchao-p2-1212750",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P1-observed-game-B",
+      "file": "shenchao-p2-unit-v4-p2-1212.750.png",
+      "cache_key": "unit-v4-p2-1212.750.png",
+      "sha256": "e05dee118c58b524a4fa685bbd20dc94b6c6934f4d438d5e9688bc011a254d4e",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 1212750,
+      "phase": "prep",
+      "view": "scout",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "observed_player",
+        "units": [
+          {
+            "xyxy": [
+              818,
+              216,
+              891,
+              272
+            ],
+            "foot_xy": [
+              854,
+              263
+            ],
+            "visibility": "partial",
+            "identity_status": "known",
+            "side": "opponent",
+            "grid_status": "not_annotated",
+            "occluded_by": [
+              "cursor"
+            ],
+            "champion_id": "DA_Ekko19",
+            "identity_evidence": {
+              "kind": "panel_selection",
+              "shown_name": "艾克",
+              "panel_xyxy": [
+                1114,
+                114,
+                1280,
+                249
+              ],
+              "selection_xyxy": [
+                840,
+                241,
+                891,
+                276
+              ],
+              "note": "右侧艾克详情、鼠标和目标脚下青色选中圈同帧"
+            }
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              330,
+              38,
+              961,
+              284
+            ],
+            "note": "多单位重叠，本帧只作实名复核"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "unknown",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "unknown"
+          },
+          {
+            "slot": 3,
+            "state": "unknown"
+          },
+          {
+            "slot": 4,
+            "state": "unknown"
+          },
+          {
+            "slot": 5,
+            "state": "unknown"
+          },
+          {
+            "slot": 6,
+            "state": "unknown"
+          },
+          {
+            "slot": 7,
+            "state": "unknown"
+          },
+          {
+            "slot": 8,
+            "state": "unknown"
+          },
+          {
+            "slot": 9,
+            "state": "unknown"
+          }
+        ],
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              269,
+              45,
+              984,
+              560
+            ],
+            "note": "侦察上下方席位归属和九格边界未确认"
+          }
+        ]
+      },
+      "overlays": [
+        "unit_details"
+      ]
+    },
+    {
+      "id": "shenchao-p7-300",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P7-observed-game",
+      "file": "shenchao-p7-bv720-7-300.png",
+      "cache_key": "bv720-7-300.png",
+      "sha256": "8f8f5095953d069371d5d2b5ede533c35335d3ccd6cd7c41360c249c1deeea43",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 300,
+      "phase": "prep",
+      "view": "scout",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          240,
+          91,
+          962,
+          491
+        ],
+        "owner": "observed_player",
+        "units": [
+          {
+            "xyxy": [
+              729,
+              111,
+              763,
+              144
+            ],
+            "foot_xy": [
+              747,
+              139
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "opponent",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              801,
+              94,
+              830,
+              141
+            ],
+            "foot_xy": [
+              814,
+              136
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "opponent",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              580,
+              160,
+              626,
+              221
+            ],
+            "foot_xy": [
+              598,
+              215
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "opponent",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              631,
+              194,
+              673,
+              261
+            ],
+            "foot_xy": [
+              649,
+              255
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "opponent",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "unknown",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "unknown"
+          },
+          {
+            "slot": 3,
+            "state": "unknown"
+          },
+          {
+            "slot": 4,
+            "state": "unknown"
+          },
+          {
+            "slot": 5,
+            "state": "unknown"
+          },
+          {
+            "slot": 6,
+            "state": "unknown"
+          },
+          {
+            "slot": 7,
+            "state": "unknown"
+          },
+          {
+            "slot": 8,
+            "state": "unknown"
+          },
+          {
+            "slot": 9,
+            "state": "unknown"
+          }
+        ],
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              343,
+              30,
+              901,
+              114
+            ],
+            "note": "远端托盘和玩家头像遮挡，九格未判"
+          },
+          {
+            "xyxy": [
+              239,
+              485,
+              968,
+              556
+            ],
+            "note": "近端空托盘归属未确认"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shenchao-p7-530",
+      "split": "holdout",
+      "match": "BV1xK2kzwE2a-P7-observed-game",
+      "file": "shenchao-p7-bv720-7-530.png",
+      "cache_key": "bv720-7-530.png",
+      "sha256": "39408a0532f48f45cde473968e55a68a65323b11cb3441ffcb5a2909c71fb499",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 530,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "self",
+        "units": [
+          {
+            "xyxy": [
+              430,
+              251,
+              491,
+              311
+            ],
+            "foot_xy": [
+              443,
+              302
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "known",
+            "grid": {
+              "half": "near",
+              "row": 1,
+              "column": 2,
+              "evidence": "same_frame_visible_hex",
+              "center_xy": [
+                451,
+                297
+              ]
+            }
+          },
+          {
+            "xyxy": [
+              498,
+              248,
+              548,
+              314
+            ],
+            "foot_xy": [
+              521,
+              300
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "known",
+            "grid": {
+              "half": "near",
+              "row": 1,
+              "column": 3,
+              "evidence": "same_frame_visible_hex",
+              "center_xy": [
+                526,
+                301
+              ]
+            }
+          },
+          {
+            "xyxy": [
+              580,
+              248,
+              635,
+              315
+            ],
+            "foot_xy": [
+              603,
+              307
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "known",
+            "grid": {
+              "half": "near",
+              "row": 1,
+              "column": 4,
+              "evidence": "same_frame_visible_hex",
+              "center_xy": [
+                604,
+                301
+              ]
+            }
+          },
+          {
+            "xyxy": [
+              646,
+              344,
+              726,
+              409
+            ],
+            "foot_xy": [
+              686,
+              401
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "known",
+            "grid": {
+              "half": "near",
+              "row": 3,
+              "column": 5,
+              "evidence": "same_frame_visible_hex",
+              "center_xy": [
+                684,
+                398
+              ]
+            }
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              790,
+              395,
+              876,
+              488
+            ],
+            "note": "鼠标拖拽及高亮落点，目标仍悬空"
+          }
+        ]
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "visible",
+        "complete": true,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "occupied"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "empty"
+          },
+          {
+            "slot": 5,
+            "state": "empty"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "occupied"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              248,
+              456,
+              322,
+              544
+            ],
+            "foot_xy": [
+              284,
+              534
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 1
+          },
+          {
+            "xyxy": [
+              330,
+              477,
+              387,
+              546
+            ],
+            "foot_xy": [
+              358,
+              537
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              411,
+              477,
+              467,
+              546
+            ],
+            "foot_xy": [
+              440,
+              537
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              881,
+              490,
+              934,
+              547
+            ],
+            "foot_xy": [
+              910,
+              538
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 9
+          }
+        ],
+        "ignore": []
+      },
+      "overlays": [
+        "drag_sell"
+      ]
+    },
+    {
+      "id": "shenchao-p1-500000",
+      "split": "development",
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "file": "shenchao-p1-bv720-1-500.png",
+      "cache_key": "bv720-1-500.png",
+      "sha256": "862203ea56ea39063af8fbbb79f52f32d5131311ef682f5422186cd30cc0f8ba",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "pts_ms": null,
+      "seek_ms": 500000,
+      "phase": "prep",
+      "view": "own",
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          235,
+          90,
+          980,
+          480
+        ],
+        "owner": "self",
+        "units": [
+          {
+            "xyxy": [
+              659,
+              242,
+              720,
+              308
+            ],
+            "foot_xy": [
+              677,
+              302
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              780,
+              404,
+              830,
+              453
+            ],
+            "foot_xy": [
+              810,
+              447
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          },
+          {
+            "xyxy": [
+              863,
+              403,
+              913,
+              453
+            ],
+            "foot_xy": [
+              898,
+              446
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "side": "own",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      },
+      "bench": {
+        "owner": "self",
+        "visibility": "partial",
+        "complete": false,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "unknown"
+          },
+          {
+            "slot": 2,
+            "state": "occupied"
+          },
+          {
+            "slot": 3,
+            "state": "occupied"
+          },
+          {
+            "slot": 4,
+            "state": "unknown"
+          },
+          {
+            "slot": 5,
+            "state": "occupied"
+          },
+          {
+            "slot": 6,
+            "state": "empty"
+          },
+          {
+            "slot": 7,
+            "state": "empty"
+          },
+          {
+            "slot": 8,
+            "state": "empty"
+          },
+          {
+            "slot": 9,
+            "state": "empty"
+          }
+        ],
+        "units": [
+          {
+            "xyxy": [
+              342,
+              480,
+              379,
+              541
+            ],
+            "foot_xy": [
+              365,
+              532
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 2
+          },
+          {
+            "xyxy": [
+              420,
+              485,
+              484,
+              535
+            ],
+            "foot_xy": [
+              447,
+              524
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 3
+          },
+          {
+            "xyxy": [
+              575,
+              470,
+              618,
+              526
+            ],
+            "foot_xy": [
+              601,
+              519
+            ],
+            "visibility": "clear",
+            "identity_status": "unknown",
+            "slot": 5
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              244,
+              457,
+              317,
+              551
+            ],
+            "note": "第一格附近的大型装饰使底板不可确认"
+          },
+          {
+            "xyxy": [
+              483,
+              483,
+              545,
+              544
+            ],
+            "note": "第四格近半透明目标，无法确认接地点"
+          }
+        ]
+      }
+    }
+  ],
+  "match_evidence": {
+    "BV1xK2kzwE2a-P5-early-observed-game": "P5 250 秒为 1-2、312 秒为 1-4，373 秒进入强化选择；2590 秒再次出现 1-4 的不同阵容及备战席，归另一个开发组。",
+    "BV1xK2kzwE2a-P6-observed-game": "P5 后段 1-4 至 4-1，P6 早段为 5-1；因可能是同一局跨分 P，保守归同组，沿用 v2 组名。",
+    "BV1xK2kzwE2a-P7-observed-game": "P7 270 秒已回到 2-1，350 秒为 2-3；与 P6 已到 5-1 的盘面不同。P7 全组仅留出。",
+    "BV1xK2kzwE2a-P1-observed-game-B": "沿用身份清单 P1 次局至 P2 前段的留出组；只增加 P2 6-6 侦察原图。",
+    "BV1xK2kzwE2a-P2-observed-game-C": "沿用身份清单 P2 次局留出组；P2 1212.750 秒为 6-6，1398.250 秒已回到 1-2。"
+  },
+  "grid_convention": {
+    "half": "near 表示画面近侧的放置半区",
+    "row": "同一半区按画面由远至近编号 1–4",
+    "column": "同排按画面从左至右编号 1–7",
+    "evidence": "仅使用同帧完整可见的六角格轮廓；拖动中的棋子不标稳定格号"
+  }
+}

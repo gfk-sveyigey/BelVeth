@@ -1,0 +1,7 @@
+# Install the CPU torch and torchvision pair from the official CPU index first.
+Pillow==13.0.0
+numpy==2.4.6
+paddleocr==3.4.0
+paddlepaddle==3.2.2
+paddlex==3.4.3
+ultralytics==8.4.269

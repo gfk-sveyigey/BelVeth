@@ -54,14 +54,14 @@ def top(model,x):
 
 
 def real(net,keys):
-    manifest=json.loads((ROOT/'data/identity/v1.json').read_text());rows=[]
+    manifest=json.loads((ROOT/'data/identity/v1.json').read_text(encoding="utf-8"));rows=[]
     for r in manifest['samples']:
         split=manifest['matches'][r.get('match_key',str(r['part']))]['split'];img=Image.open(ROOT/f"data/private/identity-v1/{split}/{r['sample_id']}.png");ids=top(net,np.asarray(img.convert('RGB').resize((SIZE,SIZE),Image.Resampling.BILINEAR))[None])[0];names=[keys[i] for i in ids];rows.append({'sample':r['sample_id'],'split':split,'view':r['view'],'area':r['area'],'truth':r['hero_id'],'rank':names.index(r['hero_id'])+1 if r['hero_id'] else None,'top5':names[:5]})
     return rows
 
 
 def run():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--train',action='store_true');parser.add_argument('--crop',type=Path);args=parser.parse_args();torch.set_num_threads(2);torch.manual_seed(SEED);keys=[x['id'] for x in json.loads((ROOT/'data/roster/s19.json').read_text())['units']];net=model(len(keys));weights=OUT/'appearance-cpu.npz'
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--train',action='store_true');parser.add_argument('--crop',type=Path);args=parser.parse_args();torch.set_num_threads(2);torch.manual_seed(SEED);keys=[x['id'] for x in json.loads((ROOT/'data/roster/s19.json').read_text(encoding="utf-8"))['units']];net=model(len(keys));weights=OUT/'appearance-cpu.npz'
     if args.train:
         x,y=dataset(keys,range(11),9,SEED); val,vy=dataset(keys,[11],4,SEED+1);optim=torch.optim.AdamW(net.parameters(),lr=.002);rng=np.random.default_rng(SEED);lossfn=nn.CrossEntropyLoss();epochs=12
         for epoch in range(epochs):

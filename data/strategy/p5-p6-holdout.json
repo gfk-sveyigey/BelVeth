@@ -1,0 +1,377 @@
+{
+  "match": "BV1xK2kzwE2a:P5-P6:opening-2480",
+  "source": "BV1xK2kzwE2a",
+  "parts": {
+    "5": 44918440199,
+    "6": 44920143946
+  },
+  "view": "青色小小英雄及右榜高亮同一玩家；观战时只保留已核证高亮身份",
+  "sampling": "独立于 P1/P2 拟合；按定点原片抽查，非连续事件标签；空槽用 _，不可读用 null",
+  "events": [
+    {
+      "part": 5,
+      "pts_ms": 2480000,
+      "file": "belveth-source-5-2480.jpg",
+      "round": "1-1",
+      "labels": {
+        "phase": "opening",
+        "hp": 100,
+        "choice": "opening"
+      },
+      "event": "新一局 1-1，所跟随头像高亮，八席均在；加载覆盖窗口，未标可选项"
+    },
+    {
+      "part": 5,
+      "pts_ms": 2530000,
+      "file": "belveth-source-5-2530.jpg",
+      "round": "1-2",
+      "labels": {
+        "phase": "combat",
+        "hp": 100,
+        "level": 1,
+        "choice": "closed"
+      },
+      "event": "初始野怪轮，左下商店不显示"
+    },
+    {
+      "part": 5,
+      "pts_ms": 2590000,
+      "file": "belveth-source-5-2590.jpg",
+      "round": "1-4",
+      "labels": {
+        "phase": "planning",
+        "hp": 100,
+        "level": 3,
+        "xp": [
+          0,
+          6
+        ],
+        "gold": 2,
+        "shop_names": [
+          "伊莉丝",
+          "贾克斯",
+          "芸阿娜",
+          "凯南",
+          "瑟提"
+        ],
+        "shop_costs": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "choice": "closed"
+      },
+      "event": "备战倒计时、己方上场水印与五槽可见"
+    },
+    {
+      "part": 5,
+      "pts_ms": 2820000,
+      "file": "belveth-source-5-2820.jpg",
+      "round": "2-3",
+      "labels": {
+        "phase": "planning",
+        "hp": 95,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 15,
+        "shop_names": [
+          "_",
+          "凯南",
+          "瑟提",
+          "_",
+          "烈娜塔·戈拉斯克"
+        ],
+        "shop_costs": [
+          null,
+          1,
+          1,
+          null,
+          2
+        ],
+        "choice": "closed"
+      },
+      "event": ""
+    },
+    {
+      "part": 5,
+      "pts_ms": 2900000,
+      "file": "belveth-source-5-2900.jpg",
+      "round": "2-5",
+      "labels": {
+        "phase": "planning",
+        "hp": 95,
+        "level": 4,
+        "xp": [
+          2,
+          10
+        ],
+        "gold": 18,
+        "shop_names": [
+          "莉莉娅",
+          "伊莉丝",
+          "拉克丝",
+          "贝蕾亚",
+          "烈娜塔·戈拉斯克"
+        ],
+        "shop_costs": [
+          1,
+          1,
+          2,
+          3,
+          2
+        ],
+        "choice": "closed"
+      },
+      "event": ""
+    },
+    {
+      "part": 5,
+      "pts_ms": 3040000,
+      "file": "belveth-source-5-3040.jpg",
+      "round": "2-7",
+      "labels": {
+        "phase": "planning",
+        "level": 4,
+        "xp": [
+          6,
+          10
+        ],
+        "gold": 38,
+        "shop_names": [
+          "拉克丝",
+          "艾克",
+          "妮蔻",
+          "吉格斯",
+          "卡尔萨斯"
+        ],
+        "shop_costs": [
+          2,
+          3,
+          1,
+          1,
+          2
+        ],
+        "choice": "closed"
+      },
+      "event": "详情面板覆盖己方血量"
+    },
+    {
+      "part": 5,
+      "pts_ms": 3200000,
+      "file": "belveth-source-5-3200.jpg",
+      "round": "3-2",
+      "labels": {
+        "phase": "planning",
+        "hp": 79,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 47,
+        "choice": "closed"
+      },
+      "event": "拖动时商店被出售预览覆盖；显示售 3 金，未看到到账"
+    },
+    {
+      "part": 5,
+      "pts_ms": 3350000,
+      "file": "belveth-source-5-3350.jpg",
+      "round": "3-4",
+      "labels": {
+        "phase": "choice",
+        "choice": "carousel"
+      },
+      "event": "环形选秀，未确认实际拿取的棋子"
+    },
+    {
+      "part": 5,
+      "pts_ms": 3595000,
+      "file": "belveth-source-5-3595.jpg",
+      "round": "4-1",
+      "labels": {
+        "phase": "combat",
+        "hp": 60,
+        "level": 7,
+        "xp": [
+          6,
+          60
+        ],
+        "gold": 71,
+        "shop_names": [
+          "奇亚娜",
+          "德莱文",
+          "_",
+          "奥拉夫",
+          "_"
+        ],
+        "shop_costs": [
+          2,
+          3,
+          null,
+          1,
+          null
+        ],
+        "choice": "closed"
+      },
+      "event": "跨分 P 同一回合、头像、等级、金币、商店和棋盘连续；不算独立战斗"
+    },
+    {
+      "part": 6,
+      "pts_ms": 0,
+      "file": "belveth-source-6-0.jpg",
+      "round": "4-1",
+      "labels": {
+        "phase": "combat",
+        "hp": 60,
+        "level": 7,
+        "xp": [
+          6,
+          60
+        ],
+        "gold": 71,
+        "shop_names": [
+          "奇亚娜",
+          "德莱文",
+          "_",
+          "奥拉夫",
+          "_"
+        ],
+        "shop_costs": [
+          2,
+          3,
+          null,
+          1,
+          null
+        ],
+        "choice": "closed"
+      },
+      "event": "跨分 P 同一回合、头像、等级、金币、商店和棋盘连续；不算独立战斗"
+    },
+    {
+      "part": 6,
+      "pts_ms": 310000,
+      "file": "belveth-source-6-310.jpg",
+      "round": "4-6",
+      "labels": {
+        "phase": "planning",
+        "hp": 24,
+        "level": 8,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 6,
+        "shop_names": [
+          "洛克",
+          "烬",
+          "卡蜜尔",
+          "加里奥",
+          "希瓦娜"
+        ],
+        "shop_costs": [
+          4,
+          4,
+          2,
+          3,
+          4
+        ],
+        "choice": "closed"
+      },
+      "event": "传送门出现，备战状态尚可见"
+    },
+    {
+      "part": 6,
+      "pts_ms": 400000,
+      "file": "belveth-source-6-400.jpg",
+      "round": "4-7",
+      "labels": {
+        "phase": "planning",
+        "hp": 13,
+        "level": 8,
+        "xp": [
+          8,
+          68
+        ],
+        "gold": 6,
+        "shop_names": [
+          "佛耶戈",
+          "烬",
+          "霞",
+          "安妮",
+          "劫"
+        ],
+        "shop_costs": [
+          3,
+          4,
+          4,
+          2,
+          5
+        ],
+        "choice": "closed"
+      },
+      "event": ""
+    },
+    {
+      "part": 6,
+      "pts_ms": 440000,
+      "file": "belveth-source-6-440.jpg",
+      "round": "5-1",
+      "labels": {
+        "phase": "choice",
+        "hp": 13,
+        "choice": "component_anvil"
+      },
+      "event": "可视四项：女神之泪、暴风大剑、反曲之弓、拳套；不能从一帧确认领取结果"
+    },
+    {
+      "part": 6,
+      "pts_ms": 465000,
+      "file": "belveth-source-6-465.jpg",
+      "round": "5-1",
+      "labels": {
+        "phase": "combat",
+        "hp": 13,
+        "choice": "closed",
+        "shop_names": [
+          "_",
+          "卡莎",
+          "_",
+          "艾克",
+          "佛耶戈"
+        ],
+        "shop_costs": [
+          null,
+          3,
+          null,
+          3,
+          3
+        ],
+        "level": 8,
+        "xp": [
+          10,
+          68
+        ],
+        "gold": 2
+      },
+      "event": "战斗环节提示，装备选择窗口已关闭"
+    },
+    {
+      "part": 6,
+      "pts_ms": 505000,
+      "file": "belveth-source-6-505.jpg",
+      "round": "5-2",
+      "labels": {
+        "phase": "eliminated",
+        "hp": 0,
+        "choice": "closed"
+      },
+      "event": "同一个高亮头像变灰为 0；显示观战返回区，不将对手棋盘当成己方"
+    }
+  ]
+}

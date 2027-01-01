@@ -19,6 +19,6 @@ def fetch(row):
 
 
 if __name__=='__main__':
-    rows=json.loads((ROOT/'data/identity/models-19.2.json').read_text())['units']
+    rows=json.loads((ROOT/'data/identity/models-19.2.json').read_text(encoding="utf-8"))['units']
     with ThreadPoolExecutor(6) as pool: list(pool.map(fetch,rows))
     print(f'{len(rows)} model hashes verified')

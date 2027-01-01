@@ -1,0 +1,728 @@
+{
+  "split": "development",
+  "frames": [
+    {
+      "id": "p1-440000",
+      "file": "shenchao-p1-bv720-1-440.png",
+      "sha256": "84e63734bab140834b566e5d30f3e1349ea1d0a5d585d59a919c46990b5ea56c",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 440000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "phase": "pve_prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            470,
+            0,
+            812,
+            38
+          ],
+          "note": "1-4，倒计时及野怪列阵"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "经济与五槽同时可见"
+        }
+      ]
+    },
+    {
+      "id": "p1-410000",
+      "file": "shenchao-p1-bv720-1-410.png",
+      "sha256": "2e14aad294fc1c546d3174ed4c04868641cc6a3378aa2dbae12f651dbc121248",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 410000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "phase": "pve_prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "partial",
+        "bench": "visible",
+        "sidebar": "partial"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "detail",
+      "evidence": [
+        {
+          "xyxy": [
+            887,
+            115,
+            1209,
+            587
+          ],
+          "note": "详情挡住右侧"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "原商店可见"
+        }
+      ]
+    },
+    {
+      "id": "p1-1380000",
+      "file": "shenchao-p1-bv720-1-1380.png",
+      "sha256": "a720e1a07b5aa3307a550a044b8b1a71d73913d13510f25d0c0e8a6347b0c8cc",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 1380000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "phase": "prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "hidden",
+        "board": "partial",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "unknown",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "drag",
+      "evidence": [
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "经济行仍在，牌槽被出售条替换"
+        }
+      ]
+    },
+    {
+      "id": "p1-527000",
+      "file": "shenchao-p1-bv720-1-527.png",
+      "sha256": "08f163ae8eb6c5e1a01083e6c042080ed0ded7b591048f301fb8c7467912b252",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 527000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "phase": "unknown",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "hidden",
+        "board": "partial",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": "portal_and_drag",
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "蓝色传送门在当前棋盘，具体转换状态未知"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "出售条遮住常规商店"
+        }
+      ]
+    },
+    {
+      "id": "p1-1600000",
+      "file": "shenchao-p1-bv720-1-1600.png",
+      "sha256": "881d2d0557b03b07415c74e048279c9b5ed09238fef4f1d79be8a97647d55222",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 1600000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "phase": "carousel",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "not_applicable",
+        "board": "not_applicable",
+        "bench": "not_applicable",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "public",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "环形公共候选与棋子携装"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "底部蓝色控制条，非牌槽"
+        }
+      ]
+    },
+    {
+      "id": "p4-2608000",
+      "file": "shenchao-p4-bv720-4-2608.png",
+      "sha256": "e692109956efc161610365461ccee3d08c432f6f1f6648c3dea4e033506aa324",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 4,
+        "cid": 44916738375,
+        "time_ms": 2608000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P4-P5-observed-live-game",
+      "phase": "combat",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "overlay": "combat_stats",
+      "evidence": [
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "战斗同帧有常规五槽"
+        },
+        {
+          "xyxy": [
+            1174,
+            108,
+            1280,
+            545
+          ],
+          "note": "显示伤害表，归属和最终性未核"
+        }
+      ]
+    },
+    {
+      "id": "p4-2620000",
+      "file": "shenchao-p4-bv720-4-2620.png",
+      "sha256": "44f7772cb3ca046d500c90333b39f9869ee46d143280401671a301ff8c6a3b3a",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 4,
+        "cid": 44916738375,
+        "time_ms": 2620000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P4-P5-observed-live-game",
+      "phase": "carousel",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "not_applicable",
+        "board": "not_applicable",
+        "bench": "not_applicable",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "public",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "选秀环内有公共候选"
+        },
+        {
+          "xyxy": [
+            470,
+            0,
+            812,
+            38
+          ],
+          "note": "选秀齿形图标高亮"
+        }
+      ]
+    },
+    {
+      "id": "p4-1866000",
+      "file": "shenchao-p4-belveth-source-4-1866.jpg",
+      "sha256": "f4e2f5d88349a413842e0cbf34bfee592884c10dd5ec4727059681c0c22b6ce0",
+      "size": [
+        852,
+        480
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 4,
+        "cid": 44916738375,
+        "time_ms": 1866000,
+        "time_basis": "approx_seek"
+      },
+      "match": "unresolved-P4-embedded",
+      "phase": "unknown",
+      "view": "external_ob",
+      "visibility": {
+        "top": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "overlay": "embedded",
+      "evidence": [
+        {
+          "xyxy": [
+            203,
+            184,
+            556,
+            425
+          ],
+          "note": "浏览器内嵌外部对局，原生布局不适用"
+        }
+      ]
+    },
+    {
+      "id": "p6-440000",
+      "file": "bv720-6-440.png",
+      "sha256": "faf84306dfb37d57b2197db29c9b39137cc948531b48c6dd67a4da0e05038c71",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 6,
+        "cid": 44920143946,
+        "time_ms": 440000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P6-observed-game",
+      "phase": "prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "equipment",
+      "evidence": [
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "四项装备选择替换商店及经济区"
+        }
+      ]
+    },
+    {
+      "id": "p6-505000",
+      "file": "bv720-6-505.png",
+      "sha256": "25a2878d0ddf392bed11e2577b07888a0ad83387ea33fad41c5bf5d95d04599d",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 6,
+        "cid": 44920143946,
+        "time_ms": 505000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P6-observed-game",
+      "phase": "prep",
+      "view": "post_elimination",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "partial",
+        "bench": "unknown",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": "portal",
+      "evidence": [
+        {
+          "xyxy": [
+            1174,
+            108,
+            1280,
+            545
+          ],
+          "note": "本机高亮头像灰显且为0；其他玩家存活"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "他方棋盘下方回返控件"
+        },
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "棋盘蓝色传送门与对手列阵"
+        }
+      ]
+    },
+    {
+      "phase": "prep",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "overlay": null,
+      "id": "p1-500000",
+      "file": "bv720-1-500.png",
+      "sha256": "862203ea56ea39063af8fbbb79f52f32d5131311ef682f5422186cd30cc0f8ba",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 500000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "view": "own",
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "unknown"
+      },
+      "evidence": [
+        {
+          "xyxy": [
+            1178,
+            160,
+            1279,
+            220
+          ],
+          "note": "彩色加宽己方血量与头像"
+        },
+        {
+          "xyxy": [
+            176,
+            580,
+            998,
+            720
+          ],
+          "note": "己方经济栏与商店"
+        }
+      ]
+    },
+    {
+      "phase": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "partial",
+        "bench": "unknown",
+        "sidebar": "visible"
+      },
+      "overlay": "portal",
+      "id": "p1-2200000",
+      "file": "bv720-1-2200.png",
+      "sha256": "d9b2b16551e10eefda30d2efb492a8bb8fcb1e0a9d2ebbbf27fd0934b24f5fde",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 1,
+        "cid": 44911495424,
+        "time_ms": 2200000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P1-observed-game-A",
+      "view": "post_elimination",
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "evidence": [
+        {
+          "xyxy": [
+            1180,
+            322,
+            1280,
+            378
+          ],
+          "note": "加宽本机行显示 0 且头像灰显"
+        },
+        {
+          "xyxy": [
+            553,
+            626,
+            729,
+            680
+          ],
+          "note": "当前返回控件"
+        },
+        {
+          "xyxy": [
+            355,
+            39,
+            950,
+            360
+          ],
+          "note": "他方棋子列阵"
+        }
+      ]
+    },
+    {
+      "phase": "unknown",
+      "visibility": {
+        "top": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "overlay": "detail",
+      "id": "p4-1882000",
+      "file": "belveth-source-4-1882.jpg",
+      "sha256": "71c353ca0b365bc204141c69d595ffb00b9ce2ca47c311b0ed90b33b4bc27a3b",
+      "size": [
+        852,
+        480
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 4,
+        "cid": 44916738375,
+        "time_ms": 1882000,
+        "time_basis": "approx_seek"
+      },
+      "match": "unresolved-P4-embedded",
+      "view": "unknown",
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "evidence": [
+        {
+          "xyxy": [
+            116,
+            383,
+            666,
+            480
+          ],
+          "note": "全画面可见常规布局和牌槽，画面没有证据区分实况参与者和全屏外部转播"
+        }
+      ]
+    }
+  ]
+}

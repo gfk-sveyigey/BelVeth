@@ -1,0 +1,44 @@
+{
+  "development": {
+    "matches": 3,
+    "board": {
+      "complete_frames": 5,
+      "complete_units": 35,
+      "partial_units": 12,
+      "known_identities": 1,
+      "unknown_identities": 46,
+      "complete_known_grid": 0
+    },
+    "bench": {
+      "complete_frames": 4,
+      "complete_units": 12,
+      "partial_units": 12,
+      "known_identities": 0,
+      "unknown_identities": 24,
+      "slot_unknown": 12,
+      "slot_occupied": 24,
+      "slot_empty": 36
+    }
+  },
+  "holdout": {
+    "matches": 2,
+    "board": {
+      "complete_frames": 2,
+      "complete_units": 9,
+      "partial_units": 4,
+      "known_identities": 0,
+      "unknown_identities": 13,
+      "complete_known_grid": 0
+    },
+    "bench": {
+      "complete_frames": 2,
+      "complete_units": 14,
+      "partial_units": 2,
+      "known_identities": 0,
+      "unknown_identities": 16,
+      "slot_occupied": 16,
+      "slot_empty": 9,
+      "slot_unknown": 2
+    }
+  }
+}

@@ -1,0 +1,1094 @@
+{
+  "fields": {
+    "phase": {
+      "emitted": 11,
+      "labeled": 14,
+      "correct": 11,
+      "wrong": 0,
+      "rejected": 3,
+      "unscored": 0
+    },
+    "choice": {
+      "emitted": 14,
+      "labeled": 17,
+      "correct": 14,
+      "wrong": 0,
+      "rejected": 3
+    },
+    "hp": {
+      "emitted": 8,
+      "unscored": 0,
+      "labeled": 15,
+      "correct": 8,
+      "wrong": 0,
+      "rejected": 7
+    },
+    "level": {
+      "emitted": 12,
+      "labeled": 12,
+      "correct": 12,
+      "wrong": 0,
+      "rejected": 0,
+      "unscored": 0
+    },
+    "xp": {
+      "emitted": 8,
+      "labeled": 12,
+      "correct": 8,
+      "wrong": 0,
+      "rejected": 4,
+      "unscored": 0
+    },
+    "gold": {
+      "emitted": 10,
+      "labeled": 12,
+      "correct": 10,
+      "wrong": 0,
+      "rejected": 2,
+      "unscored": 0
+    },
+    "shop_costs": {
+      "emitted": 42,
+      "unscored": 42
+    },
+    "xp_price": {
+      "emitted": 10,
+      "labeled": 11,
+      "correct": 10,
+      "wrong": 0,
+      "rejected": 1,
+      "unscored": 0
+    },
+    "xp_enabled": {
+      "emitted": 11,
+      "labeled": 11,
+      "correct": 11,
+      "wrong": 0,
+      "rejected": 0,
+      "unscored": 0
+    },
+    "shop_visible": {
+      "emitted": 15,
+      "labeled": 17,
+      "correct": 15,
+      "wrong": 0,
+      "rejected": 2
+    },
+    "bench_occupied_min": {
+      "emitted": 7,
+      "unscored": 7
+    },
+    "bench_free": {
+      "emitted": 0,
+      "unscored": 0
+    },
+    "shop_names": {
+      "emitted": 33,
+      "unscored": 33
+    },
+    "phase_from_history": {
+      "emitted": 17,
+      "unscored": 17
+    },
+    "context_frames": {
+      "emitted": 17,
+      "unscored": 17
+    },
+    "xp_progress": {
+      "emitted": 4,
+      "labeled": 12,
+      "correct": 4,
+      "wrong": 0,
+      "rejected": 8,
+      "unscored": 0
+    },
+    "xp_progress_evidence": {
+      "emitted": 4,
+      "unscored": 4
+    }
+  },
+  "waits": {
+    "unknown_phase": 6,
+    "offline_xp_review": 5,
+    "no_certified_options": 6
+  },
+  "actions": {
+    "truth_legal_xp": 7,
+    "shadow_xp": 5,
+    "truth_policy_xp": 7,
+    "missed_policy_xp": 2,
+    "policy_false_trigger": 0,
+    "missed_legal_xp": 2,
+    "shadow_xp_confirmed": 5,
+    "shadow_xp_unverifiable": 0,
+    "illegal_window_shadow": 0,
+    "planning_blocked_by_phase": 1
+  },
+  "events": [
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2180000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": 2,
+        "xp": null,
+        "gold": 0,
+        "shop_costs": [
+          1,
+          null,
+          null,
+          1,
+          1
+        ],
+        "xp_price": null,
+        "xp_enabled": false,
+        "shop_visible": true,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": [
+          "凯南",
+          null,
+          null,
+          "凯隐",
+          "韦鲁斯"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2420000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 100,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "shop_costs": [
+          2,
+          1,
+          null,
+          1,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 3,
+        "bench_free": null,
+        "shop_names": [
+          "伊泽瑞尔",
+          "凯隐",
+          null,
+          null,
+          "卡特琳娜"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "offline_xp_review",
+      "shadow_option": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "offline_recommendation": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2425000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 100,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "shop_costs": [
+          2,
+          1,
+          null,
+          1,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 3,
+        "bench_free": null,
+        "shop_names": [
+          "伊泽瑞尔",
+          "凯隐",
+          null,
+          null,
+          "卡特琳娜"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "offline_xp_review",
+      "shadow_option": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "offline_recommendation": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2430000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": null,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "shop_costs": [
+          2,
+          1,
+          null,
+          1,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 3,
+        "bench_free": null,
+        "shop_names": [
+          "伊泽瑞尔",
+          "凯隐",
+          null,
+          null,
+          "卡特琳娜"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "offline_xp_review",
+      "shadow_option": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "offline_recommendation": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2435000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": 100,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": null,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2500000,
+      "fields": {
+        "phase": "choice",
+        "choice": "carousel",
+        "hp": 94,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2545000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 94,
+        "level": 4,
+        "xp": null,
+        "gold": 18,
+        "shop_costs": [
+          1,
+          null,
+          1,
+          1,
+          null
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": [
+          "瑟提",
+          null,
+          "佐伊",
+          "佐伊",
+          null
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 3,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2600000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 91,
+        "level": 4,
+        "xp": null,
+        "gold": 28,
+        "shop_costs": [
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 2,
+        "bench_free": null,
+        "shop_names": [
+          "烈娜塔",
+          "瑟提",
+          null,
+          "韦鲁斯",
+          null
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": [
+          34,
+          45
+        ],
+        "xp_progress_evidence": "current_scanlines"
+      },
+      "suggestion": "wait",
+      "reason": "offline_xp_review",
+      "shadow_option": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "offline_recommendation": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2660000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": 4,
+        "xp": [
+          4,
+          10
+        ],
+        "gold": null,
+        "shop_costs": [
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": [
+          "烈娜塔",
+          "瑟提",
+          null,
+          "韦鲁斯",
+          null
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": [
+          34,
+          45
+        ],
+        "xp_progress_evidence": "current_scanlines"
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "planning",
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2820000,
+      "fields": {
+        "phase": "choice",
+        "choice": "augment",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2855000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": 5,
+        "xp": null,
+        "gold": 50,
+        "shop_costs": [
+          null,
+          null,
+          null,
+          1,
+          3
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": [
+          null,
+          null,
+          null,
+          "凯隐",
+          "玛尔扎哈"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": [
+          11,
+          24
+        ],
+        "xp_progress_evidence": "current_scanlines"
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 4,
+          "missing": [
+            "planning",
+            "choice_closed",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "planning",
+            "choice_closed",
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 2980000,
+      "fields": {
+        "phase": "choice",
+        "choice": "carousel",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 3010000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": null,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": null,
+        "shop_costs": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 4,
+        "bench_free": null,
+        "shop_names": [
+          "俄洛伊",
+          "佐伊",
+          null,
+          "伊泽瑞尔",
+          null
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "gold",
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 3020000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 41,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false,
+        "bench_occupied_min": 3,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 3030000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 41,
+        "shop_costs": [
+          null,
+          3,
+          2,
+          null,
+          null
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": 2,
+        "bench_free": null,
+        "shop_names": [
+          null,
+          "佛耶戈",
+          "拉克丝",
+          null,
+          null
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "offline_xp_review",
+      "shadow_option": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "offline_recommendation": {
+        "kind": "xp",
+        "target": "xp_button",
+        "value": 1,
+        "cost": 4
+      },
+      "buy_review": [
+        {
+          "slot": 2,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 3,
+          "missing": [
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 3200000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": null,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": null,
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": null
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [],
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+      "part": 7,
+      "pts_ms": 3220000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": 6,
+        "xp": [
+          6,
+          36
+        ],
+        "gold": 41,
+        "shop_costs": [
+          2,
+          1,
+          2,
+          3,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true,
+        "bench_occupied_min": null,
+        "bench_free": null,
+        "shop_names": [
+          "雷克顿",
+          "妮蔻",
+          "卢锡安",
+          "斯维因",
+          "佐伊"
+        ],
+        "phase_from_history": false,
+        "context_frames": 2,
+        "xp_progress": [
+          11,
+          20
+        ],
+        "xp_progress_evidence": "current_scanlines"
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "offline_recommendation": null,
+      "buy_review": [
+        {
+          "slot": 1,
+          "missing": [
+            "planning",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 2,
+          "missing": [
+            "planning",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 3,
+          "missing": [
+            "planning",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 4,
+          "missing": [
+            "planning",
+            "confirmed_free_bench_slot"
+          ]
+        },
+        {
+          "slot": 5,
+          "missing": [
+            "planning",
+            "confirmed_free_bench_slot"
+          ]
+        }
+      ],
+      "truth_legal_xp": false,
+      "errors": []
+    }
+  ]
+}

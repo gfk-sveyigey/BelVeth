@@ -1,0 +1,642 @@
+{
+  "fields": {
+    "phase": {
+      "emitted": 11,
+      "labeled": 13,
+      "correct": 5,
+      "wrong": 2,
+      "rejected": 6,
+      "unscored": 4
+    },
+    "choice": {
+      "emitted": 14,
+      "labeled": 19,
+      "correct": 14,
+      "wrong": 0,
+      "rejected": 5
+    },
+    "hp": {
+      "emitted": 1,
+      "labeled": 19,
+      "correct": 1,
+      "wrong": 0,
+      "rejected": 18
+    },
+    "level": {
+      "emitted": 13,
+      "labeled": 15,
+      "correct": 13,
+      "wrong": 0,
+      "rejected": 2,
+      "unscored": 0
+    },
+    "xp": {
+      "emitted": 9,
+      "labeled": 15,
+      "correct": 9,
+      "wrong": 0,
+      "rejected": 6,
+      "unscored": 0
+    },
+    "gold": {
+      "emitted": 14,
+      "labeled": 15,
+      "correct": 14,
+      "wrong": 0,
+      "rejected": 1,
+      "unscored": 0
+    },
+    "shop_costs": {
+      "emitted": 51,
+      "labeled": 56,
+      "correct": 51,
+      "wrong": 0,
+      "rejected": 5,
+      "unscored": 0
+    },
+    "xp_price": {
+      "emitted": 13,
+      "labeled": 14,
+      "correct": 12,
+      "wrong": 0,
+      "rejected": 2,
+      "unscored": 1
+    },
+    "xp_enabled": {
+      "emitted": 15,
+      "labeled": 14,
+      "correct": 14,
+      "wrong": 0,
+      "rejected": 0,
+      "unscored": 1
+    },
+    "shop_visible": {
+      "emitted": 19,
+      "labeled": 19,
+      "correct": 18,
+      "wrong": 1,
+      "rejected": 0
+    }
+  },
+  "waits": {
+    "no_certified_options": 4,
+    "unknown_phase": 8,
+    "locked": 7
+  },
+  "actions": {
+    "truth_legal_xp": 2,
+    "shadow_xp": 0,
+    "truth_policy_xp": 2,
+    "missed_legal_xp": 2,
+    "shadow_xp_confirmed": 0,
+    "shadow_xp_unverifiable": 0,
+    "illegal_window_shadow": 0,
+    "planning_blocked_by_phase": 2
+  },
+  "events": [
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1182000,
+      "fields": {
+        "phase": "planning",
+        "choice": "closed",
+        "hp": null,
+        "level": 4,
+        "xp": null,
+        "gold": 25,
+        "shop_costs": [
+          1,
+          2,
+          null,
+          1,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "truth_legal_xp": true,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1237000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": 4,
+        "xp": [
+          8,
+          10
+        ],
+        "gold": 20,
+        "shop_costs": null,
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1300000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 5,
+        "xp": null,
+        "gold": 38,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": [
+        {
+          "field": "phase",
+          "slot": null,
+          "truth": "planning",
+          "predicted": "combat"
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1362000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": 5,
+        "xp": null,
+        "gold": 41,
+        "shop_costs": [
+          2,
+          null,
+          null,
+          3,
+          3
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1371000,
+      "fields": {
+        "phase": "choice",
+        "choice": "augment",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1395000,
+      "fields": {
+        "phase": "choice",
+        "choice": "augment",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1400000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 5,
+        "xp": null,
+        "gold": 50,
+        "shop_costs": [
+          2,
+          3,
+          1,
+          1,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": true,
+      "errors": [
+        {
+          "field": "phase",
+          "slot": null,
+          "truth": "planning",
+          "predicted": "combat"
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1419000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 6,
+        "xp": null,
+        "gold": 40,
+        "shop_costs": [
+          2,
+          null,
+          1,
+          null,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1487000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": 6,
+        "xp": [
+          2,
+          36
+        ],
+        "gold": 50,
+        "shop_costs": [
+          1,
+          3,
+          1,
+          2,
+          3
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1612000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": 7,
+        "xp": [
+          0,
+          60
+        ],
+        "gold": 32,
+        "shop_costs": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1669000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": 7,
+        "xp": [
+          2,
+          60
+        ],
+        "gold": 40,
+        "shop_costs": [
+          3,
+          3,
+          3,
+          3,
+          null
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1732000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 7,
+        "xp": [
+          4,
+          60
+        ],
+        "gold": 53,
+        "shop_costs": [
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 1969000,
+      "fields": {
+        "phase": null,
+        "choice": "closed",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": null,
+        "xp_enabled": null,
+        "shop_visible": false
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2032000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": 8,
+        "xp": null,
+        "gold": 40,
+        "shop_costs": [
+          null,
+          null,
+          4,
+          3,
+          null
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2087000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 8,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": null,
+        "shop_costs": [
+          4,
+          1,
+          2,
+          null,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2150000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": null,
+        "level": 8,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 60,
+        "shop_costs": [
+          4,
+          1,
+          2,
+          2,
+          1
+        ],
+        "xp_price": 4,
+        "xp_enabled": true,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2219000,
+      "fields": {
+        "phase": "choice",
+        "choice": "component_anvil",
+        "hp": null,
+        "level": null,
+        "xp": null,
+        "gold": null,
+        "shop_costs": null,
+        "xp_price": 4,
+        "xp_enabled": false,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "no_certified_options",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": [
+        {
+          "field": "shop_visible",
+          "slot": null,
+          "truth": false,
+          "predicted": true
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2362000,
+      "fields": {
+        "phase": "combat",
+        "choice": "closed",
+        "hp": 1,
+        "level": null,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 0,
+        "shop_costs": [
+          2,
+          2,
+          3,
+          3,
+          null
+        ],
+        "xp_price": null,
+        "xp_enabled": false,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "locked",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "part": 8,
+      "pts_ms": 2500000,
+      "fields": {
+        "phase": null,
+        "choice": null,
+        "hp": null,
+        "level": null,
+        "xp": [
+          8,
+          68
+        ],
+        "gold": 1,
+        "shop_costs": [
+          3,
+          null,
+          null,
+          null,
+          3
+        ],
+        "xp_price": null,
+        "xp_enabled": false,
+        "shop_visible": true
+      },
+      "suggestion": "wait",
+      "reason": "unknown_phase",
+      "shadow_option": null,
+      "truth_legal_xp": false,
+      "errors": []
+    }
+  ]
+}

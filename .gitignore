@@ -3,6 +3,8 @@ __pycache__/
 out/
 previous/
 data/restore.json
+.venv/
+.venv-*/
 
 # Private replay material: never commit or upload as a CI artifact.
 data/private/

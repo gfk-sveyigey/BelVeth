@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "id": "s19:19.2:standard:ordinary-purchase-v1",
+  "season": 19,
+  "mode": "standard",
+  "patch": "19.2",
+  "hotfix": {
+    "reference_update": "2026-12-18",
+    "replay_build": null,
+    "status": "build_unverified",
+    "regional_build_equivalence": "unverified"
+  },
+  "status": "conditional_offline",
+  "sources": {
+    "patch": {
+      "uri": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/",
+      "status": "official_patch_delta"
+    },
+    "roster": {
+      "path": "data/roster/s19.json",
+      "status": "versioned_reference"
+    },
+    "authorization": {
+      "path": "data/m0/source.json",
+      "status": "project_registered"
+    },
+    "transactions": {
+      "path": "data/m2/p3-events.json",
+      "status": "annotated_frame_pairs"
+    },
+    "receipt_audit": {
+      "path": "data/rules/s19-19.2-receipt-audit.json",
+      "status": "manual_single_review"
+    },
+    "patch_19_1": {
+      "uri": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+      "status": "official_patch_delta"
+    },
+    "m0_purchase": {
+      "path": "data/m0/p1-round-1-4.json",
+      "status": "reviewed_partial_snapshot"
+    }
+  },
+  "window": {
+    "phase": "planning",
+    "choice": "closed",
+    "shop_slots": 5,
+    "status": "supported_subset"
+  },
+  "identity_fee": {
+    "require_unique_roster_identity": true,
+    "require_direct_fee": true,
+    "status": "four_identified_one_gold_pairs",
+    "roster_fields": {
+      "price": "cost",
+      "shop_tier": "tier"
+    },
+    "roster_entries": 94,
+    "seven_gold_units": [
+      "纳什男爵",
+      "洛",
+      "史密奇",
+      "娑娜"
+    ],
+    "cost_counts": {
+      "1": 15,
+      "2": 18,
+      "3": 16,
+      "4": 22,
+      "5": 19,
+      "7": 4
+    }
+  },
+  "gold": {
+    "require_affordable": true,
+    "debit": "direct_fee",
+    "status": "five_one_gold_pairs"
+  },
+  "bench": {
+    "slots": 9,
+    "require_complete_occupancy": true,
+    "minimum_free": 1,
+    "status": "annotated_pairs_only"
+  },
+  "merge": {
+    "max_owned_one_star_copies_before": 1,
+    "status": "excluded_from_supported_path"
+  },
+  "exceptions": {
+    "unknown_build_or_applicability": "wait",
+    "full_bench_or_unknown_occupancy": "wait",
+    "automatic_merge_or_unknown_owned_copies": "wait",
+    "modified_price_free_offer_or_special_shop": "wait",
+    "combat_or_modal_or_foreign_view": "wait"
+  },
+  "patch_notes": {
+    "unlock_shop": {
+      "source": "patch_19_1",
+      "status": "official_delta",
+      "scope": "eligible unlock",
+      "rule": "Absent before unlock. Guaranteed rightmost slot on next refresh. Same names share a pool and sold copies return. An unowned unlock can fall to 20% of its normal appearance rate after repeated skips, with normal rate restored by a purchase."
+    },
+    "legendary_pool": {
+      "source": "patch_19_1",
+      "status": "official_delta",
+      "scope": "legendary units",
+      "rule": "Nine copies per unit, including units priced above five gold."
+    },
+    "good_fourtune": {
+      "source": "patch",
+      "status": "official_delta",
+      "scope": "Good FOURtune",
+      "rule": "19.2 shop lock fix."
+    },
+    "crest_crown_overflow": {
+      "source": "patch",
+      "status": "official_delta",
+      "scope": "Crests/Crowns rewards only",
+      "rule": "Reward units can overflow onto the board if bench is full."
+    },
+    "aim_high": {
+      "source": "patch",
+      "status": "official_delta",
+      "scope": "Aim High",
+      "rule": "Seven-gold return is post-purchase; no prepayment discount."
+    },
+    "ordinary_full_bench_merge": {
+      "source": null,
+      "status": "unverified",
+      "scope": "ordinary shop",
+      "rule": null
+    },
+    "unlock_contest": {
+      "source": "patch_19_1",
+      "status": "official_delta",
+      "scope": "4/5-cost unlocks",
+      "rule": "Appearance reduced after three owned copies when few players have unlocked the unit; normal odds return with four unlocks."
+    },
+    "smeech_unlock": {
+      "source": "patch",
+      "status": "official_delta",
+      "scope": "Smeech unlock",
+      "rule": "19.2 mid-patch notes record restoration of the initially missing R&B condition."
+    }
+  }
+}

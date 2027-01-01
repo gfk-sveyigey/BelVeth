@@ -1,0 +1,812 @@
+{
+  "split": "holdout",
+  "frames": [
+    {
+      "id": "fresh-272697",
+      "file": "qitu-p1-p1-272697.png",
+      "sha256": "a81b9e6b8ad7c06e4557d5fc31fed9e7d50bfa2ee393325bcfd042ddc6962e15",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 272697,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "loading",
+      "view": "not_applicable",
+      "visibility": {
+        "top": "not_applicable",
+        "economy": "not_applicable",
+        "shop": "not_applicable",
+        "board": "not_applicable",
+        "bench": "not_applicable",
+        "sidebar": "not_applicable"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            254,
+            18,
+            1012,
+            695
+          ],
+          "note": "八张载入卡"
+        }
+      ]
+    },
+    {
+      "id": "fresh-665917",
+      "file": "qitu-p1-p1-665917.png",
+      "sha256": "3bc71412610679fe494631dd81ef267bed8f510fd8c958cadb40785d9f5a66d2",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 665917,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "carousel",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "not_applicable",
+        "board": "not_applicable",
+        "bench": "not_applicable",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "public",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "公共选秀环"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "蓝色按钮近似回返控件，不能单独判断侦察或开店"
+        }
+      ]
+    },
+    {
+      "id": "fresh-931608",
+      "file": "qitu-p1-p1-931608.png",
+      "sha256": "9fc94503186e50aac97ec200f59054b1af6d1507b8491b7f1e5ccddcd621c820",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 931608,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "partial",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "levelup",
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "己方名条，吉祥物遮住中央棋子"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "五槽与经济可见"
+        },
+        {
+          "xyxy": [
+            1076,
+            322,
+            1210,
+            371
+          ],
+          "note": "等级通知"
+        }
+      ]
+    },
+    {
+      "id": "fresh-1450676",
+      "file": "qitu-p1-p1-1450676.png",
+      "sha256": "09a108257b30dd853cf7b3e9bcef26cc8b1d6fc06e5727a900dd7813db272569",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 1450676,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "partial",
+        "bench": "partial",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "augment",
+      "evidence": [
+        {
+          "xyxy": [
+            230,
+            110,
+            1055,
+            573
+          ],
+          "note": "三张半透明强化卡"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "五槽仍可读"
+        }
+      ]
+    },
+    {
+      "id": "fresh-1555676",
+      "file": "qitu-p1-p1-1555676.png",
+      "sha256": "88b05f2ddee70744c2a3494a893dd224c211b91aef4d1ad7d8f61fcfff98fcbf",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 1555676,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "prep",
+      "view": "scout",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "other",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "回返按钮"
+        },
+        {
+          "xyxy": [
+            235,
+            346,
+            890,
+            530
+          ],
+          "note": "两名玩家小小英雄名条与他方场地"
+        }
+      ]
+    },
+    {
+      "id": "fresh-2161563",
+      "file": "qitu-p1-p1-2161563.png",
+      "sha256": "ee8617c9aae5f76124527c3cb20331f84ad304a60a18d33cfe2def3a2f30739a",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 2161563,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "transition",
+      "view": "unknown",
+      "visibility": {
+        "top": "hidden",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "hidden",
+        "bench": "hidden",
+        "sidebar": "hidden"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "unknown"
+      },
+      "overlay": "execution",
+      "evidence": [
+        {
+          "xyxy": [
+            0,
+            65,
+            940,
+            705
+          ],
+          "note": "处决动画覆盖局内区域"
+        }
+      ]
+    },
+    {
+      "id": "fresh-2166030",
+      "file": "qitu-p1-p1-2166030.png",
+      "sha256": "9dec064502316cb6e34b9a14f7f4bd2d25c17f3f0dcb7dad62981aed1626746d",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 2166030,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "combat",
+      "view": "post_elimination",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "other",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            1174,
+            108,
+            1280,
+            545
+          ],
+          "note": "灰色高亮己方头像，-13，淘汰红叉"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "已显示其他玩家棋盘及回返控件"
+        }
+      ]
+    },
+    {
+      "id": "fresh-2168297",
+      "file": "qitu-p1-p1-2168297.png",
+      "sha256": "9fa1f4d943c57066dd29fa652cd2c8b5e09f72743517245a419e9ee2749eae0e",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1MZ2zzZEmz",
+        "part": 1,
+        "cid": 44905204107,
+        "time_ms": 2168297,
+        "time_basis": "source_pts"
+      },
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "phase": "results",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "not_applicable",
+        "board": "hidden",
+        "bench": "hidden",
+        "sidebar": "partial"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": "placement",
+      "evidence": [
+        {
+          "xyxy": [
+            539,
+            184,
+            740,
+            428
+          ],
+          "note": "第七名与继续观看入口"
+        }
+      ]
+    },
+    {
+      "id": "p8-1969000",
+      "file": "burst720-8-1969-2.png",
+      "sha256": "e3590e14a4dd48c918a40d59b05385df6a6799fbe256b59dce21b335adbad929",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 8,
+        "cid": 44923488000,
+        "time_ms": 1969000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P8-late-game",
+      "phase": "transition",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "unknown",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": "carousel_entry",
+      "evidence": [
+        {
+          "xyxy": [
+            470,
+            0,
+            812,
+            38
+          ],
+          "note": "选秀标识高亮，原对局棋盘仍存在"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "齿形底部控件"
+        },
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "本帧尚未显示环形候选"
+        }
+      ]
+    },
+    {
+      "id": "p8-2219000",
+      "file": "burst720-8-2219-2.png",
+      "sha256": "c80b3b0012c40abe6c68e9da7a6e5583d110d307a91d8f7dec41e91ccc6d2cbb",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 8,
+        "cid": 44923488000,
+        "time_ms": 2219000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P8-late-game",
+      "phase": "prep",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "equipment",
+      "evidence": [
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "底部是四件装备选项，非商店"
+        }
+      ]
+    },
+    {
+      "id": "p9-316000",
+      "file": "burst720-9-316-2.png",
+      "sha256": "d74c7b4c681074a4b43ad8091f1234d0c812a2ad2ac7a41cabf4b77cba5f5bde",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 9,
+        "cid": 44924014315,
+        "time_ms": 316000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P9-observed-game",
+      "phase": "carousel",
+      "view": "unknown",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "not_applicable",
+        "board": "not_applicable",
+        "bench": "not_applicable",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "unknown",
+        "observed_player": "unknown",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "public",
+        "bench": "unknown",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "公共环形棋子和装备用于复验"
+        },
+        {
+          "xyxy": [
+            470,
+            0,
+            812,
+            38
+          ],
+          "note": "顶栏选秀事件"
+        }
+      ]
+    },
+    {
+      "id": "p9-850000",
+      "file": "burst720-9-850-2.png",
+      "sha256": "885eeb12d163f5c7b9d8b0b6fc69c78143cd6759c955b544cb9514e2512c829d",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 9,
+        "cid": 44924014315,
+        "time_ms": 850000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P9-observed-game",
+      "phase": "prep",
+      "view": "scout",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "other",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            1174,
+            108,
+            1280,
+            545
+          ],
+          "note": "本机高亮头像仍为35血"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "回返按钮"
+        },
+        {
+          "xyxy": [
+            665,
+            381,
+            761,
+            428
+          ],
+          "note": "本机名条在他方棋盘"
+        }
+      ]
+    },
+    {
+      "id": "p7-665000",
+      "file": "bv720-7-665.png",
+      "sha256": "537504238dd2fb2ef343b5e7f1bdc09fc3229b3248450fba9797fa3307d73442",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 7,
+        "cid": 44921785194,
+        "time_ms": 665000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P7-observed-game",
+      "phase": "combat",
+      "view": "own",
+      "visibility": {
+        "top": "visible",
+        "economy": "visible",
+        "shop": "visible",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "partial"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "self",
+        "economy": "self",
+        "shop": "self",
+        "board": "self",
+        "bench": "self",
+        "sidebar": "shared"
+      },
+      "overlay": "detail",
+      "evidence": [
+        {
+          "xyxy": [
+            232,
+            80,
+            1000,
+            496
+          ],
+          "note": "双方交战，己方小小英雄在左"
+        },
+        {
+          "xyxy": [
+            175,
+            580,
+            998,
+            720
+          ],
+          "note": "仍可见五槽"
+        },
+        {
+          "xyxy": [
+            1110,
+            116,
+            1280,
+            588
+          ],
+          "note": "棋子详情挡住右栏"
+        }
+      ]
+    },
+    {
+      "id": "p7-960000",
+      "file": "bv720-7-960.png",
+      "sha256": "bf0afb25790c1d45ee5fe451c0c627b9e692c89e4f1fca5ee17b5343ee0dbb06",
+      "size": [
+        1280,
+        720
+      ],
+      "source": {
+        "bvid": "BV1xK2kzwE2a",
+        "part": 7,
+        "cid": 44921785194,
+        "time_ms": 960000,
+        "time_basis": "approx_seek"
+      },
+      "match": "BV1xK2kzwE2a-P7-observed-game",
+      "phase": "prep",
+      "view": "scout",
+      "visibility": {
+        "top": "visible",
+        "economy": "hidden",
+        "shop": "hidden",
+        "board": "visible",
+        "bench": "visible",
+        "sidebar": "visible"
+      },
+      "owners": {
+        "local_player": "self",
+        "observed_player": "other",
+        "economy": "unknown",
+        "shop": "unknown",
+        "board": "other",
+        "bench": "other",
+        "sidebar": "shared"
+      },
+      "overlay": null,
+      "evidence": [
+        {
+          "xyxy": [
+            1174,
+            108,
+            1280,
+            545
+          ],
+          "note": "本机头像仍显示 56 血"
+        },
+        {
+          "xyxy": [
+            550,
+            624,
+            729,
+            681
+          ],
+          "note": "回返按钮"
+        },
+        {
+          "xyxy": [
+            785,
+            385,
+            880,
+            431
+          ],
+          "note": "本机名条与对方棋盘同时出现"
+        }
+      ]
+    }
+  ]
+}

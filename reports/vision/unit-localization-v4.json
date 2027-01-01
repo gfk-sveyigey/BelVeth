@@ -1,0 +1,59 @@
+{
+  "development": {
+    "matches": 3,
+    "board": {
+      "frames": 9,
+      "target_visibility_not_annotated": 47,
+      "complete_frames": 6,
+      "complete_units": 38,
+      "partial_units": 12,
+      "known_identities": 1,
+      "unknown_identities": 49,
+      "partial_known_grid": 0,
+      "complete_known_grid": 0,
+      "target_visibility_clear": 3
+    },
+    "bench": {
+      "frames": 9,
+      "target_visibility_not_annotated": 24,
+      "complete_frames": 4,
+      "complete_units": 12,
+      "partial_units": 15,
+      "known_identities": 0,
+      "unknown_identities": 27,
+      "slot_unknown": 14,
+      "slot_occupied": 27,
+      "slot_empty": 40,
+      "target_visibility_clear": 3
+    }
+  },
+  "holdout": {
+    "matches": 4,
+    "board": {
+      "frames": 9,
+      "target_visibility_not_annotated": 13,
+      "complete_frames": 5,
+      "complete_units": 22,
+      "partial_units": 11,
+      "known_identities": 1,
+      "unknown_identities": 32,
+      "partial_known_grid": 4,
+      "complete_known_grid": 0,
+      "target_visibility_clear": 19,
+      "target_visibility_partial": 1
+    },
+    "bench": {
+      "frames": 9,
+      "target_visibility_not_annotated": 16,
+      "complete_frames": 4,
+      "complete_units": 22,
+      "partial_units": 6,
+      "known_identities": 1,
+      "unknown_identities": 27,
+      "slot_occupied": 28,
+      "slot_empty": 31,
+      "slot_unknown": 22,
+      "target_visibility_clear": 12
+    }
+  }
+}

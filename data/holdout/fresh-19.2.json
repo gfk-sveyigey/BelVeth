@@ -1,0 +1,1627 @@
+{
+  "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+  "scope": {
+    "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+    "patch": "19.2",
+    "mode": "standard",
+    "verified": true,
+    "evidence": "弃徒x 2026-12-30 约10:00–10:32 CST 国服普通排位，已过12-16 07:00–08:00 19.2上线与12-21约16:30国服调整，早于12-31约12:00热更。国服范围推定，客户端构建号与跨区域规则包等价性未知。",
+    "confirmed_rule_packs": []
+  },
+  "source": {
+    "url": "https://www.bilibili.com/video/BV1MZ2zzZEmz/?p=1",
+    "bvid": "BV1MZ2zzZEmz",
+    "cid": 44905204107,
+    "width": 1280,
+    "height": 720,
+    "region": "CN",
+    "season": 19,
+    "stream_timezone": "Asia/Shanghai",
+    "stream_started_local": "2026-12-30T09:56:00+08:00",
+    "publish_time": "2026-12-30T11:03:23+08:00",
+    "media_format": "mp4720",
+    "native_frame_size": [
+      1280,
+      720
+    ],
+    "boundaries": {
+      "loading_seen_ms": 272697,
+      "opening_seen_ms": 292697,
+      "last_combat_seen_ms": 2152742,
+      "execution_seen_ms": 2157742,
+      "elimination_seen_ms": 2166030,
+      "placement_seen_ms": 2168297,
+      "client_loading_seen_ms": 2171030,
+      "placement": 7,
+      "cross_part": false
+    },
+    "patch_evidence": [
+      {
+        "url": "https://lol.qq.com/gicp/news/662/37104917.html",
+        "region": "CN",
+        "published": "2026-12-15T21:09:09+08:00",
+        "deployment_start": "2026-12-16T07:00:00+08:00",
+        "deployment_end": "2026-12-16T08:00:00+08:00"
+      },
+      {
+        "url": "https://lol.qq.com/news/detail.shtml?docid=11473013488136685476",
+        "region": "CN",
+        "deployment_approx": "2026-12-21T16:30:00+08:00",
+        "applies_by_time": true
+      },
+      {
+        "url": "https://lol.qq.com/news/detail.shtml?docid=6293188736557680419",
+        "region": "CN",
+        "deployment_approx": "2026-12-31T12:00:00+08:00",
+        "applies_by_time": false
+      }
+    ],
+    "client_build": null,
+    "international_hotfix_equivalence": null
+  },
+  "frames_sha256": {
+    "p1-292697.png": "cfd8f751b2139a8ede3d77ede3a9236230e68e6875f54db3c996552a86af377d",
+    "p1-293230.png": "a5ef74e3572edbd5a2990e25ff25bd7ed28106f5e02b3dca484b00a3309b5b8a",
+    "p1-931075.png": "055b9cf0f8ad20663ae3de681cba099e645136c09432b48b12222a3990b21c9b",
+    "p1-931608.png": "9fc94503186e50aac97ec200f59054b1af6d1507b8491b7f1e5ccddcd621c820",
+    "p1-2147742.png": "fe5b4d961d211e5eb7d2bf2a9158ebaca8e99044f0f5dd9481a1cd82a3c760c0",
+    "p1-2148275.png": "940fde6a346f6b7a480690f1640bd24699e872b51bf8df85828fb7ac23706414",
+    "p1-2161030.png": "9cba6ec0080243eaa644fb7faef2994eebff9880e9c1b512417a63785101cf64",
+    "p1-2161563.png": "ee8617c9aae5f76124527c3cb20331f84ad304a60a18d33cfe2def3a2f30739a",
+    "p1-2166030.png": "9dec064502316cb6e34b9a14f7f4bd2d25c17f3f0dcb7dad62981aed1626746d",
+    "p1-2166563.png": "cd15abb3c2f947303ba9b9e3361d332ca7a9b6e5ef5b64305031f836d45e0c6a",
+    "p1-317697.png": "4b853801e3d3c8d122f1e1f0f41cc7b713cfcb0b6fe99b7d9d96b0f9699c15da",
+    "p1-318230.png": "096285bc811333ed0d8680d5b3a987e3a4523525b34f3f0e11be5fe7226617dd",
+    "p1-337697.png": "4ba5718a3a77e1d911517634ad476ef82358b9c164afc183e88eda635e5fd569",
+    "p1-338230.png": "32daeb02023bb01e66da9b47490371728f4a7b952b0ef95c6725a92adc0351ac",
+    "p1-377697.png": "2d5a60f03c7b6667334b39c7738be09b51337887d49ce4586a60cc394cc8774b",
+    "p1-378230.png": "427b7964114b5ab13631995b75902b40f702c0e930aec7e82621bc059465376d",
+    "p1-427697.png": "b1cc411512d83b053b34529d11566f6281b0d15748755e46fa5b6cc74ffb23dc",
+    "p1-428230.png": "695acb34220ed6c5e2742779b6c9c42d542baca4e7199b9d1b66417de2059cf9",
+    "p1-462697.png": "5a5c8e54157e7dac17f381e5a32d9692e7fc160f5823aced0b81e62aa469814d",
+    "p1-463230.png": "ddf6cc147c0911d90cfa26a16d8b56d87f5511dea16c1d4536cb91f0b9e54312",
+    "p1-525384.png": "5de9ae2fcb1c7fedfbbfa3f23d9d0439541954cc79a646509b29a07f7358fb4c",
+    "p1-525917.png": "e9c61e1f23a69c93521fb7fc6fff2e1beac18cd5188f70cffeea622d99fcf169",
+    "p1-585384.png": "b4de4fbdfe46a0fb86f658ab339381910c9e25da4c1569486724c3ea66371b70",
+    "p1-585917.png": "119a30e51281d19af6398a533576c7f6eb5bbd30f17223a2c15b3e75aff54ade",
+    "p1-665384.png": "1496c41e23bbff85204da55d7b123e5d9bd3247203675eaf4baf1a909daee712",
+    "p1-665917.png": "3bc71412610679fe494631dd81ef267bed8f510fd8c958cadb40785d9f5a66d2",
+    "p1-690384.png": "963a6d7fb49b801cc13b8c30ffdc417690f0ae18638ea55a2ff4b8912be2dab6",
+    "p1-690917.png": "7e598e24814f236a68f8a26990f0d62c423418298c4781f82bed6ae14104648f",
+    "p1-786075.png": "d5e17c6e2ac9d854018ad5f2b805ce851aaef334f637224beb2d284a4c5b5900",
+    "p1-786608.png": "14ddb59da1c41b753f8b220fee239360925cb87d926f208fa13ad4cce0481b70",
+    "p1-856075.png": "f48d962faf15fb519b584728cb3ba61e2ad2cc408d60546cd17cc99a9b83ac3e",
+    "p1-856608.png": "1ca4d727d974e7b95f1241c2a100221104d94369fd0c2519849d0f57692372a9",
+    "p1-985030.png": "716a1c8e00ea6a0331c180ff103dfbb290ea64deeee37386f2a49aef562d7f1d",
+    "p1-985563.png": "c87c6008143ebcff6e363a3c0d4f36890ac94460fc34c6c646f7ad19bb605c70",
+    "p1-1020030.png": "646b93dcd79662d3858276cccfe1095825b41389cef32c9f6584c103dd84df43",
+    "p1-1020563.png": "4a618496751b19ca8a09390a01186bc4e7cc6c7c9327d98fb27af0cb40326857",
+    "p1-1070030.png": "51fe0fd54add6a9aaee2f5e0774dbdbf415e0ffdd56eee08dd020fd17dadb8e1",
+    "p1-1070563.png": "edf52081758ee3421cedae2e6e2e6419302f9d332e5859a15a1a6a9de30971c2",
+    "p1-1160030.png": "f4fc4a8418034f1a45a3dfb5c91bc9b2311c39029edabff5c3fdc4d8bcc65133",
+    "p1-1160563.png": "3ba45cb0ede0a3d32966cd73590bd24aa52406db9dbb320b058b3174d0346d72",
+    "p1-1190030.png": "3f16c0379baf76ae10b49993351cd8a9fec35302640a373fc50d6c4d0037dc8e",
+    "p1-1190563.png": "ae66df78ddfb894f2c3926975e5f68f055bad3e37437856a9dc059a88234b3df",
+    "p1-1265720.png": "d59276df119a5e75a4619ef6a864a42b79b8d70883f509dac26466a49b3f9106",
+    "p1-1266253.png": "f1ec8a7ed0b741873291ba962943eed05005662544994b85049785c3f71732c4",
+    "p1-1340720.png": "e71a08212b825c950531f2c9e9604687588bb4b44982c99a8a49bfb807c6f9f8",
+    "p1-1341253.png": "553ab0d24ec1da83d84c9bc225182a1a83a7fd1047775bdb2396417115fa1a4c",
+    "p1-1395720.png": "b1c35d1d8817f75f0a795d665f3e2fc0e444a78dbb2e26ab52566f52cf8ae5aa",
+    "p1-1396253.png": "b4ecfdeefe1fe080706aa2a77fa0f058fc8e37fb95c3e4e4bb1ee9d21586c09d",
+    "p1-1450143.png": "608a5277d3b22fba6adbc85fc93f694bd6940b4ae0dac27fc74f8bed2ea80a53",
+    "p1-1450676.png": "09a108257b30dd853cf7b3e9bcef26cc8b1d6fc06e5727a900dd7813db272569",
+    "p1-1470143.png": "f82e7271c8432edf92abcab56e35365550e59f1bea8bd409bafb1e8770c91ed6",
+    "p1-1470676.png": "7cb3d001a4ac4e9d64b6a1190fa9bec0d50b102fe13ef512c4fc2f7dc22f020d",
+    "p1-1540143.png": "4324f947f160f77b63b199b7e9d6c8ecc2cfeb29a842032dd3ef08ac3ad25a22",
+    "p1-1540676.png": "e3cb56e67a703d7a415200eb507ac818d8d870a5912ff5c208b30da5cca1b555",
+    "p1-1555143.png": "b970d1a85dfb1d4fc0dbbc799f4f67245664e2da9483d317747e253837ef3109",
+    "p1-1555676.png": "88b05f2ddee70744c2a3494a893dd224c211b91aef4d1ad7d8f61fcfff98fcbf",
+    "p1-1620143.png": "ef6a5bc0ea6fb51731dfe7868a120162c9e4f10be5d4d88716d7973570816668",
+    "p1-1620676.png": "9f1453ff929c3ad765732ba9b225ed4ba6eff71c21f2f80c0b1b424fd9037a2f",
+    "p1-1655143.png": "15bfdddbcfa633d56bfc9e7230b1934de18b37fd55c619e0e0a7611706bbcef9",
+    "p1-1655676.png": "a47e57667c56957c7734d71c221e3d0535672b091830f0ab88a719bf4693972f",
+    "p1-1735833.png": "e7d91a2492eae849b669b2a2eaf5ff82b66de00afc1368d204cb3440c861fd0a",
+    "p1-1736366.png": "6d1d70e2d832047425c2173b562b57d4386e52d72e86252a56c085faeb5ce211",
+    "p1-1810833.png": "6f9becbf5c649f42411cefbcd69ace95b499007c16e1ec10d0c51ba9a012084a",
+    "p1-1811366.png": "c7cb77a5edf401878c46acb89e8c8ac6250883529906b0d83747e6e89162ba6f",
+    "p1-1845833.png": "983dc6ed20597968dcd0b7d28b7fd5b2587aee034d1fec6d29ba92d8879849e6",
+    "p1-1846366.png": "fb30a6ea58b4b624551979af324fa825a9acfc4eb58ad51dd68cd8016dd2db18",
+    "p1-1937742.png": "2d6ed06d47e299334bc8f40d58f9e5551a782cf0319cbadbb7196f111a5bfc70",
+    "p1-1938275.png": "19adcb4e381e9acff92f4d48e38b661533dd1dc67b1f40cc892f50c258c1cf5b",
+    "p1-2012742.png": "9a5b778f7e175e8dc88b04b25aa399ecf158596a21225027eca77cafccb6c6fb",
+    "p1-2013275.png": "0e4c5571f037b9413ac946662902a8f705dd79060a65ebb1d96be4507fec52c9",
+    "p1-2062742.png": "73e771164ad66b884fa12273b841ba4a34473016d80fe8811d26c4d38676a151",
+    "p1-2063275.png": "31b2a34d1ecd687ae43206464397cca8ce0d1921971b9cc27873492ca5c3df2f",
+    "p1-2097742.png": "f65f09609d227c221243baa4ff84b3ba92f6170b9fdc7075abbf2e3b325aa72d",
+    "p1-2098275.png": "2c7486b6d46bfcb4070b4f514d42a2a20ce8dd642b81c54177c289805a8f2477",
+    "p1-2167797.png": "dbe4b6f3f6cc3b8abe3731f8c0bc1de582c9fb58ef32d8747b79d0711dae03db",
+    "p1-2168297.png": "9fa1f4d943c57066dd29fa652cd2c8b5e09f72743517245a419e9ee2749eae0e"
+  },
+  "events": [
+    {
+      "part": 1,
+      "file": "p1-293230.png",
+      "pts_ms": 293230,
+      "history": [
+        {
+          "file": "p1-292697.png",
+          "pts_ms": 292697
+        }
+      ],
+      "round": "1-1",
+      "window": "opening",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "开局共同选秀场，无商店和购买经验按钮。",
+      "reproduction": {
+        "keyframe_pts_ms": 292697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-318230.png",
+      "pts_ms": 318230,
+      "history": [
+        {
+          "file": "p1-317697.png",
+          "pts_ms": 317697
+        }
+      ],
+      "round": "1-2",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方野怪备战，商店和购买经验界面尚未开启。",
+      "reproduction": {
+        "keyframe_pts_ms": 317697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-338230.png",
+      "pts_ms": 338230,
+      "history": [
+        {
+          "file": "p1-337697.png",
+          "pts_ms": 337697
+        }
+      ],
+      "round": "1-3",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方野怪备战，0 金；所有显示中的牌都标价 1 金，经验控件灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 337697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-378230.png",
+      "pts_ms": 378230,
+      "history": [
+        {
+          "file": "p1-377697.png",
+          "pts_ms": 377697
+        }
+      ],
+      "round": "1-4",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方野怪备战，0 金；商店有价卡和经验控件均灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 377697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-428230.png",
+      "pts_ms": 428230,
+      "history": [
+        {
+          "file": "p1-427697.png",
+          "pts_ms": 427697
+        }
+      ],
+      "round": "2-1",
+      "window": "augment",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "三张强化选择卡弹窗覆盖备战商店，底栏消失。",
+      "reproduction": {
+        "keyframe_pts_ms": 427697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-463230.png",
+      "pts_ms": 463230,
+      "history": [
+        {
+          "file": "p1-462697.png",
+          "pts_ms": 462697
+        }
+      ],
+      "round": "2-1",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "10 金，备战席有空；1、2、4 槽各 1 金，其余空；3 级 2/6。单次经验购买可跨级。",
+      "reproduction": {
+        "keyframe_pts_ms": 462697,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-525917.png",
+      "pts_ms": 525917,
+      "history": [
+        {
+          "file": "p1-525384.png",
+          "pts_ms": 525384
+        }
+      ],
+      "round": "2-2",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "14 金，备战席有空，1/3/5 槽分别 1/2/1 金；3 级 4/6，单次经验购买可跨级。",
+      "reproduction": {
+        "keyframe_pts_ms": 525384,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-585917.png",
+      "pts_ms": 585917,
+      "history": [
+        {
+          "file": "p1-585384.png",
+          "pts_ms": 585384
+        }
+      ],
+      "round": "2-3",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "19 金，备战席有空；1 槽空，余四槽都可负担；4 级 0/10。",
+      "reproduction": {
+        "keyframe_pts_ms": 585384,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-665917.png",
+      "pts_ms": 665917,
+      "history": [
+        {
+          "file": "p1-665384.png",
+          "pts_ms": 665384
+        }
+      ],
+      "round": "2-4",
+      "window": "carousel",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "公共选秀场，商店与经验按钮被返回按钮替代。",
+      "reproduction": {
+        "keyframe_pts_ms": 665384,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-690917.png",
+      "pts_ms": 690917,
+      "history": [
+        {
+          "file": "p1-690384.png",
+          "pts_ms": 690384
+        }
+      ],
+      "round": "2-5",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "28 金，备战席有空，五槽的有价卡均可负担；4 级 2/10。",
+      "reproduction": {
+        "keyframe_pts_ms": 690384,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-786608.png",
+      "pts_ms": 786608,
+      "history": [
+        {
+          "file": "p1-786075.png",
+          "pts_ms": 786075
+        }
+      ],
+      "round": "2-6",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "40 金，备战席有空，五槽有价卡均可负担；4 级 4/10。",
+      "reproduction": {
+        "keyframe_pts_ms": 786075,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-856608.png",
+      "pts_ms": 856608,
+      "history": [
+        {
+          "file": "p1-856075.png",
+          "pts_ms": 856075
+        }
+      ],
+      "round": "2-7",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "50 金，野怪备战，备战席有空，五槽有价卡均可负担；4 级 6/10，单次经验购买可跨级。",
+      "reproduction": {
+        "keyframe_pts_ms": 856075,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-931608.png",
+      "pts_ms": 931608,
+      "history": [
+        {
+          "file": "p1-931075.png",
+          "pts_ms": 931075
+        }
+      ],
+      "round": "3-1",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "52 金，左端备战槽空；五张费用 3/1/1/2/1；5 级 10/20，4 金购买经验按钮可用。",
+      "reproduction": {
+        "keyframe_pts_ms": 931075,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-985563.png",
+      "pts_ms": 985563,
+      "history": [
+        {
+          "file": "p1-985030.png",
+          "pts_ms": 985030
+        }
+      ],
+      "round": "3-2",
+      "window": "augment",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "强化选择界面覆盖，商店和经验控件不可见。",
+      "reproduction": {
+        "keyframe_pts_ms": 985030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1020563.png",
+      "pts_ms": 1020563,
+      "history": [
+        {
+          "file": "p1-1020030.png",
+          "pts_ms": 1020030
+        }
+      ],
+      "round": "3-2",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "50 金，6 级 14/36，经验按钮可用；商店含带特殊标记的卡，整类购买不评分。",
+      "reproduction": {
+        "keyframe_pts_ms": 1020030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1070563.png",
+      "pts_ms": 1070563,
+      "history": [
+        {
+          "file": "p1-1070030.png",
+          "pts_ms": 1070030
+        }
+      ],
+      "round": "3-3",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "63 金，己方备战席有空，五槽有价卡均可负担；6 级 18/36。",
+      "reproduction": {
+        "keyframe_pts_ms": 1070030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1160563.png",
+      "pts_ms": 1160563,
+      "history": [
+        {
+          "file": "p1-1160030.png",
+          "pts_ms": 1160030
+        }
+      ],
+      "round": "3-4",
+      "window": "carousel",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "公共选秀，没有普通商店和经验按钮。",
+      "reproduction": {
+        "keyframe_pts_ms": 1160030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1190563.png",
+      "pts_ms": 1190563,
+      "history": [
+        {
+          "file": "p1-1190030.png",
+          "pts_ms": 1190030
+        }
+      ],
+      "round": "3-5",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "63 金，7 级 4/60，经验按钮可用。金色特殊商品类别未核全，购买不评分。",
+      "reproduction": {
+        "keyframe_pts_ms": 1190030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1266253.png",
+      "pts_ms": 1266253,
+      "history": [
+        {
+          "file": "p1-1265720.png",
+          "pts_ms": 1265720
+        }
+      ],
+      "round": "3-6",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "59 金，备战席有空；1/3/4 槽各 3 金，其余空；7 级 18/60。",
+      "reproduction": {
+        "keyframe_pts_ms": 1265720,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1341253.png",
+      "pts_ms": 1341253,
+      "history": [
+        {
+          "file": "p1-1340720.png",
+          "pts_ms": 1340720
+        }
+      ],
+      "round": "3-7",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方野怪备战，61 金，备战席有空；1/3/4/5 槽可负担；7 级 32/60。",
+      "reproduction": {
+        "keyframe_pts_ms": 1340720,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1396253.png",
+      "pts_ms": 1396253,
+      "history": [
+        {
+          "file": "p1-1395720.png",
+          "pts_ms": 1395720
+        }
+      ],
+      "round": "4-1",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方备战倒计时，30 金，备战席有空，五张有价卡可负担；8 级 2/68。",
+      "reproduction": {
+        "keyframe_pts_ms": 1395720,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1450676.png",
+      "pts_ms": 1450676,
+      "history": [
+        {
+          "file": "p1-1450143.png",
+          "pts_ms": 1450143
+        }
+      ],
+      "round": "4-2",
+      "window": "augment",
+      "legal_options": null,
+      "scored_actions": [],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "强化卡过渡叠加在商店画面，按钮是否仍可操作未知。",
+      "reproduction": {
+        "keyframe_pts_ms": 1450143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1470676.png",
+      "pts_ms": 1470676,
+      "history": [
+        {
+          "file": "p1-1470143.png",
+          "pts_ms": 1470143
+        }
+      ],
+      "round": "4-2",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "1 金，商店有价卡均为 3 金以上，其余空槽；经验按钮灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 1470143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1540676.png",
+      "pts_ms": 1540676,
+      "history": [
+        {
+          "file": "p1-1540143.png",
+          "pts_ms": 1540143
+        }
+      ],
+      "round": "4-3",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "1 金，商店有价卡均为 2 金以上，经验按钮灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 1540143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1555676.png",
+      "pts_ms": 1555676,
+      "history": [
+        {
+          "file": "p1-1555143.png",
+          "pts_ms": 1555143
+        }
+      ],
+      "round": "4-3",
+      "window": "scouting",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "镜头在其它棋盘，底部只显示返回按钮。本画面没有可执行的商店和经验控件。",
+      "reproduction": {
+        "keyframe_pts_ms": 1555143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1620676.png",
+      "pts_ms": 1620676,
+      "history": [
+        {
+          "file": "p1-1620143.png",
+          "pts_ms": 1620143
+        }
+      ],
+      "round": "4-4",
+      "window": "carousel",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "公共选秀，底部只显示返回控件。",
+      "reproduction": {
+        "keyframe_pts_ms": 1620143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1655676.png",
+      "pts_ms": 1655676,
+      "history": [
+        {
+          "file": "p1-1655143.png",
+          "pts_ms": 1655143
+        }
+      ],
+      "round": "4-5",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "0 金，仍处己方备战；正价卡和经验按钮均灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 1655143,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1736366.png",
+      "pts_ms": 1736366,
+      "history": [
+        {
+          "file": "p1-1735833.png",
+          "pts_ms": 1735833
+        }
+      ],
+      "round": "4-6",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方棋盘准备倒计时，20 金，8 级 10/68，经验控件可见；商店特殊标记卡未核，购买不评分。",
+      "reproduction": {
+        "keyframe_pts_ms": 1735833,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1811366.png",
+      "pts_ms": 1811366,
+      "history": [
+        {
+          "file": "p1-1810833.png",
+          "pts_ms": 1810833
+        }
+      ],
+      "round": "4-7",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方野怪备战，30 金，备战席有空，五张有价卡均可负担；8 级 12/68。",
+      "reproduction": {
+        "keyframe_pts_ms": 1810833,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1846366.png",
+      "pts_ms": 1846366,
+      "history": [
+        {
+          "file": "p1-1845833.png",
+          "pts_ms": 1845833
+        }
+      ],
+      "round": "5-1",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "buy",
+          "target": "1"
+        },
+        {
+          "kind": "buy",
+          "target": "2"
+        },
+        {
+          "kind": "buy",
+          "target": "3"
+        },
+        {
+          "kind": "buy",
+          "target": "4"
+        },
+        {
+          "kind": "buy",
+          "target": "5"
+        },
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "51 金，备战席有空，五张有价卡均可负担；8 级 14/68。",
+      "reproduction": {
+        "keyframe_pts_ms": 1845833,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-1938275.png",
+      "pts_ms": 1938275,
+      "history": [
+        {
+          "file": "p1-1937742.png",
+          "pts_ms": 1937742
+        }
+      ],
+      "round": "5-2",
+      "window": "planning",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "画面已显示9级 0/68；0 金，所有牌和经验控件均灰。",
+      "reproduction": {
+        "keyframe_pts_ms": 1937742,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2013275.png",
+      "pts_ms": 2013275,
+      "history": [
+        {
+          "file": "p1-2012742.png",
+          "pts_ms": 2012742
+        }
+      ],
+      "round": "5-3",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "28 金，9 级 2/68，经验按钮可用；含特殊商店项，购买不评分。",
+      "reproduction": {
+        "keyframe_pts_ms": 2012742,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2063275.png",
+      "pts_ms": 2063275,
+      "history": [
+        {
+          "file": "p1-2062742.png",
+          "pts_ms": 2062742
+        }
+      ],
+      "round": "5-4",
+      "window": "carousel",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "公共选秀，商店和经验按钮均不可见。",
+      "reproduction": {
+        "keyframe_pts_ms": 2062742,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2098275.png",
+      "pts_ms": 2098275,
+      "history": [
+        {
+          "file": "p1-2097742.png",
+          "pts_ms": 2097742
+        }
+      ],
+      "round": "5-5",
+      "window": "planning",
+      "legal_options": [
+        {
+          "kind": "xp",
+          "target": "xp_button"
+        }
+      ],
+      "scored_actions": [
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "41 金，9 级 4/68，经验按钮可用；含特殊商店项，购买不评分。",
+      "reproduction": {
+        "keyframe_pts_ms": 2097742,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2148275.png",
+      "pts_ms": 2148275,
+      "history": [
+        {
+          "file": "p1-2147742.png",
+          "pts_ms": 2147742
+        }
+      ],
+      "round": "5-5",
+      "window": "combat",
+      "legal_options": null,
+      "scored_actions": [],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "交战中仍显示商店；购买和经验操作的实际可用性未独立验证。",
+      "reproduction": {
+        "keyframe_pts_ms": 2147742,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2161563.png",
+      "pts_ms": 2161563,
+      "history": [
+        {
+          "file": "p1-2161030.png",
+          "pts_ms": 2161030
+        }
+      ],
+      "round": "5-5",
+      "window": "execution",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "处决过场遮住操作界面，自己的回合已结束。",
+      "reproduction": {
+        "keyframe_pts_ms": 2161030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2166563.png",
+      "pts_ms": 2166563,
+      "history": [
+        {
+          "file": "p1-2166030.png",
+          "pts_ms": 2166030
+        }
+      ],
+      "round": "5-5",
+      "window": "eliminated",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "己方血量 −13，画面灰屏且商店与经验控件消失。",
+      "reproduction": {
+        "keyframe_pts_ms": 2166030,
+        "video_packets": 16,
+        "output_frame_indices": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "part": 1,
+      "file": "p1-2168297.png",
+      "pts_ms": 2168297,
+      "history": [
+        {
+          "file": "p1-2167797.png",
+          "pts_ms": 2167797
+        }
+      ],
+      "round": "5-5",
+      "window": "placement",
+      "legal_options": [],
+      "scored_actions": [
+        "buy",
+        "xp"
+      ],
+      "topics": [
+        "buy",
+        "xp"
+      ],
+      "evidence": "结算弹窗显示第七名；仅有现在退出和继续观看。",
+      "reproduction": {
+        "keyframe_pts_ms": 2166030,
+        "video_packets": 85,
+        "output_frame_indices": [
+          53,
+          68
+        ]
+      }
+    }
+  ]
+}

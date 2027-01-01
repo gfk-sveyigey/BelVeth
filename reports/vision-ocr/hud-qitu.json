@@ -1,0 +1,929 @@
+{
+  "anchor_sha256": "376dca5ff735d35d0317a7dca22a08e8b05ab454665e4538ba891aa0a759d68f",
+  "weights_sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
+  "load_ms": 19487.382,
+  "first_frame_ms": 187.098,
+  "warm_ms": {
+    "all": {
+      "n": 8,
+      "p50_ms": 1236.01,
+      "p95_ms": 5336.048
+    },
+    "pve_combat": {
+      "n": 1,
+      "p50_ms": 92.288,
+      "p95_ms": 92.288
+    },
+    "pve_prep": {
+      "n": 1,
+      "p50_ms": 4147.55,
+      "p95_ms": 4147.55
+    },
+    "carousel": {
+      "n": 1,
+      "p50_ms": 820.895,
+      "p95_ms": 820.895
+    },
+    "prep+levelup_toast": {
+      "n": 1,
+      "p50_ms": 5336.048,
+      "p95_ms": 5336.048
+    },
+    "prep+augment_transition": {
+      "n": 1,
+      "p50_ms": 5050.76,
+      "p95_ms": 5050.76
+    },
+    "prep": {
+      "n": 1,
+      "p50_ms": 58.45,
+      "p95_ms": 58.45
+    },
+    "combat": {
+      "n": 1,
+      "p50_ms": 1651.124,
+      "p95_ms": 1651.124
+    },
+    "results+placement": {
+      "n": 1,
+      "p50_ms": 33.063,
+      "p95_ms": 33.063
+    }
+  },
+  "scores": {
+    "all": {
+      "gold": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 7,
+        "negative_denominator": 1,
+        "correct": 2,
+        "wrong": 0,
+        "rejected": 5,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "carousel": {
+      "gold": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "combat": {
+      "gold": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "fresh-BV1MZ2zzZEmz-p1-match1": {
+      "gold": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 7,
+        "negative_denominator": 1,
+        "correct": 2,
+        "wrong": 0,
+        "rejected": 5,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 4,
+        "negative_denominator": 5,
+        "correct": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "loading": {
+      "gold": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "prep": {
+      "gold": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "prep+augment_transition": {
+      "gold": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "prep+levelup_toast": {
+      "gold": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "pve_combat": {
+      "gold": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 1,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "pve_prep": {
+      "gold": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "hp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 1,
+        "negative_denominator": 0,
+        "correct": 1,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    },
+    "results+placement": {
+      "gold": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "level": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      },
+      "xp": {
+        "denominator": 0,
+        "negative_denominator": 1,
+        "correct": 0,
+        "wrong": 0,
+        "rejected": 0,
+        "false_positive": 0
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "p1-272697.png",
+      "sha256": "a81b9e6b8ad7c06e4557d5fc31fed9e7d50bfa2ee393325bcfd042ddc6962e15",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "loading",
+      "elapsed_ms": 187.098,
+      "visibility": "unknown",
+      "truth": {},
+      "absent": [
+        "gold",
+        "level",
+        "xp",
+        "hp"
+      ],
+      "hud": {
+        "gold": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "level": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "xp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    },
+    {
+      "file": "p1-318230.png",
+      "sha256": "096285bc811333ed0d8680d5b3a987e3a4523525b34f3f0e11be5fe7226617dd",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "pve_combat",
+      "elapsed_ms": 92.288,
+      "visibility": "unknown",
+      "truth": {
+        "hp": 100
+      },
+      "absent": [
+        "gold",
+        "level",
+        "xp"
+      ],
+      "hud": {
+        "gold": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "level": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "xp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    },
+    {
+      "file": "p1-342697.png",
+      "sha256": "ad26e1141ceff83e65701a3ed28b0b3d3ee56ca7968708b0f1095dae181387d9",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "pve_prep",
+      "elapsed_ms": 4147.55,
+      "visibility": "visible",
+      "truth": {
+        "gold": 0,
+        "level": 2,
+        "xp": {
+          "current": 0,
+          "threshold": 2
+        },
+        "hp": 100
+      },
+      "absent": [],
+      "hud": {
+        "gold": {
+          "status": "known",
+          "value": 0,
+          "evidence_box": [
+            634,
+            589,
+            659,
+            607
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "level": {
+          "status": "known",
+          "value": 2,
+          "evidence_box": [
+            182,
+            588,
+            211,
+            606
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "xp": {
+          "status": "known",
+          "value": {
+            "current": 0,
+            "threshold": 2
+          },
+          "evidence_box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "hp": {
+          "status": "known",
+          "value": 100,
+          "evidence_box": [
+            1190,
+            230,
+            1219,
+            255
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        }
+      }
+    },
+    {
+      "file": "p1-665917.png",
+      "sha256": "3bc71412610679fe494631dd81ef267bed8f510fd8c958cadb40785d9f5a66d2",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "carousel",
+      "elapsed_ms": 820.895,
+      "visibility": "unknown",
+      "truth": {
+        "hp": 88
+      },
+      "absent": [
+        "gold",
+        "level",
+        "xp"
+      ],
+      "hud": {
+        "gold": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "level": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "xp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "hp": {
+          "status": "known",
+          "value": 88,
+          "evidence_box": [
+            1190,
+            392,
+            1219,
+            417
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        }
+      }
+    },
+    {
+      "file": "p1-931608.png",
+      "sha256": "9fc94503186e50aac97ec200f59054b1af6d1507b8491b7f1e5ccddcd621c820",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "prep+levelup_toast",
+      "elapsed_ms": 5336.048,
+      "visibility": "visible",
+      "truth": {
+        "gold": 52,
+        "level": 5,
+        "xp": {
+          "current": 10,
+          "threshold": 20
+        },
+        "hp": 77
+      },
+      "absent": [],
+      "hud": {
+        "gold": {
+          "status": "known",
+          "value": 52,
+          "evidence_box": [
+            634,
+            589,
+            659,
+            607
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "level": {
+          "status": "known",
+          "value": 5,
+          "evidence_box": [
+            182,
+            588,
+            211,
+            606
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "xp": {
+          "status": "known",
+          "value": {
+            "current": 10,
+            "threshold": 20
+          },
+          "evidence_box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": [
+            1190,
+            500,
+            1219,
+            525
+          ],
+          "reason": "ocr_rejected",
+          "method": "pp-ocrv5-mobile"
+        }
+      }
+    },
+    {
+      "file": "p1-1450676.png",
+      "sha256": "09a108257b30dd853cf7b3e9bcef26cc8b1d6fc06e5727a900dd7813db272569",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "prep+augment_transition",
+      "elapsed_ms": 5050.76,
+      "visibility": "visible",
+      "truth": {
+        "gold": 30,
+        "level": 8,
+        "xp": {
+          "current": 4,
+          "threshold": 68
+        },
+        "hp": 22
+      },
+      "absent": [],
+      "hud": {
+        "gold": {
+          "status": "known",
+          "value": 30,
+          "evidence_box": [
+            634,
+            589,
+            659,
+            607
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "level": {
+          "status": "known",
+          "value": 8,
+          "evidence_box": [
+            182,
+            588,
+            211,
+            606
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "xp": {
+          "status": "known",
+          "value": {
+            "current": 4,
+            "threshold": 68
+          },
+          "evidence_box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    },
+    {
+      "file": "p1-1555676.png",
+      "sha256": "88b05f2ddee70744c2a3494a893dd224c211b91aef4d1ad7d8f61fcfff98fcbf",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "prep",
+      "elapsed_ms": 58.45,
+      "visibility": "unknown",
+      "truth": {
+        "hp": 22
+      },
+      "absent": [
+        "gold",
+        "level",
+        "xp"
+      ],
+      "hud": {
+        "gold": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "level": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "xp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    },
+    {
+      "file": "p1-2148275.png",
+      "sha256": "940fde6a346f6b7a480690f1640bd24699e872b51bf8df85828fb7ac23706414",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "combat",
+      "elapsed_ms": 1651.124,
+      "visibility": "visible",
+      "truth": {
+        "gold": 42,
+        "level": 9,
+        "xp": {
+          "current": 4,
+          "threshold": 68
+        },
+        "hp": 1
+      },
+      "absent": [],
+      "hud": {
+        "gold": {
+          "status": "known",
+          "value": 42,
+          "evidence_box": [
+            634,
+            589,
+            659,
+            607
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "level": {
+          "status": "known",
+          "value": 9,
+          "evidence_box": [
+            182,
+            588,
+            211,
+            606
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "xp": {
+          "status": "known",
+          "value": {
+            "current": 4,
+            "threshold": 68
+          },
+          "evidence_box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "reason": null,
+          "method": "pp-ocrv5-mobile"
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    },
+    {
+      "file": "p1-2168297.png",
+      "sha256": "9fa1f4d943c57066dd29fa652cd2c8b5e09f72743517245a419e9ee2749eae0e",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "scene": "results+placement",
+      "elapsed_ms": 33.063,
+      "visibility": "unknown",
+      "truth": {},
+      "absent": [
+        "gold",
+        "level",
+        "xp"
+      ],
+      "hud": {
+        "gold": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "level": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "xp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        },
+        "hp": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "reason": "anchor_unresolved",
+          "method": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2496 @@
+{
+  "version": 1,
+  "split": "holdout",
+  "sources": {
+    "qitu-p1": {
+      "bvid": "BV1MZ2zzZEmz",
+      "part": 1,
+      "cid": 44905204107,
+      "player": "弃徒x",
+      "patch": "国服 19.2 + 12-21 调整（按时间推定），精确构建未知",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "split": "holdout",
+      "use": "仅私有留出核验，独立训练授权未知",
+      "url": "https://www.bilibili.com/video/BV1MZ2zzZEmz/?p=1"
+    }
+  },
+  "board_detection_frame_ids": [
+    "qitu-p1-342697"
+  ],
+  "frames": [
+    {
+      "id": "qitu-p1-272697",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-272697.png",
+      "sha256": "a81b9e6b8ad7c06e4557d5fc31fed9e7d50bfa2ee393325bcfd042ddc6962e15",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 272697,
+      "seek_ms": null,
+      "scene": {
+        "client": "loading",
+        "phase": "loading",
+        "round_text": null,
+        "view": "not_applicable",
+        "owners": {
+          "local_player": "unknown",
+          "observed_player": "unknown",
+          "board": "not_applicable",
+          "shop": "unknown",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              254,
+              18,
+              1012,
+              695
+            ],
+            "note": "八张载入卡片，无局内商店或棋盘"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "not_applicable",
+        "xyxy": null,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "not_applicable",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": []
+      }
+    },
+    {
+      "id": "qitu-p1-318230",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-318230.png",
+      "sha256": "096285bc811333ed0d8680d5b3a987e3a4523525b34f3f0e11be5fe7226617dd",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 318230,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "pve_combat",
+        "round_text": "1-2",
+        "view": "own",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "source_player",
+          "board": "source_player",
+          "shop": "unknown",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "1-2；场上两边单位血量有缺口"
+          },
+          {
+            "xyxy": [
+              490,
+              174,
+              587,
+              214
+            ],
+            "note": "弃徒的小小英雄名条"
+          },
+          {
+            "xyxy": [
+              176,
+              580,
+              998,
+              720
+            ],
+            "note": "底部仍可见布景，未显示商店面板"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "hidden",
+        "xyxy": null,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          324,
+          115,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "side": "own",
+            "xyxy": [
+              383,
+              305,
+              433,
+              356
+            ],
+            "foot_xy": [
+              402,
+              348
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              459,
+              315,
+              514,
+              361
+            ],
+            "foot_xy": [
+              480,
+              350
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              365,
+              286,
+              520,
+              365
+            ],
+            "note": "交战运动中，落脚点按可见接地点试标，未纳入完整集"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-342697",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-342697.png",
+      "sha256": "ad26e1141ceff83e65701a3ed28b0b3d3ee56ca7968708b0f1095dae181387d9",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 342697,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "pve_prep",
+        "round_text": "1-3",
+        "view": "own",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "source_player",
+          "board": "source_player",
+          "shop": "source_player",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "1-3 倒计时与逐边列阵"
+          },
+          {
+            "xyxy": [
+              238,
+              332,
+              342,
+              464
+            ],
+            "note": "弃徒小小英雄名条"
+          },
+          {
+            "xyxy": [
+              176,
+              580,
+              998,
+              720
+            ],
+            "note": "槽 2 和 4 有空底板"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "visible",
+        "xyxy": [
+          176,
+          580,
+          998,
+          720
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "state": "present",
+            "shown_name": "韦鲁斯",
+            "shown_cost": 1,
+            "xyxy": [
+              320,
+              617,
+              451,
+              720
+            ],
+            "appearance": "gray",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                422,
+                697,
+                449,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  321,
+                  638,
+                  323,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  27,
+                  35,
+                  33
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  401,
+                  698,
+                  419,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  25,
+                  38,
+                  51
+                ]
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "empty",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": [
+              451,
+              617,
+              586,
+              720
+            ],
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "present",
+            "shown_name": "妮蔻",
+            "shown_cost": 1,
+            "xyxy": [
+              586,
+              617,
+              721,
+              720
+            ],
+            "appearance": "gray",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                691,
+                697,
+                718,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  590,
+                  638,
+                  592,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  32,
+                  31,
+                  32
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  670,
+                  698,
+                  688,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  25,
+                  39,
+                  49
+                ]
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "empty",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": [
+              721,
+              617,
+              855,
+              720
+            ],
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "present",
+            "shown_name": "韦鲁斯",
+            "shown_cost": 1,
+            "xyxy": [
+              855,
+              617,
+              991,
+              720
+            ],
+            "appearance": "gray",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                961,
+                697,
+                988,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  860,
+                  638,
+                  862,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  26,
+                  28,
+                  28
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  940,
+                  698,
+                  958,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  27,
+                  39,
+                  51
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": true,
+        "roi_xyxy": [
+          324,
+          115,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "side": "pve",
+            "xyxy": [
+              484,
+              148,
+              522,
+              185
+            ],
+            "foot_xy": [
+              500,
+              182
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              506,
+              189,
+              557,
+              230
+            ],
+            "foot_xy": [
+              540,
+              224
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "pve",
+            "xyxy": [
+              648,
+              188,
+              700,
+              230
+            ],
+            "foot_xy": [
+              685,
+              224
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              359,
+              409,
+              400,
+              470
+            ],
+            "foot_xy": [
+              381,
+              458
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              451,
+              401,
+              517,
+              468
+            ],
+            "foot_xy": [
+              464,
+              456
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": []
+      }
+    },
+    {
+      "id": "qitu-p1-665917",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-665917.png",
+      "sha256": "3bc71412610679fe494631dd81ef267bed8f510fd8c958cadb40785d9f5a66d2",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 665917,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "carousel",
+        "round_text": "2-4",
+        "view": "unknown",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "unknown",
+          "board": "public",
+          "shop": "unknown",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              126,
+              55,
+              1135,
+              719
+            ],
+            "note": "公共选秀环、携装标记与候选棋子"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "not_applicable",
+        "xyxy": null,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "not_applicable",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": []
+      }
+    },
+    {
+      "id": "qitu-p1-931608",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-931608.png",
+      "sha256": "9fc94503186e50aac97ec200f59054b1af6d1507b8491b7f1e5ccddcd621c820",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 931608,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "prep",
+        "round_text": "3-1",
+        "view": "own",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "source_player",
+          "board": "source_player",
+          "shop": "source_player",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [
+          {
+            "type": "levelup_toast",
+            "xyxy": [
+              1076,
+              322,
+              1210,
+              371
+            ],
+            "note": "本帧显示 5 级"
+          }
+        ],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "3-1 倒计时和棋盘上场数"
+          },
+          {
+            "xyxy": [
+              589,
+              173,
+              712,
+              330
+            ],
+            "note": "弃徒小小英雄与棋子重叠"
+          },
+          {
+            "xyxy": [
+              176,
+              580,
+              998,
+              720
+            ],
+            "note": "五槽牌名、直接费用"
+          },
+          {
+            "xyxy": [
+              1076,
+              322,
+              1210,
+              371
+            ],
+            "note": "右栏可见升级提示"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "visible",
+        "xyxy": [
+          176,
+          580,
+          998,
+          720
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "state": "present",
+            "shown_name": "玛尔扎哈",
+            "shown_cost": 3,
+            "xyxy": [
+              320,
+              617,
+              451,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                422,
+                697,
+                449,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  321,
+                  638,
+                  323,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  34,
+                  42,
+                  51
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  401,
+                  698,
+                  419,
+                  713
+                ],
+                "family": "blue",
+                "rgb_median": [
+                  26,
+                  55,
+                  87
+                ]
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "present",
+            "shown_name": "妮蔻",
+            "shown_cost": 1,
+            "xyxy": [
+              451,
+              617,
+              586,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                557,
+                697,
+                584,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  456,
+                  638,
+                  458,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  23,
+                  23,
+                  26
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  536,
+                  698,
+                  554,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  26,
+                  39,
+                  48
+                ]
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "present",
+            "shown_name": "凯南",
+            "shown_cost": 1,
+            "xyxy": [
+              586,
+              617,
+              721,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                691,
+                697,
+                718,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  590,
+                  638,
+                  592,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  27,
+                  33,
+                  34
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  670,
+                  698,
+                  688,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  24,
+                  37,
+                  47
+                ]
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "present",
+            "shown_name": "卡尔萨斯",
+            "shown_cost": 2,
+            "xyxy": [
+              721,
+              617,
+              855,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                826,
+                697,
+                853,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  725,
+                  638,
+                  727,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  45,
+                  53,
+                  48
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  805,
+                  698,
+                  823,
+                  713
+                ],
+                "family": "green",
+                "rgb_median": [
+                  15,
+                  66,
+                  38
+                ]
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "present",
+            "shown_name": "韦鲁斯",
+            "shown_cost": 1,
+            "xyxy": [
+              855,
+              617,
+              991,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                961,
+                697,
+                988,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  860,
+                  638,
+                  862,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  27,
+                  28,
+                  30
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  940,
+                  698,
+                  958,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  28,
+                  37,
+                  47
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": [
+          324,
+          115,
+          965,
+          480
+        ],
+        "units": [
+          {
+            "side": "own",
+            "xyxy": [
+              496,
+              242,
+              546,
+              311
+            ],
+            "foot_xy": [
+              524,
+              300
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              786,
+              285,
+              830,
+              355
+            ],
+            "foot_xy": [
+              808,
+              343
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              699,
+              366,
+              748,
+              457
+            ],
+            "foot_xy": [
+              728,
+              449
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          },
+          {
+            "side": "own",
+            "xyxy": [
+              869,
+              391,
+              924,
+              454
+            ],
+            "foot_xy": [
+              905,
+              447
+            ],
+            "identity_status": "unknown",
+            "grid_status": "not_annotated"
+          }
+        ],
+        "ignore": [
+          {
+            "xyxy": [
+              588,
+              218,
+              708,
+              340
+            ],
+            "note": "小小英雄遮住中央棋子；不补全隐藏轮廓和落脚点"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-1450676",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-1450676.png",
+      "sha256": "09a108257b30dd853cf7b3e9bcef26cc8b1d6fc06e5727a900dd7813db272569",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 1450676,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "prep",
+        "round_text": "4-2",
+        "view": "own",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "source_player",
+          "board": "source_player",
+          "shop": "source_player",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [
+          {
+            "type": "augment_transition",
+            "xyxy": [
+              225,
+              111,
+              1066,
+              573
+            ],
+            "note": "强化卡半透明，常规商店仍显示"
+          }
+        ],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "4-2 与倒计时"
+          },
+          {
+            "xyxy": [
+              225,
+              111,
+              1066,
+              573
+            ],
+            "note": "三张半透明强化卡遮挡棋盘和部分席位"
+          },
+          {
+            "xyxy": [
+              176,
+              580,
+              998,
+              720
+            ],
+            "note": "覆盖层下方仍可见五张牌和直接价签"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "visible",
+        "xyxy": [
+          176,
+          580,
+          998,
+          720
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "state": "present",
+            "shown_name": "佐伊",
+            "shown_cost": 1,
+            "xyxy": [
+              320,
+              617,
+              451,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                422,
+                697,
+                449,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  321,
+                  638,
+                  323,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  30,
+                  35,
+                  40
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  401,
+                  698,
+                  419,
+                  713
+                ],
+                "family": "slate",
+                "rgb_median": [
+                  26,
+                  36,
+                  48
+                ]
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "present",
+            "shown_name": "梅尔",
+            "shown_cost": 4,
+            "xyxy": [
+              451,
+              617,
+              586,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                557,
+                697,
+                584,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  456,
+                  638,
+                  458,
+                  687
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  44,
+                  11,
+                  49
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  536,
+                  698,
+                  554,
+                  713
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  111,
+                  13,
+                  89
+                ]
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "present",
+            "shown_name": "阿萝拉",
+            "shown_cost": 4,
+            "xyxy": [
+              586,
+              617,
+              721,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                691,
+                697,
+                718,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  590,
+                  638,
+                  592,
+                  687
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  65,
+                  21,
+                  57
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  670,
+                  698,
+                  688,
+                  713
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  109,
+                  14,
+                  89
+                ]
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "present",
+            "shown_name": "玛尔扎哈",
+            "shown_cost": 3,
+            "xyxy": [
+              721,
+              617,
+              855,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                826,
+                697,
+                853,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  725,
+                  638,
+                  727,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  35,
+                  42,
+                  52
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  805,
+                  698,
+                  823,
+                  713
+                ],
+                "family": "blue",
+                "rgb_median": [
+                  26,
+                  54,
+                  90
+                ]
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "present",
+            "shown_name": "希瓦娜",
+            "shown_cost": 4,
+            "xyxy": [
+              855,
+              617,
+              991,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                961,
+                697,
+                988,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  860,
+                  638,
+                  862,
+                  687
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  63,
+                  15,
+                  45
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  940,
+                  698,
+                  958,
+                  713
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  107,
+                  13,
+                  85
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              225,
+              111,
+              1066,
+              573
+            ],
+            "note": "叠加层遮挡；本帧不作棋子定位评分"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-1555676",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-1555676.png",
+      "sha256": "88b05f2ddee70744c2a3494a893dd224c211b91aef4d1ad7d8f61fcfff98fcbf",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 1555676,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "prep",
+        "round_text": "4-3",
+        "view": "scout",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "opponent",
+          "board": "opponent",
+          "shop": "unknown",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "4-3 与倒计时"
+          },
+          {
+            "xyxy": [
+              263,
+              346,
+              360,
+              390
+            ],
+            "note": "所看玩家东东电竞一口"
+          },
+          {
+            "xyxy": [
+              785,
+              372,
+              882,
+              410
+            ],
+            "note": "己方小小英雄名条"
+          },
+          {
+            "xyxy": [
+              552,
+              626,
+              728,
+              680
+            ],
+            "note": "底部返回图标，五槽未显示"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "hidden",
+        "xyxy": null,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "hidden",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "hidden",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "visible",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              379,
+              112,
+              934,
+              280
+            ],
+            "note": "对方棋子可见，右上重叠且未逐个标注"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-2148275",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-2148275.png",
+      "sha256": "940fde6a346f6b7a480690f1640bd24699e872b51bf8df85828fb7ac23706414",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 2148275,
+      "seek_ms": null,
+      "scene": {
+        "client": "in_game",
+        "phase": "combat",
+        "round_text": "5-5",
+        "view": "own",
+        "owners": {
+          "local_player": "source_player",
+          "observed_player": "source_player",
+          "board": "source_player",
+          "shop": "source_player",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [],
+        "evidence": [
+          {
+            "xyxy": [
+              474,
+              0,
+              808,
+              38
+            ],
+            "note": "5-5 与战斗画面"
+          },
+          {
+            "xyxy": [
+              330,
+              148,
+              964,
+              546
+            ],
+            "note": "技能特效覆盖单位轮廓"
+          },
+          {
+            "xyxy": [
+              176,
+              580,
+              998,
+              720
+            ],
+            "note": "前三槽牌面和价签、末两槽空底板"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "visible",
+        "xyxy": [
+          176,
+          580,
+          998,
+          720
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "state": "present",
+            "shown_name": "斯维因",
+            "shown_cost": 3,
+            "xyxy": [
+              320,
+              617,
+              451,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                422,
+                697,
+                449,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  321,
+                  638,
+                  323,
+                  687
+                ],
+                "family": "low_chroma",
+                "rgb_median": [
+                  43,
+                  54,
+                  64
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  401,
+                  698,
+                  419,
+                  713
+                ],
+                "family": "blue",
+                "rgb_median": [
+                  33,
+                  65,
+                  112
+                ]
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "present",
+            "shown_name": "蔚",
+            "shown_cost": 5,
+            "xyxy": [
+              451,
+              617,
+              586,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                557,
+                697,
+                584,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  456,
+                  638,
+                  458,
+                  687
+                ],
+                "family": "gold",
+                "rgb_median": [
+                  85,
+                  79,
+                  37
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  536,
+                  698,
+                  554,
+                  713
+                ],
+                "family": "gold",
+                "rgb_median": [
+                  143,
+                  85,
+                  17
+                ]
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "present",
+            "shown_name": "希瓦娜",
+            "shown_cost": 4,
+            "xyxy": [
+              586,
+              617,
+              721,
+              720
+            ],
+            "appearance": "color",
+            "price_evidence": {
+              "method": "manual_visible_price",
+              "xyxy": [
+                691,
+                697,
+                718,
+                717
+              ]
+            },
+            "color_evidence": {
+              "frame_edge": {
+                "status": "visible",
+                "xyxy": [
+                  590,
+                  638,
+                  592,
+                  687
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  67,
+                  23,
+                  63
+                ]
+              },
+              "name_band": {
+                "status": "visible",
+                "xyxy": [
+                  670,
+                  698,
+                  688,
+                  713
+                ],
+                "family": "violet",
+                "rgb_median": [
+                  109,
+                  15,
+                  88
+                ]
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "empty",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": [
+              721,
+              617,
+              855,
+              720
+            ],
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "empty",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": [
+              855,
+              617,
+              991,
+              720
+            ],
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "partial",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": [
+          {
+            "xyxy": [
+              330,
+              148,
+              964,
+              546
+            ],
+            "note": "交战特效和互遮，未逐个标注"
+          }
+        ]
+      }
+    },
+    {
+      "id": "qitu-p1-2168297",
+      "source": "qitu-p1",
+      "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+      "file": "qitu-p1-p1-2168297.png",
+      "sha256": "9fa1f4d943c57066dd29fa652cd2c8b5e09f72743517245a419e9ee2749eae0e",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "native_video_size": [
+        1280,
+        720
+      ],
+      "raster": "unscaled_video_frame",
+      "pts_ms": 2168297,
+      "seek_ms": null,
+      "scene": {
+        "client": "results",
+        "phase": "results",
+        "round_text": "5-5",
+        "view": "unknown",
+        "owners": {
+          "local_player": "unknown",
+          "observed_player": "unknown",
+          "board": "unknown",
+          "shop": "unknown",
+          "hud": "unknown",
+          "bench": "unknown",
+          "sidebar": "unknown"
+        },
+        "overlays": [
+          {
+            "type": "placement",
+            "xyxy": [
+              539,
+              184,
+              740,
+              428
+            ],
+            "note": "第七名，仅见继续观看入口"
+          }
+        ],
+        "evidence": [
+          {
+            "xyxy": [
+              539,
+              184,
+              740,
+              428
+            ],
+            "note": "灰屏及第七名，两按钮含继续观看"
+          },
+          {
+            "xyxy": [
+              282,
+              104,
+              1021,
+              570
+            ],
+            "note": "结算前景覆盖背景棋盘"
+          }
+        ]
+      },
+      "shop": {
+        "visibility": "not_applicable",
+        "xyxy": null,
+        "slots": [
+          {
+            "slot": 1,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": "not_applicable",
+            "shown_name": null,
+            "shown_cost": null,
+            "xyxy": null,
+            "price_evidence": null,
+            "color_evidence": {
+              "frame_edge": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              },
+              "name_band": {
+                "status": "not_applicable",
+                "xyxy": null,
+                "family": null,
+                "rgb_median": null
+              }
+            }
+          }
+        ]
+      },
+      "board": {
+        "visibility": "hidden",
+        "scope": "battlefield_units",
+        "complete": false,
+        "roi_xyxy": null,
+        "units": [],
+        "ignore": []
+      }
+    }
+  ]
+}

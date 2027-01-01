@@ -51,7 +51,7 @@ def snapshot(s):
     return dict(gold=s.gold, hp=s.hp, xp=s.xp, line=s.line, cards=s.cards.copy(), streak=s.streak)
 
 
-def game(seed,weights,opening,trace=None,position=None):
+def game(seed,weights,opening,trace=None,position=None,prepare=None,prepare_seats=None, specialties=None):
     rng=random.Random(seed);ss=[Seat(gold=opening,line=rng.randrange(3)) for _ in weights];dead=[]
     for r in range(90):
         alive=[i for i in range(len(ss)) if ss[i].hp>0]
@@ -61,14 +61,29 @@ def game(seed,weights,opening,trace=None,position=None):
         while len(order)>=2:
             i=order.pop(); j=next((k for k in order if k!=ss[i].previous),order[0]);order.remove(j);pairs.append((i,j))
         stale=[s.line for s in ss]
+        if specialties is not None:
+            specialties.begin_round(r, alive)
         if trace is not None: rows={}
         for i in alive:
             s=ss[i]
             if trace is not None: rows[i]={"before":snapshot(s)}
             s.gold+=income(s.gold,s.streak);s.xp+=2
-            action=policy(s,r,weights[i]);act(s,action,*draws[i][:2])
+            if specialties is not None and specialties.controls(i):
+                action = specialties.prepare(s, r, i, weights[i], *draws[i][:2])
+                if trace is not None:
+                    rows[i]["specialties"] = specialties.records[i]
+            elif prepare is None or (prepare_seats is not None and i not in prepare_seats):
+                action=policy(s,r,weights[i]);act(s,action,*draws[i][:2])
+            else:
+                action=prepare(s, r, i, weights[i], *draws[i][:2])
             if trace is not None: rows[i].update(action=action,prepared=snapshot(s))
         power=[s.level*3+min(s.cards[s.line],s.level*8)+draws[i][3]*9 for i,s in enumerate(ss)]
+        if specialties is not None:
+            for i in alive:
+                base = power[i]
+                power[i] += specialties.bonus(i)
+                if trace is not None:
+                    rows[i].update(base_power=base, settled_power=power[i])
         if position is not None:
             for i in alive:
                 bonus, receipt = position.prepare(i)

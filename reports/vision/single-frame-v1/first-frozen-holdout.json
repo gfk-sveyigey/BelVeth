@@ -1,0 +1,5036 @@
+{
+  "startup_ms": 27232.6,
+  "scores": {
+    "game": {
+      "labeled": 9,
+      "rejected": 4,
+      "correct": 5
+    },
+    "view": {
+      "labeled": 7,
+      "rejected": 7
+    },
+    "phase": {
+      "labeled": 9,
+      "rejected": 9
+    },
+    "shop_visibility": {
+      "labeled": 9,
+      "rejected": 4,
+      "correct": 4,
+      "wrong": 1
+    },
+    "slot_state": {
+      "labeled": 45,
+      "rejected": 23,
+      "correct": 20,
+      "wrong": 2
+    },
+    "cost_1": {
+      "labeled": 7,
+      "correct": 7
+    },
+    "cost_3": {
+      "labeled": 3,
+      "correct": 3
+    },
+    "cost_2": {
+      "labeled": 1,
+      "correct": 1
+    },
+    "cost_4": {
+      "labeled": 4,
+      "correct": 4
+    },
+    "cost_5": {
+      "labeled": 1,
+      "rejected": 1
+    }
+  },
+  "frames": [
+    {
+      "id": "qitu-p1-272697",
+      "file": "qitu-p1-p1-272697.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 272697,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "anchors_unresolved"
+        },
+        "scene": {
+          "game": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "unknown",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "unknown",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "level": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp_price": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 102.52
+      },
+      "total_ms": 173.05
+    },
+    {
+      "id": "qitu-p1-318230",
+      "file": "qitu-p1-p1-318230.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 318230,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "anchors_unresolved"
+        },
+        "scene": {
+          "game": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "unknown",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "unknown",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "level": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp_price": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 37.83
+      },
+      "total_ms": 70.65
+    },
+    {
+      "id": "qitu-p1-342697",
+      "file": "qitu-p1-p1-342697.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 342697,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "known",
+          "value": "s19-anchored",
+          "evidence_box": [
+            484,
+            0,
+            787,
+            22
+          ],
+          "method": "independent_pixel_anchors",
+          "reason": null
+        },
+        "scene": {
+          "game": {
+            "status": "known",
+            "value": "in_game",
+            "evidence_box": [
+              484,
+              0,
+              787,
+              22
+            ],
+            "method": "round_and_bottom_anchors",
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "visible",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "visible",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "known",
+            "value": 0,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9047071933746338
+          },
+          "level": {
+            "status": "known",
+            "value": 2,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9995313882827759
+          },
+          "xp": {
+            "status": "known",
+            "value": {
+              "current": 0,
+              "threshold": 2
+            },
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.7650181651115417
+          },
+          "xp_price": {
+            "status": "known",
+            "value": 4,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9968145489692688
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    321,
+                    638,
+                    323,
+                    687
+                  ],
+                  "rgb": [
+                    27,
+                    35,
+                    34
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    401,
+                    698,
+                    419,
+                    713
+                  ],
+                  "rgb": [
+                    25,
+                    38,
+                    51
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "known",
+              "value": "empty",
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    590,
+                    638,
+                    592,
+                    687
+                  ],
+                  "rgb": [
+                    32,
+                    32,
+                    32
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    670,
+                    698,
+                    688,
+                    713
+                  ],
+                  "rgb": [
+                    25,
+                    39,
+                    49
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "known",
+              "value": "empty",
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    860,
+                    638,
+                    862,
+                    687
+                  ],
+                  "rgb": [
+                    26,
+                    28,
+                    28
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    940,
+                    698,
+                    958,
+                    713
+                  ],
+                  "rgb": [
+                    27,
+                    39,
+                    51
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 1708.26
+      },
+      "total_ms": 1739.19
+    },
+    {
+      "id": "qitu-p1-665917",
+      "file": "qitu-p1-p1-665917.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 665917,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "known",
+          "value": "s19-anchored",
+          "evidence_box": [
+            484,
+            0,
+            787,
+            22
+          ],
+          "method": "independent_pixel_anchors",
+          "reason": null
+        },
+        "scene": {
+          "game": {
+            "status": "known",
+            "value": "in_game",
+            "evidence_box": [
+              484,
+              0,
+              787,
+              22
+            ],
+            "method": "round_and_bottom_anchors",
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "unknown",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "visible",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "level": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp_price": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": "color_conflict_or_ambiguity",
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    456,
+                    638,
+                    458,
+                    687
+                  ],
+                  "rgb": [
+                    229,
+                    127,
+                    85
+                  ],
+                  "candidate_costs": []
+                },
+                "name_band": {
+                  "box": [
+                    536,
+                    698,
+                    554,
+                    713
+                  ],
+                  "rgb": [
+                    41,
+                    29,
+                    68
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": "color_conflict_or_ambiguity",
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    860,
+                    638,
+                    862,
+                    687
+                  ],
+                  "rgb": [
+                    183,
+                    68,
+                    90
+                  ],
+                  "candidate_costs": []
+                },
+                "name_band": {
+                  "box": [
+                    940,
+                    698,
+                    958,
+                    713
+                  ],
+                  "rgb": [
+                    39,
+                    34,
+                    82
+                  ],
+                  "candidate_costs": [
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 21.98
+      },
+      "total_ms": 69.94
+    },
+    {
+      "id": "qitu-p1-931608",
+      "file": "qitu-p1-p1-931608.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 931608,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "known",
+          "value": "s19-anchored",
+          "evidence_box": [
+            484,
+            0,
+            787,
+            22
+          ],
+          "method": "independent_pixel_anchors",
+          "reason": null
+        },
+        "scene": {
+          "game": {
+            "status": "known",
+            "value": "in_game",
+            "evidence_box": [
+              484,
+              0,
+              787,
+              22
+            ],
+            "method": "round_and_bottom_anchors",
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "visible",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "visible",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "known",
+            "value": 52,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.997667670249939
+          },
+          "level": {
+            "status": "known",
+            "value": 5,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9994124174118042
+          },
+          "xp": {
+            "status": "known",
+            "value": {
+              "current": 10,
+              "threshold": 20
+            },
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9810961484909058
+          },
+          "xp_price": {
+            "status": "known",
+            "value": 4,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9943984150886536
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 3,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    321,
+                    638,
+                    323,
+                    687
+                  ],
+                  "rgb": [
+                    34,
+                    42,
+                    52
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    401,
+                    698,
+                    419,
+                    713
+                  ],
+                  "rgb": [
+                    26,
+                    55,
+                    87
+                  ],
+                  "candidate_costs": [
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    456,
+                    638,
+                    458,
+                    687
+                  ],
+                  "rgb": [
+                    24,
+                    23,
+                    26
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    536,
+                    698,
+                    554,
+                    713
+                  ],
+                  "rgb": [
+                    26,
+                    39,
+                    48
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    590,
+                    638,
+                    592,
+                    687
+                  ],
+                  "rgb": [
+                    27,
+                    33,
+                    34
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    670,
+                    698,
+                    688,
+                    713
+                  ],
+                  "rgb": [
+                    24,
+                    37,
+                    47
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 2,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    725,
+                    638,
+                    727,
+                    687
+                  ],
+                  "rgb": [
+                    45,
+                    53,
+                    48
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    805,
+                    698,
+                    823,
+                    713
+                  ],
+                  "rgb": [
+                    15,
+                    66,
+                    38
+                  ],
+                  "candidate_costs": [
+                    2
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    860,
+                    638,
+                    862,
+                    687
+                  ],
+                  "rgb": [
+                    28,
+                    28,
+                    30
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    940,
+                    698,
+                    958,
+                    713
+                  ],
+                  "rgb": [
+                    28,
+                    37,
+                    47
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 939.0
+      },
+      "total_ms": 981.64
+    },
+    {
+      "id": "qitu-p1-1450676",
+      "file": "qitu-p1-p1-1450676.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 1450676,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "known",
+          "value": "s19-anchored",
+          "evidence_box": [
+            484,
+            0,
+            787,
+            22
+          ],
+          "method": "independent_pixel_anchors",
+          "reason": null
+        },
+        "scene": {
+          "game": {
+            "status": "known",
+            "value": "in_game",
+            "evidence_box": [
+              484,
+              0,
+              787,
+              22
+            ],
+            "method": "round_and_bottom_anchors",
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "visible",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "visible",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "known",
+            "value": 30,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9883248805999756
+          },
+          "level": {
+            "status": "known",
+            "value": 8,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9987444877624512
+          },
+          "xp": {
+            "status": "known",
+            "value": {
+              "current": 4,
+              "threshold": 68
+            },
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.8855392336845398
+          },
+          "xp_price": {
+            "status": "known",
+            "value": 4,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9948627352714539
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 1,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    321,
+                    638,
+                    323,
+                    687
+                  ],
+                  "rgb": [
+                    30,
+                    35,
+                    40
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    401,
+                    698,
+                    419,
+                    713
+                  ],
+                  "rgb": [
+                    26,
+                    36,
+                    48
+                  ],
+                  "candidate_costs": [
+                    1
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 4,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    456,
+                    638,
+                    458,
+                    687
+                  ],
+                  "rgb": [
+                    44,
+                    12,
+                    50
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    536,
+                    698,
+                    554,
+                    713
+                  ],
+                  "rgb": [
+                    111,
+                    13,
+                    89
+                  ],
+                  "candidate_costs": [
+                    4
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 4,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    590,
+                    638,
+                    592,
+                    687
+                  ],
+                  "rgb": [
+                    65,
+                    22,
+                    57
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    670,
+                    698,
+                    688,
+                    713
+                  ],
+                  "rgb": [
+                    109,
+                    14,
+                    89
+                  ],
+                  "candidate_costs": [
+                    4
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 3,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    725,
+                    638,
+                    727,
+                    687
+                  ],
+                  "rgb": [
+                    35,
+                    42,
+                    52
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    805,
+                    698,
+                    823,
+                    713
+                  ],
+                  "rgb": [
+                    26,
+                    54,
+                    90
+                  ],
+                  "candidate_costs": [
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 4,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    860,
+                    638,
+                    862,
+                    687
+                  ],
+                  "rgb": [
+                    64,
+                    16,
+                    45
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    940,
+                    698,
+                    958,
+                    713
+                  ],
+                  "rgb": [
+                    107,
+                    13,
+                    85
+                  ],
+                  "candidate_costs": [
+                    4
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 889.96
+      },
+      "total_ms": 947.14
+    },
+    {
+      "id": "qitu-p1-1555676",
+      "file": "qitu-p1-p1-1555676.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 1555676,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "anchors_unresolved"
+        },
+        "scene": {
+          "game": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "unknown",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "unknown",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "level": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp_price": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 20.28
+      },
+      "total_ms": 62.4
+    },
+    {
+      "id": "qitu-p1-2148275",
+      "file": "qitu-p1-p1-2148275.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 2148275,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "known",
+          "value": "s19-anchored",
+          "evidence_box": [
+            484,
+            0,
+            787,
+            22
+          ],
+          "method": "independent_pixel_anchors",
+          "reason": null
+        },
+        "scene": {
+          "game": {
+            "status": "known",
+            "value": "in_game",
+            "evidence_box": [
+              484,
+              0,
+              787,
+              22
+            ],
+            "method": "round_and_bottom_anchors",
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "visible",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "visible",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "known",
+            "value": 42,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9980036020278931
+          },
+          "level": {
+            "status": "known",
+            "value": 9,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9995465278625488
+          },
+          "xp": {
+            "status": "known",
+            "value": {
+              "current": 4,
+              "threshold": 68
+            },
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9018718600273132
+          },
+          "xp_price": {
+            "status": "known",
+            "value": 4,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": "pp-ocrv5-mobile",
+            "reason": null,
+            "confidence": 0.9951609969139099
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 3,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    321,
+                    638,
+                    323,
+                    687
+                  ],
+                  "rgb": [
+                    44,
+                    54,
+                    64
+                  ],
+                  "candidate_costs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    401,
+                    698,
+                    419,
+                    713
+                  ],
+                  "rgb": [
+                    33,
+                    65,
+                    112
+                  ],
+                  "candidate_costs": [
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": "gold_tier_ambiguous",
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    456,
+                    638,
+                    458,
+                    687
+                  ],
+                  "rgb": [
+                    85,
+                    80,
+                    37
+                  ],
+                  "candidate_costs": [
+                    5,
+                    7
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    536,
+                    698,
+                    554,
+                    713
+                  ],
+                  "rgb": [
+                    143,
+                    85,
+                    17
+                  ],
+                  "candidate_costs": [
+                    5,
+                    7
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "known",
+              "value": "occupied",
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "known",
+              "value": 4,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": "edge_and_name_band_color",
+              "reason": null,
+              "color_evidence": {
+                "frame_edge": {
+                  "box": [
+                    590,
+                    638,
+                    592,
+                    687
+                  ],
+                  "rgb": [
+                    67,
+                    24,
+                    64
+                  ],
+                  "candidate_costs": [
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "name_band": {
+                  "box": [
+                    670,
+                    698,
+                    688,
+                    713
+                  ],
+                  "rgb": [
+                    109,
+                    15,
+                    88
+                  ],
+                  "candidate_costs": [
+                    4
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "known",
+              "value": "empty",
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "known",
+              "value": "empty",
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": "card_color_or_empty_reference",
+              "reason": null
+            },
+            "identity": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            },
+            "cost": {
+              "status": "not_applicable",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": null
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 979.17
+      },
+      "total_ms": 1039.36
+    },
+    {
+      "id": "qitu-p1-2168297",
+      "file": "qitu-p1-p1-2168297.png",
+      "result": {
+        "schema": "belveth.frame-observation/1",
+        "frame": {
+          "source": "BV1MZ2zzZEmz",
+          "part": 1,
+          "pts_ms": 2168297,
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "layout": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "anchors_unresolved"
+        },
+        "scene": {
+          "game": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "phase": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "view": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "overlays": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "local_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "observed_player": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "owners": {
+          "hud": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "shop": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "bench": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          },
+          "board": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "method": null,
+            "reason": null
+          }
+        },
+        "regions": {
+          "hud": {
+            "visibility": "unknown",
+            "box": [
+              176,
+              582,
+              315,
+              611
+            ]
+          },
+          "shop": {
+            "visibility": "unknown",
+            "box": [
+              181,
+              615,
+              993,
+              719
+            ]
+          },
+          "bench": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              459,
+              978,
+              553
+            ]
+          },
+          "board": {
+            "visibility": "unknown",
+            "box": [
+              198,
+              49,
+              978,
+              461
+            ]
+          }
+        },
+        "hud": {
+          "gold": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              634,
+              589,
+              659,
+              607
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "level": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              182,
+              588,
+              211,
+              606
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              251,
+              587,
+              301,
+              605
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          },
+          "xp_price": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              205,
+              642,
+              217,
+              658
+            ],
+            "method": null,
+            "reason": "hud_visibility"
+          }
+        },
+        "shop": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                320,
+                617,
+                450,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                455,
+                617,
+                585,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                589,
+                617,
+                719,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                724,
+                617,
+                854,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "identity": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            },
+            "cost": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": [
+                859,
+                617,
+                989,
+                720
+              ],
+              "method": null,
+              "reason": "shop_visibility_or_slot_evidence"
+            }
+          }
+        ],
+        "bench": [
+          {
+            "slot": 1,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 2,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 3,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 4,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 5,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 6,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 7,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 8,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          },
+          {
+            "slot": 9,
+            "state": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "method": null,
+              "reason": "bench_slots_unverified"
+            }
+          }
+        ],
+        "board": {
+          "status": "unknown",
+          "value": null,
+          "evidence_box": null,
+          "method": null,
+          "reason": "unsupported_classes"
+        },
+        "models": {
+          "ocr": "loaded",
+          "detector": "unsupported_classes"
+        },
+        "elapsed_ms": 18.8
+      },
+      "total_ms": 39.2
+    }
+  ]
+}

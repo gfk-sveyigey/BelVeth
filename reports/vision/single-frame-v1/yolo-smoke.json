@@ -1,0 +1,167 @@
+{
+  "file": "bv720-1-410.png",
+  "image_size": [
+    1280,
+    720
+  ],
+  "load_ms": 1731.21,
+  "inference_ms": [
+    1829.26,
+    351.24,
+    181.23,
+    201.57,
+    299.72,
+    364.34
+  ],
+  "classes": [
+    "airplane",
+    "apple",
+    "backpack",
+    "banana",
+    "baseball bat",
+    "baseball glove",
+    "bear",
+    "bed",
+    "bench",
+    "bicycle",
+    "bird",
+    "boat",
+    "book",
+    "bottle",
+    "bowl",
+    "broccoli",
+    "bus",
+    "cake",
+    "car",
+    "carrot",
+    "cat",
+    "cell phone",
+    "chair",
+    "clock",
+    "couch",
+    "cow",
+    "cup",
+    "dining table",
+    "dog",
+    "donut",
+    "elephant",
+    "fire hydrant",
+    "fork",
+    "frisbee",
+    "giraffe",
+    "hair drier",
+    "handbag",
+    "horse",
+    "hot dog",
+    "keyboard",
+    "kite",
+    "knife",
+    "laptop",
+    "microwave",
+    "motorcycle",
+    "mouse",
+    "orange",
+    "oven",
+    "parking meter",
+    "person",
+    "pizza",
+    "potted plant",
+    "refrigerator",
+    "remote",
+    "sandwich",
+    "scissors",
+    "sheep",
+    "sink",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "spoon",
+    "sports ball",
+    "stop sign",
+    "suitcase",
+    "surfboard",
+    "teddy bear",
+    "tennis racket",
+    "tie",
+    "toaster",
+    "toilet",
+    "toothbrush",
+    "traffic light",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "vase",
+    "wine glass",
+    "zebra"
+  ],
+  "detections": [
+    {
+      "xyxy": [
+        1109.192138671875,
+        624.7034912109375,
+        1214.446044921875,
+        719.7281494140625
+      ],
+      "confidence": 0.8253158926963806,
+      "class_id": 0,
+      "label": "person"
+    },
+    {
+      "xyxy": [
+        0.2359466552734375,
+        160.10630798339844,
+        68.31157684326172,
+        550.525390625
+      ],
+      "confidence": 0.5259713530540466,
+      "class_id": 67,
+      "label": "cell phone"
+    },
+    {
+      "xyxy": [
+        176.18560791015625,
+        580.2868041992188,
+        321.63348388671875,
+        717.3295288085938
+      ],
+      "confidence": 0.2952737808227539,
+      "class_id": 67,
+      "label": "cell phone"
+    },
+    {
+      "xyxy": [
+        1110.656982421875,
+        117.66082763671875,
+        1279.629150390625,
+        589.1038818359375
+      ],
+      "confidence": 0.2865254878997803,
+      "class_id": 67,
+      "label": "cell phone"
+    },
+    {
+      "xyxy": [
+        105.62152862548828,
+        1.8466796875,
+        354.74609375,
+        327.25726318359375
+      ],
+      "confidence": 0.2846287190914154,
+      "class_id": 0,
+      "label": "person"
+    },
+    {
+      "xyxy": [
+        69.8231201171875,
+        0.0,
+        1270.340576171875,
+        675.3330688476562
+      ],
+      "confidence": 0.2661552131175995,
+      "class_id": 62,
+      "label": "tv"
+    }
+  ],
+  "accepted_tft_units": 0
+}

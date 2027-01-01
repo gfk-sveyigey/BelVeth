@@ -1,5 +1,7 @@
 # 工作记录
 
+- M2 Windows 本机识别代码交接子任务（2027-01-01）：按用户优先级将最新 5d94a5b 棋子身份样本、vision-labels/vision-yolo 已提交内容及 belveth-overview、vision-ocr 工作副本中的单帧/OCR/原生 HUD 识别、必要依赖和文字标签汇总到独立 Aholic/windows-recognition-training 分支；保留源工作区原有未提交改动。补全可复现依赖、中文 UTF-8 标签读取、Windows 虚拟环境/单帧/现有 CPU 外观训练及私有素材准备说明。Linux Python3.11 锁定环境 134 项 unittest 中 132 通过，2 项缺私有原图跳过；依赖检查、源码与 JSON 解析、入口帮助、自制图结构化/整数毫秒、已有外观权重候选、本地 OCR 调用及通用检测权重业务类拒绝检查通过。本次不启动完整训练，不登记 Windows/CUDA/实时采集或单帧整阶段验收；TFT 专用检测权重及一键训练流水线仍未交付。操作见 [Windows 入口](windows-recognition.md)。本次提交范围不含 iOS；其修订构建单独等待核验。
+
 按 ROADMAP.md 的退出条件记录。子任务通过不等于整个阶段通过。
 
 ## 2026-12-30 · M0 素材复查与本地契约样例

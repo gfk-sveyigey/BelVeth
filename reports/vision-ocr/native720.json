@@ -1,0 +1,4424 @@
+{
+  "versions": {
+    "paddleocr": "3.4.0",
+    "paddlepaddle": "3.2.2",
+    "paddlex": "3.4.3",
+    "pillow": "13.0.0"
+  },
+  "model_sha256": {
+    "inference.json": "24587345250c7332d0fc6f9a44e794d078cdaeb64c302fef906f325619de2569",
+    "inference.pdiparams": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
+    "inference.yml": "5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e"
+  },
+  "manifests": {
+    "hud720-p7-holdout.json": "8c099c6a4bd94939214b34dba20b8704396e47148cf48359a8db5fbc44b2c750",
+    "hud720-p8-holdout.json": "104b8e2e045caf8dc7edef3cb40bd4785710944bdbafc85b561e118afdce3ceb",
+    "hud720-p9-holdout.json": "5bf4603ca6dddebd0c10bd9fb414d88dacc230e4f189e65872a7f9038a0691e6"
+  },
+  "cpu_threads": 2,
+  "min_score": 0.7,
+  "scores": {
+    "BV1xK2kzwE2a:P7:early-to-4-3": {
+      "cost": {
+        "baseline": {
+          "denominator": 36,
+          "correct": 33,
+          "wrong": 0,
+          "rejected": 3
+        },
+        "ocr": {
+          "denominator": 36,
+          "correct": 29,
+          "wrong": 1,
+          "rejected": 6
+        }
+      },
+      "gold": {
+        "baseline": {
+          "denominator": 12,
+          "correct": 7,
+          "wrong": 0,
+          "rejected": 5
+        },
+        "ocr": {
+          "denominator": 12,
+          "correct": 12,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp": {
+        "baseline": {
+          "denominator": 12,
+          "correct": 6,
+          "wrong": 0,
+          "rejected": 6
+        },
+        "ocr": {
+          "denominator": 12,
+          "correct": 12,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp_price": {
+        "baseline": {
+          "denominator": 10,
+          "correct": 8,
+          "wrong": 0,
+          "rejected": 2
+        },
+        "ocr": {
+          "denominator": 10,
+          "correct": 10,
+          "wrong": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "BV1xK2kzwE2a:P8:2-6-to-5-5": {
+      "cost": {
+        "baseline": {
+          "denominator": 56,
+          "correct": 51,
+          "wrong": 0,
+          "rejected": 5
+        },
+        "ocr": {
+          "denominator": 56,
+          "correct": 46,
+          "wrong": 2,
+          "rejected": 8
+        }
+      },
+      "gold": {
+        "baseline": {
+          "denominator": 15,
+          "correct": 14,
+          "wrong": 0,
+          "rejected": 1
+        },
+        "ocr": {
+          "denominator": 15,
+          "correct": 15,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp": {
+        "baseline": {
+          "denominator": 15,
+          "correct": 9,
+          "wrong": 0,
+          "rejected": 6
+        },
+        "ocr": {
+          "denominator": 15,
+          "correct": 11,
+          "wrong": 0,
+          "rejected": 4
+        }
+      },
+      "xp_price": {
+        "baseline": {
+          "denominator": 14,
+          "correct": 12,
+          "wrong": 0,
+          "rejected": 2
+        },
+        "ocr": {
+          "denominator": 14,
+          "correct": 14,
+          "wrong": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "BV1xK2kzwE2a:P9:2-7-to-3-5": {
+      "gold": {
+        "baseline": {
+          "denominator": 13,
+          "correct": 9,
+          "wrong": 0,
+          "rejected": 4
+        },
+        "ocr": {
+          "denominator": 13,
+          "correct": 13,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp": {
+        "baseline": {
+          "denominator": 13,
+          "correct": 8,
+          "wrong": 0,
+          "rejected": 5
+        },
+        "ocr": {
+          "denominator": 13,
+          "correct": 13,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp_price": {
+        "baseline": {
+          "denominator": 12,
+          "correct": 12,
+          "wrong": 0,
+          "rejected": 0
+        },
+        "ocr": {
+          "denominator": 12,
+          "correct": 12,
+          "wrong": 0,
+          "rejected": 0
+        }
+      }
+    },
+    "all": {
+      "cost": {
+        "baseline": {
+          "denominator": 92,
+          "correct": 84,
+          "wrong": 0,
+          "rejected": 8
+        },
+        "ocr": {
+          "denominator": 92,
+          "correct": 75,
+          "wrong": 3,
+          "rejected": 14
+        }
+      },
+      "gold": {
+        "baseline": {
+          "denominator": 40,
+          "correct": 30,
+          "wrong": 0,
+          "rejected": 10
+        },
+        "ocr": {
+          "denominator": 40,
+          "correct": 40,
+          "wrong": 0,
+          "rejected": 0
+        }
+      },
+      "xp": {
+        "baseline": {
+          "denominator": 40,
+          "correct": 23,
+          "wrong": 0,
+          "rejected": 17
+        },
+        "ocr": {
+          "denominator": 40,
+          "correct": 36,
+          "wrong": 0,
+          "rejected": 4
+        }
+      },
+      "xp_price": {
+        "baseline": {
+          "denominator": 36,
+          "correct": 32,
+          "wrong": 0,
+          "rejected": 4
+        },
+        "ocr": {
+          "denominator": 36,
+          "correct": 36,
+          "wrong": 0,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-270.png",
+      "pts_ms": 270000,
+      "sha256": "20b3b6dddee6b1522184c5512534f6a3f16a17e66340d508b43d1122d301246e",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 11,
+          "baseline": 11,
+          "ocr": {
+            "value": 11,
+            "text": "11",
+            "score": 0.9946175217628479
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 10
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 10
+            },
+            "text": "0/10",
+            "score": 0.8635080456733704
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9948091506958008
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9882634878158569
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-350.png",
+      "pts_ms": 350000,
+      "sha256": "2af2df0545895cea86b85d8a784959acf8455b9905c8ca784814d55997f356b0",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 17,
+          "baseline": 17,
+          "ocr": {
+            "value": 17,
+            "text": "17",
+            "score": 0.9950218200683594
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 10
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 10
+            },
+            "text": "4/10",
+            "score": 0.8813430666923523
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9959931373596191
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9942083358764648
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9873722791671753
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9946240782737732
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-470.png",
+      "pts_ms": 470000,
+      "sha256": "eb789ebcf128577284c6e9265e795b3efd6dc07827244622972e3e780b7477d5",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 20,
+          "baseline": 20,
+          "ocr": {
+            "value": 20,
+            "text": "20",
+            "score": 0.9842504262924194
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 20
+          },
+          "baseline": {
+            "current": 0,
+            "threshold": 20
+          },
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 20
+            },
+            "text": "0/20",
+            "score": 0.9568517804145813
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-530.png",
+      "pts_ms": 530000,
+      "sha256": "39408a0532f48f45cde473968e55a68a65323b11cb3441ffcb5a2909c71fb499",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 29,
+          "baseline": null,
+          "ocr": {
+            "value": 29,
+            "text": "29",
+            "score": 0.9906561374664307
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 20
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 20
+            },
+            "text": "2/20",
+            "score": 0.9484115839004517
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-600.png",
+      "pts_ms": 600000,
+      "sha256": "f5b2b59b5c167782cd723f5c222cce03402df015b0684dcd158ddc8e9919aea6",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 39,
+          "baseline": null,
+          "ocr": {
+            "value": 39,
+            "text": "39",
+            "score": 0.9968746900558472
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 20
+          },
+          "baseline": {
+            "current": 4,
+            "threshold": 20
+          },
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 20
+            },
+            "text": "4/20",
+            "score": 0.931046724319458
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9944638609886169
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9947973489761353
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9791695475578308
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9953755140304565
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9858879446983337
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-665.png",
+      "pts_ms": 665000,
+      "sha256": "537504238dd2fb2ef343b5e7f1bdc09fc3229b3248450fba9797fa3307d73442",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 43,
+          "baseline": null,
+          "ocr": {
+            "value": 43,
+            "text": "43",
+            "score": 0.9979658126831055
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 36
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 36
+            },
+            "text": "2/36",
+            "score": 0.9241276383399963
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9941157102584839
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9912351369857788
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9886455535888672
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9965937733650208
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 2,
+          "baseline": null,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.5101226568222046
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-840.png",
+      "pts_ms": 840000,
+      "sha256": "35c151413a4acf856451dff4c66aa40328637c863cb60b00091c7383674eecc2",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 59,
+          "baseline": null,
+          "ocr": {
+            "value": 59,
+            "text": "59",
+            "score": 0.9976452589035034
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 36
+            },
+            "text": "6/36",
+            "score": 0.9077956080436707
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9944906234741211
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.99591463804245
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9930058717727661
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9971066117286682
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "",
+            "score": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-900.png",
+      "pts_ms": 900000,
+      "sha256": "3ed11251fe7200133e60a754f0949a0682b0538bef8e179acfd51559b32aab3a",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 45,
+          "baseline": 45,
+          "ocr": {
+            "value": 45,
+            "text": "45",
+            "score": 0.9945955276489258
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 60
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 60
+            },
+            "text": "0/60",
+            "score": 0.8839545845985413
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9943097829818726
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9937376976013184
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9939957857131958
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9952752590179443
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9951345324516296
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "ı",
+            "score": 0.20434199273586273
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-1020.png",
+      "pts_ms": 1020000,
+      "sha256": "1ab14a63516d260c03e4c51598c84f73f01aebc451a2ce8b7cb99bdc75c35eaa",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 66,
+          "baseline": null,
+          "ocr": {
+            "value": 66,
+            "text": "66",
+            "score": 0.9961944818496704
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 60
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 60
+            },
+            "text": "2/60",
+            "score": 0.865161657333374
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.995969295501709
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9949117302894592
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9925496578216553
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9945541620254517
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9933416247367859
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 4,
+          "baseline": null,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.6119225025177002
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-1080.png",
+      "pts_ms": 1080000,
+      "sha256": "9818d6eef98e3f8a9797629bcde57484494aa03b7bc4518b18aee4eb8f721046",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 40,
+          "baseline": 40,
+          "ocr": {
+            "value": 40,
+            "text": "40",
+            "score": 0.9908386468887329
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 2,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 68
+            },
+            "text": "2/68",
+            "score": 0.8929347395896912
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9935880899429321
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9940337538719177
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9936630725860596
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9921695590019226
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-1200.png",
+      "pts_ms": 1200000,
+      "sha256": "65a9d1eb0391c3f32ca8bd8b13d5a1942e33e77132e4fc2a016c5598efb1bb1c",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 0,
+          "baseline": 0,
+          "ocr": {
+            "value": 0,
+            "text": "0",
+            "score": 0.8934253454208374
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 4,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 68
+            },
+            "text": "4/68",
+            "score": 0.8758484721183777
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": null,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9978291392326355
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": null,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9866260886192322
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9920799136161804
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "『",
+            "score": 0.12306439876556396
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+      "file": "bv720-7-1260.png",
+      "pts_ms": 1260000,
+      "sha256": "6503fb6e97d95ad0ddb95c30579c43e3a6085d700c231e2aa3e1064560232eac",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 0,
+          "baseline": 0,
+          "ocr": {
+            "value": 0,
+            "text": "0",
+            "score": 0.8983219861984253
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 68
+            },
+            "text": "6/68",
+            "score": 0.8569263815879822
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": null,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9899985194206238
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9873461127281189
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9973406195640564
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.8241774439811707
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1182-3.png",
+      "pts_ms": 1182000,
+      "sha256": "ffba718c7162eddfee9329fe14711c759ed542068963182d9e9684a20398c838",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 25,
+          "baseline": 25,
+          "ocr": {
+            "value": 25,
+            "text": "25",
+            "score": 0.9874803423881531
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 10
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 10
+            },
+            "text": "4/10",
+            "score": 0.9325718879699707
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9947012662887573
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9912505149841309
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9932568073272705
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9851624369621277
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "I",
+            "score": 0.16727153956890106
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1237-3.png",
+      "pts_ms": 1237000,
+      "sha256": "04e9e9b5d05d26e272a803bd21b55a6a82a7344373e7a9762f510bfd50bd4549",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 20,
+          "baseline": 20,
+          "ocr": {
+            "value": 20,
+            "text": "20",
+            "score": 0.985609233379364
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 8,
+            "threshold": 10
+          },
+          "baseline": {
+            "current": 8,
+            "threshold": 10
+          },
+          "ocr": {
+            "value": {
+              "current": 8,
+              "threshold": 10
+            },
+            "text": "8/10",
+            "score": 0.9400926828384399
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9953408241271973
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1300-3.png",
+      "pts_ms": 1300000,
+      "sha256": "da44d8d22886c466ba10ddb49904429dfe174d966ceef9383411cb5feada1197",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 38,
+          "baseline": 38,
+          "ocr": {
+            "value": 38,
+            "text": "38",
+            "score": 0.9961656332015991
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 20
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 20
+            },
+            "text": "2/20",
+            "score": 0.9364631772041321
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1362-3.png",
+      "pts_ms": 1362000,
+      "sha256": "6ac121de3de24e93a20c9f7ff76aed0e1eee34c74f75dcba54897980418a9fed",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 41,
+          "baseline": 41,
+          "ocr": {
+            "value": 41,
+            "text": "41",
+            "score": 0.9978483319282532
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 20
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 20
+            },
+            "text": "2/20",
+            "score": 0.9544407725334167
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9941070079803467
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9952141046524048
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": null,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9819596409797668
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.995406985282898
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.2041311264038086
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1400-3.png",
+      "pts_ms": 1400000,
+      "sha256": "735a164a62e91f0e96089333ae33d71259683511a601ff2a6509bdb25005747d",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 50,
+          "baseline": 50,
+          "ocr": {
+            "value": 50,
+            "text": "50",
+            "score": 0.9917827844619751
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 20
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 20
+            },
+            "text": "4/20",
+            "score": 0.9566994309425354
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9954568147659302
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.994649350643158
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.990143895149231
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9875261187553406
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.988725483417511
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.3550805151462555
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1419-3.png",
+      "pts_ms": 1419000,
+      "sha256": "f967b33c03a4f31d24ab6ff285a075fb02cdbf533ac5233e3f66f9a9266ec4b6",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 40,
+          "baseline": 40,
+          "ocr": {
+            "value": 40,
+            "text": "40",
+            "score": 0.9924218654632568
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 36
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 36
+            },
+            "text": "0/36",
+            "score": 0.9355226159095764
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9952389001846313
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9954173564910889
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9891225695610046
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 1,
+          "baseline": null,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9878944754600525
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.34477612376213074
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1487-3.png",
+      "pts_ms": 1487000,
+      "sha256": "abf28e85c9a1948babe5ab76bbd2206b293f33dcaa76ed45094c0e72795bf5a2",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 50,
+          "baseline": 50,
+          "ocr": {
+            "value": 50,
+            "text": "50",
+            "score": 0.9935382008552551
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 2,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 36
+            },
+            "text": "2/36",
+            "score": 0.9095706939697266
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9948562383651733
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9903907775878906
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.984614372253418
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9907524585723877
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9947311878204346
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.814098596572876
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1612-3.png",
+      "pts_ms": 1612000,
+      "sha256": "47afb59334134fec3594357906537b193b93a73d2d7ab36772406027fced8fda",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 32,
+          "baseline": 32,
+          "ocr": {
+            "value": 32,
+            "text": "32",
+            "score": 0.997431755065918
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 60
+          },
+          "baseline": {
+            "current": 0,
+            "threshold": 60
+          },
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 60
+            },
+            "text": "0/60",
+            "score": 0.899394154548645
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9939111471176147
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9888560175895691
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9937206506729126
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9951687455177307
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9951273202896118
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": null,
+            "text": "a",
+            "score": 0.2275734841823578
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1669-3.png",
+      "pts_ms": 1669000,
+      "sha256": "317ae190d945c253c7c8707e0209f36281607ffd27bb2ac500fa7d2476af01e0",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 40,
+          "baseline": 40,
+          "ocr": {
+            "value": 40,
+            "text": "40",
+            "score": 0.9917008876800537
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 60
+          },
+          "baseline": {
+            "current": 2,
+            "threshold": 60
+          },
+          "ocr": {
+            "value": null,
+            "text": "2160",
+            "score": 0.8422454595565796
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9945949912071228
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9925532937049866
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9806469678878784
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9890118837356567
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9963082671165466
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-1732-3.png",
+      "pts_ms": 1732000,
+      "sha256": "f73f0916e5666734a135cd18ca8e87d8889b924514fdc1231359353cef04060d",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 53,
+          "baseline": 53,
+          "ocr": {
+            "value": 53,
+            "text": "53",
+            "score": 0.9990881681442261
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 60
+          },
+          "baseline": {
+            "current": 4,
+            "threshold": 60
+          },
+          "ocr": {
+            "value": null,
+            "text": "4160",
+            "score": 0.8333560228347778
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9947977066040039
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9944862723350525
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.993707537651062
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9949849843978882
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9956504702568054
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": null,
+            "text": "1",
+            "score": 0.15978668630123138
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-2032-3.png",
+      "pts_ms": 2032000,
+      "sha256": "de54bd5ba7b535868406cf83be1fd3bf741b1af209b19aa3eb2c38282908ae7b",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 40,
+          "baseline": 40,
+          "ocr": {
+            "value": 40,
+            "text": "40",
+            "score": 0.9899917840957642
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 68
+          },
+          "baseline": null,
+          "ocr": {
+            "value": null,
+            "text": "4168",
+            "score": 0.8207181692123413
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9908930063247681
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9932044744491577
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9687811136245728
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-2087-3.png",
+      "pts_ms": 2087000,
+      "sha256": "8fc8eb91d2860e5659f1a2b359ae98badaeeebb476381b9cafc597429f605da3",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 60,
+          "baseline": null,
+          "ocr": {
+            "value": 60,
+            "text": "60",
+            "score": 0.9894782304763794
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 68
+            },
+            "text": "6/68",
+            "score": 0.8535248041152954
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.994461178779602
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9950636029243469
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9953851103782654
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.995057225227356
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": null,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9957315325737
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "山",
+            "score": 0.11209414899349213
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-2150-3.png",
+      "pts_ms": 2150000,
+      "sha256": "bd39e18a4e1c5eda18664286391f8db80dd9d39c0e3022239bc051bd53c5d7e5",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 60,
+          "baseline": 60,
+          "ocr": {
+            "value": 60,
+            "text": "60",
+            "score": 0.9911317825317383
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": null,
+            "text": "6168",
+            "score": 0.8561992645263672
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9943422079086304
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9925685524940491
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9922882914543152
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9951465725898743
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9946848750114441
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": null,
+            "text": "『",
+            "score": 0.20670998096466064
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-2362-3.png",
+      "pts_ms": 2362000,
+      "sha256": "dde38df3ff790701caac2b80e48263c1cb301d0a0d7e456415178c80d4e67fdb",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 0,
+          "baseline": 0,
+          "ocr": {
+            "value": 0,
+            "text": "0",
+            "score": 0.8822129964828491
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 68
+            },
+            "text": "6/68",
+            "score": 0.8697982430458069
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": null,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9957175850868225
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9948377013206482
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 2,
+          "baseline": 2,
+          "ocr": {
+            "value": 2,
+            "text": "2",
+            "score": 0.9946110248565674
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 3,
+          "box": [
+            707,
+            697,
+            719,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9928938746452332
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9968343377113342
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+      "file": "burst720-8-2500-3.png",
+      "pts_ms": 2500000,
+      "sha256": "be76a05e26fbb03d709e0e90ea49f2c3e5ed0719cbcd50ba7ed2119644364043",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 1,
+          "baseline": 1,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.9922119379043579
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 8,
+            "threshold": 68
+          },
+          "baseline": {
+            "current": 8,
+            "threshold": 68
+          },
+          "ocr": {
+            "value": {
+              "current": 8,
+              "threshold": 68
+            },
+            "text": "8/68",
+            "score": 0.9462121725082397
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": null,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9945704340934753
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 1,
+          "box": [
+            437,
+            697,
+            449,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 3,
+            "text": "3",
+            "score": 0.9951993823051453
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 2,
+          "box": [
+            571,
+            697,
+            583,
+            715
+          ],
+          "truth": 5,
+          "baseline": null,
+          "ocr": {
+            "value": 5,
+            "text": "5",
+            "score": 0.9651190042495728
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 4,
+          "box": [
+            842,
+            697,
+            854,
+            715
+          ],
+          "truth": 5,
+          "baseline": null,
+          "ocr": {
+            "value": 5,
+            "text": "5",
+            "score": 0.7610195875167847
+          }
+        },
+        {
+          "field": "cost",
+          "slot": 5,
+          "box": [
+            980,
+            697,
+            992,
+            715
+          ],
+          "truth": 3,
+          "baseline": 3,
+          "ocr": {
+            "value": 1,
+            "text": "1",
+            "score": 0.873436689376831
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-30-3.png",
+      "pts_ms": 30000,
+      "sha256": "3d20a6e918a2d3e0beef35b905bcf863d206ae3bca5d3af946f5ce9dfb0bd697",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 61,
+          "baseline": 61,
+          "ocr": {
+            "value": 61,
+            "text": "61",
+            "score": 0.998733401298523
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 20
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 20
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 20
+            },
+            "text": "6/20",
+            "score": 0.9538998603820801
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.994954526424408
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-42-3.png",
+      "pts_ms": 42000,
+      "sha256": "62b07785aa6cd1c19e3bfcd553d432773fe7c4e268145322d26707fc83d76ea9",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 59,
+          "baseline": null,
+          "ocr": {
+            "value": 59,
+            "text": "59",
+            "score": 0.9975482225418091
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 20
+          },
+          "baseline": {
+            "current": 6,
+            "threshold": 20
+          },
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 20
+            },
+            "text": "6/20",
+            "score": 0.9264168739318848
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9957349300384521
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-62-3.png",
+      "pts_ms": 62000,
+      "sha256": "138ad27234374806cde99ab217f9995fcaea8243100f6bc3079085e216a4feaf",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 61,
+          "baseline": null,
+          "ocr": {
+            "value": 61,
+            "text": "61",
+            "score": 0.9979182481765747
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 6,
+            "threshold": 20
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 6,
+              "threshold": 20
+            },
+            "text": "6/20",
+            "score": 0.939590573310852
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9939151406288147
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-92-3.png",
+      "pts_ms": 92000,
+      "sha256": "4aed3617c2836d245651bd18cdf80c3fcfb335a976a34da9224a58daf1aa34dd",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 53,
+          "baseline": 53,
+          "ocr": {
+            "value": 53,
+            "text": "53",
+            "score": 0.998711109161377
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 0,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 36
+            },
+            "text": "0/36",
+            "score": 0.9455894827842712
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9953763484954834
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-105-3.png",
+      "pts_ms": 105000,
+      "sha256": "755777150c080e8ea8b5a2a0f8f5c73321d5315722d70da6d5e5c954d50a3f49",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 49,
+          "baseline": 49,
+          "ocr": {
+            "value": 49,
+            "text": "49",
+            "score": 0.9971067309379578
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 0,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 0,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 0,
+              "threshold": 36
+            },
+            "text": "0/36",
+            "score": 0.9394517540931702
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9949026107788086
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-179-3.png",
+      "pts_ms": 179000,
+      "sha256": "6edbfc1fa7c6b10ecd520eaefa02142d9f8d1a6ff6c3b083dcba45264b38a1b4",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 61,
+          "baseline": null,
+          "ocr": {
+            "value": 61,
+            "text": "61",
+            "score": 0.9981411695480347
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 3,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 3,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 3,
+              "threshold": 36
+            },
+            "text": "3/36",
+            "score": 0.953810453414917
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9928313493728638
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-197-3.png",
+      "pts_ms": 197000,
+      "sha256": "c8cad96a97e3b38b8233e2e8b2c7c79a7bb5b4dbc60e9d5eea10e6ecded043c3",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 50,
+          "baseline": null,
+          "ocr": {
+            "value": 50,
+            "text": "50",
+            "score": 0.9933556318283081
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 15,
+            "threshold": 36
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 15,
+              "threshold": 36
+            },
+            "text": "15/36",
+            "score": 0.972456157207489
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9945541620254517
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-209-3.png",
+      "pts_ms": 209000,
+      "sha256": "52dd418d26f851c23f41e8b6a5c264b6d98984b59acbf32d4cf6b104e8b7236d",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 53,
+          "baseline": 53,
+          "ocr": {
+            "value": 53,
+            "text": "53",
+            "score": 0.9988361597061157
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 15,
+            "threshold": 36
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 15,
+              "threshold": 36
+            },
+            "text": "15/36",
+            "score": 0.9807540774345398
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9939753413200378
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-222-3.png",
+      "pts_ms": 222000,
+      "sha256": "be2dd2512da90406fa4a45c0eacbbc872465d1825cdc0231eb3e10c854562fcb",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 53,
+          "baseline": 53,
+          "ocr": {
+            "value": 53,
+            "text": "53",
+            "score": 0.998833417892456
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 20,
+            "threshold": 36
+          },
+          "baseline": {
+            "current": 20,
+            "threshold": 36
+          },
+          "ocr": {
+            "value": {
+              "current": 20,
+              "threshold": 36
+            },
+            "text": "20/36",
+            "score": 0.9720650911331177
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9938619136810303
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-241-3.png",
+      "pts_ms": 241000,
+      "sha256": "e19f48ccd3a9fe9e9db843a9cb5f482f8b247c4424a0928ba5a6ff262d9ed7e0",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 43,
+          "baseline": 43,
+          "ocr": {
+            "value": 43,
+            "text": "43",
+            "score": 0.9986274242401123
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 60
+          },
+          "baseline": {
+            "current": 2,
+            "threshold": 60
+          },
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 60
+            },
+            "text": "2/60",
+            "score": 0.8903219699859619
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9947749376296997
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-254-3.png",
+      "pts_ms": 254000,
+      "sha256": "1ab82955d8355e1117fc6544b7ac225d63af7e8e7de21f60c21694f090b6aed8",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 40,
+          "baseline": 40,
+          "ocr": {
+            "value": 40,
+            "text": "40",
+            "score": 0.9922126531600952
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 60
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 60
+            },
+            "text": "2/60",
+            "score": 0.8641879558563232
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9954683780670166
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-272-3.png",
+      "pts_ms": 272000,
+      "sha256": "fb89d9f5b416e49702f964683b0493551906c7a3ae4cddef75cd3b886b68af1c",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 48,
+          "baseline": 48,
+          "ocr": {
+            "value": 48,
+            "text": "48",
+            "score": 0.9964315891265869
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 2,
+            "threshold": 60
+          },
+          "baseline": null,
+          "ocr": {
+            "value": {
+              "current": 2,
+              "threshold": 60
+            },
+            "text": "2/60",
+            "score": 0.9016386866569519
+          }
+        },
+        {
+          "field": "xp_price",
+          "slot": null,
+          "box": [
+            205,
+            642,
+            217,
+            658
+          ],
+          "truth": 4,
+          "baseline": 4,
+          "ocr": {
+            "value": 4,
+            "text": "4",
+            "score": 0.9937041401863098
+          }
+        }
+      ]
+    },
+    {
+      "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+      "file": "burst720-9-347-3.png",
+      "pts_ms": 347000,
+      "sha256": "404e0ed27b11d6ae828d3419c319b1ea7ca183645097a2180062ebf8b3c03b9c",
+      "fields": [
+        {
+          "field": "gold",
+          "slot": null,
+          "box": [
+            634,
+            590,
+            659,
+            607
+          ],
+          "truth": 51,
+          "baseline": 51,
+          "ocr": {
+            "value": 51,
+            "text": "51",
+            "score": 0.9978358149528503
+          }
+        },
+        {
+          "field": "xp",
+          "slot": null,
+          "box": [
+            251,
+            587,
+            301,
+            605
+          ],
+          "truth": {
+            "current": 4,
+            "threshold": 60
+          },
+          "baseline": {
+            "current": 4,
+            "threshold": 60
+          },
+          "ocr": {
+            "value": {
+              "current": 4,
+              "threshold": 60
+            },
+            "text": "4/60",
+            "score": 0.9154256582260132
+          }
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "timing_ms": {
+    "baseline_load": 438.769,
+    "ocr_load": 22101.044,
+    "image_decode": {
+      "first_ms": 329.362,
+      "warm": {
+        "n": 39,
+        "p50_ms": 24.442,
+        "p95_ms": 52.055
+      }
+    },
+    "baseline_frame": {
+      "first_ms": 547.736,
+      "warm": {
+        "n": 39,
+        "p50_ms": 373.174,
+        "p95_ms": 718.17
+      }
+    },
+    "ocr_labeled_rois_frame": {
+      "first_ms": 4218.881,
+      "warm": {
+        "n": 39,
+        "p50_ms": 1182.433,
+        "p95_ms": 2674.949
+      }
+    }
+  }
+}

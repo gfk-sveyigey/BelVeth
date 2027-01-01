@@ -46,7 +46,7 @@ if __name__ == '__main__':
     p.add_argument('bank',type=Path); p.add_argument('--build-from',type=Path);p.add_argument('--crop',type=Path)
     args=p.parse_args()
     if args.build_from:
-        roster=json.loads((Path(__file__).resolve().parents[1]/'data/roster/s19.json').read_text())['units']
+        roster=json.loads((Path(__file__).resolve().parents[1]/'data/roster/s19.json').read_text(encoding="utf-8"))['units']
         c,m,ids=bank(args.build_from,roster); np.savez_compressed(args.bank,colors=c,masks=m,ids=ids)
     if args.crop:
         with np.load(args.bank,allow_pickle=False) as b: print(json.dumps(rank(Image.open(args.crop),**b)[:5]))

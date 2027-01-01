@@ -1,0 +1,2312 @@
+{
+  "bank_sha256": "376dca5ff735d35d0317a7dca22a08e8b05ab454665e4538ba891aa0a759d68f",
+  "model_sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
+  "code_sha256": {
+    "vision_hud_ocr.py": "e995cb29a69a70962550da74ad505868a374977b28e0269dac978bbdedf45dab",
+    "vision_numeric_ocr.py": "bfcacdac1cadcf518c307b779dfbddfd6a2b275465584a034b7cb8ae666e14df"
+  },
+  "runs": {
+    "hud-single-frame": {
+      "counts": {
+        "correct": 39,
+        "rejected": 13,
+        "absent": 1
+      },
+      "frames": [
+        {
+          "file": "bv720-7-270.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "phase_unlabeled",
+          "truth": 100,
+          "previous": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              229,
+              1219,
+              254
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 912.256
+        },
+        {
+          "file": "bv720-7-300.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 100,
+          "previous": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 390.366
+        },
+        {
+          "file": "bv720-7-350.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "planning",
+          "truth": 95,
+          "previous": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              284,
+              1219,
+              309
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              283,
+              1219,
+              308
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 308.9
+        },
+        {
+          "file": "bv720-7-410.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "carousel",
+          "truth": 95,
+          "previous": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              231,
+              1219,
+              256
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 300.02
+        },
+        {
+          "file": "bv720-7-470.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "planning",
+          "truth": 95,
+          "previous": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              231,
+              1219,
+              256
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 217.881
+        },
+        {
+          "file": "bv720-7-530.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "planning",
+          "truth": 95,
+          "previous": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              176,
+              1219,
+              201
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              177,
+              1219,
+              202
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 189.276
+        },
+        {
+          "file": "bv720-7-600.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 95,
+          "previous": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              176,
+              1219,
+              201
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 95,
+            "evidence_box": [
+              1190,
+              176,
+              1219,
+              201
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 172.184
+        },
+        {
+          "file": "bv720-7-780.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 75,
+          "previous": {
+            "status": "known",
+            "value": 75,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 75,
+            "evidence_box": [
+              1190,
+              336,
+              1219,
+              361
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 173.691
+        },
+        {
+          "file": "bv720-7-840.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 64,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 64,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 200.662
+        },
+        {
+          "file": "bv720-7-900.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "planning",
+          "truth": 64,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 64,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 191.255
+        },
+        {
+          "file": "bv720-7-960.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "phase_unlabeled",
+          "truth": 56,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 230.943
+        },
+        {
+          "file": "bv720-7-1020.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 44,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              442,
+              1219,
+              467
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 168.229
+        },
+        {
+          "file": "bv720-7-1080.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "planning",
+          "truth": 44,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 44,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 200.194
+        },
+        {
+          "file": "bv720-7-1140.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "phase_unlabeled",
+          "truth": 31,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 31,
+            "evidence_box": [
+              1190,
+              444,
+              1219,
+              469
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 187.97
+        },
+        {
+          "file": "bv720-7-1200.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 31,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              442,
+              1219,
+              467
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 197.529
+        },
+        {
+          "file": "bv720-7-1260.png",
+          "match": "BV1xK2kzwE2a:P7:early-to-4-3",
+          "scene": "combat",
+          "truth": 19,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 214.717
+        },
+        {
+          "file": "burst720-8-1182-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "planning",
+          "truth": 80,
+          "previous": {
+            "status": "known",
+            "value": 80,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 80,
+            "evidence_box": [
+              1190,
+              336,
+              1219,
+              361
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 208.316
+        },
+        {
+          "file": "burst720-8-1237-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              446,
+              1219,
+              471
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              442,
+              1219,
+              467
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 231.254
+        },
+        {
+          "file": "burst720-8-1300-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "planning",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              446,
+              1219,
+              471
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_ambiguous",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 74.609
+        },
+        {
+          "file": "burst720-8-1362-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              120,
+              1219,
+              145
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              124,
+              1219,
+              149
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 286.151
+        },
+        {
+          "file": "burst720-8-1371-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "augment",
+          "truth": 74,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 55.704
+        },
+        {
+          "file": "burst720-8-1395-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "augment",
+          "truth": 74,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 53.104
+        },
+        {
+          "file": "burst720-8-1400-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "planning",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              446,
+              1219,
+              471
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 235.494
+        },
+        {
+          "file": "burst720-8-1419-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              446,
+              1219,
+              471
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 293.755
+        },
+        {
+          "file": "burst720-8-1487-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 74,
+          "previous": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              392,
+              1219,
+              417
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 74,
+            "evidence_box": [
+              1190,
+              391,
+              1219,
+              416
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 271.992
+        },
+        {
+          "file": "burst720-8-1612-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 69,
+          "previous": {
+            "status": "known",
+            "value": 69,
+            "evidence_box": [
+              1190,
+              120,
+              1219,
+              145
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_ambiguous",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 50.515
+        },
+        {
+          "file": "burst720-8-1669-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 63,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 63,
+            "evidence_box": [
+              1190,
+              283,
+              1219,
+              308
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 406.183
+        },
+        {
+          "file": "burst720-8-1732-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 63,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 63,
+            "evidence_box": [
+              1190,
+              283,
+              1219,
+              308
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 220.076
+        },
+        {
+          "file": "burst720-8-1969-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 31,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 31,
+            "evidence_box": [
+              1190,
+              389,
+              1219,
+              414
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 352.685
+        },
+        {
+          "file": "burst720-8-2032-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 31,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 31,
+            "evidence_box": [
+              1190,
+              389,
+              1219,
+              414
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 385.222
+        },
+        {
+          "file": "burst720-8-2087-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 31,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 31,
+            "evidence_box": [
+              1190,
+              283,
+              1219,
+              308
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 415.729
+        },
+        {
+          "file": "burst720-8-2150-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 15,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 15,
+            "evidence_box": [
+              1190,
+              444,
+              1219,
+              469
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 383.416
+        },
+        {
+          "file": "burst720-8-2219-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "component_anvil",
+          "truth": 15,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 15,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 438.163
+        },
+        {
+          "file": "burst720-8-2362-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "phase_unlabeled",
+          "truth": 1,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 1,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 329.834
+        },
+        {
+          "file": "burst720-8-2500-3.png",
+          "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+          "scene": "combat",
+          "truth": 1,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              390,
+              1219,
+              415
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 258.775
+        },
+        {
+          "file": "burst720-9-30-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 298.783
+        },
+        {
+          "file": "burst720-9-42-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "combat",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 288.782
+        },
+        {
+          "file": "burst720-9-62-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "combat",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 237.243
+        },
+        {
+          "file": "burst720-9-92-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 201.713
+        },
+        {
+          "file": "burst720-9-105-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "phase_unlabeled",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 257.889
+        },
+        {
+          "file": "burst720-9-150-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "augment",
+          "truth": 87,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 55.84
+        },
+        {
+          "file": "burst720-9-167-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              232,
+              1219,
+              257
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 279.181
+        },
+        {
+          "file": "burst720-9-179-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              229,
+              1219,
+              254
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 274.191
+        },
+        {
+          "file": "burst720-9-197-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "phase_unlabeled",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 238.087
+        },
+        {
+          "file": "burst720-9-209-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "combat",
+          "truth": 87,
+          "previous": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 87,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 199.968
+        },
+        {
+          "file": "burst720-9-222-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "combat",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              120,
+              1219,
+              145
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_ambiguous",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 41.695
+        },
+        {
+          "file": "burst720-9-241-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              336,
+              1219,
+              361
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 187.894
+        },
+        {
+          "file": "burst720-9-254-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              338,
+              1219,
+              363
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 182.858
+        },
+        {
+          "file": "burst720-9-272-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "combat",
+          "truth": 78,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 43.825
+        },
+        {
+          "file": "burst720-9-316-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "carousel",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 198.862
+        },
+        {
+          "file": "burst720-9-329-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "phase_unlabeled",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 187.27
+        },
+        {
+          "file": "burst720-9-347-3.png",
+          "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+          "scene": "planning",
+          "truth": 78,
+          "previous": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 78,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 196.405
+        },
+        {
+          "file": "p1-272697.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "loading",
+          "truth": null,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_round_anchor_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "absent",
+          "elapsed_ms": 56.139
+        }
+      ]
+    },
+    "hud-qitu": {
+      "counts": {
+        "absent": 1,
+        "rejected": 2,
+        "correct": 5
+      },
+      "frames": [
+        {
+          "file": "p1-272697.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "loading",
+          "truth": null,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_round_anchor_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "absent",
+          "elapsed_ms": 20.778
+        },
+        {
+          "file": "p1-318230.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "pve_combat",
+          "truth": 100,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_round_anchor_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 20.459
+        },
+        {
+          "file": "p1-342697.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "pve_prep",
+          "truth": 100,
+          "previous": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 100,
+            "evidence_box": [
+              1190,
+              230,
+              1219,
+              255
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 166.869
+        },
+        {
+          "file": "p1-665917.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "carousel",
+          "truth": 88,
+          "previous": {
+            "status": "known",
+            "value": 88,
+            "evidence_box": [
+              1190,
+              392,
+              1219,
+              417
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 88,
+            "evidence_box": [
+              1190,
+              390,
+              1219,
+              415
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 515.238
+        },
+        {
+          "file": "p1-931608.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "prep+levelup_toast",
+          "truth": 77,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": [
+              1190,
+              500,
+              1219,
+              525
+            ],
+            "reason": "ocr_rejected",
+            "method": "pp-ocrv5-mobile"
+          },
+          "actual": {
+            "status": "known",
+            "value": 77,
+            "evidence_box": [
+              1190,
+              498,
+              1219,
+              523
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 324.504
+        },
+        {
+          "file": "p1-1450676.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "prep+augment_transition",
+          "truth": 22,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "hp_badge_unresolved",
+            "method": null,
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "rejected",
+          "elapsed_ms": 37.922
+        },
+        {
+          "file": "p1-1555676.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "prep",
+          "truth": 22,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 22,
+            "evidence_box": [
+              1190,
+              498,
+              1219,
+              523
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 133.356
+        },
+        {
+          "file": "p1-2148275.png",
+          "match": "fresh-BV1MZ2zzZEmz-p1-match1",
+          "scene": "combat",
+          "truth": 1,
+          "previous": {
+            "status": "unknown",
+            "value": null,
+            "evidence_box": null,
+            "reason": "anchor_unresolved",
+            "method": null
+          },
+          "actual": {
+            "status": "known",
+            "value": 1,
+            "evidence_box": [
+              1190,
+              443,
+              1219,
+              468
+            ],
+            "reason": null,
+            "method": "pp-ocrv5-mobile",
+            "owner": {
+              "status": "unknown",
+              "value": null,
+              "evidence_box": null,
+              "reason": "highlighted_player_unverified",
+              "method": null
+            }
+          },
+          "result": "correct",
+          "elapsed_ms": 162.777
+        }
+      ]
+    }
+  },
+  "owners": [
+    {
+      "id": "qitu-scout",
+      "view": "scout",
+      "truth": 22,
+      "board_owner": "other",
+      "reviewed_owner": "弃徒x",
+      "actual": {
+        "status": "known",
+        "value": 22,
+        "evidence_box": [
+          1190,
+          498,
+          1219,
+          523
+        ],
+        "reason": null,
+        "method": "pp-ocrv5-mobile",
+        "owner": {
+          "status": "known",
+          "value": "弃徒x",
+          "evidence_box": [
+            1190,
+            498,
+            1219,
+            523
+          ],
+          "reason": null,
+          "method": "reviewed_highlighted_sidebar_row"
+        }
+      }
+    },
+    {
+      "id": "qitu-post-elimination",
+      "view": "post_elimination",
+      "truth": null,
+      "board_owner": "other",
+      "reviewed_owner": "弃徒x",
+      "actual": {
+        "status": "unknown",
+        "value": null,
+        "evidence_box": [
+          1190,
+          443,
+          1219,
+          468
+        ],
+        "reason": "ocr_rejected",
+        "method": "pp-ocrv5-mobile",
+        "owner": {
+          "status": "known",
+          "value": "弃徒x",
+          "evidence_box": [
+            1190,
+            443,
+            1219,
+            468
+          ],
+          "reason": null,
+          "method": "reviewed_highlighted_sidebar_row"
+        }
+      }
+    },
+    {
+      "id": "p9-scout",
+      "view": "scout",
+      "truth": 35,
+      "board_owner": "other",
+      "reviewed_owner": "P9 本机玩家",
+      "actual": {
+        "status": "known",
+        "value": 35,
+        "evidence_box": [
+          1190,
+          338,
+          1219,
+          363
+        ],
+        "reason": null,
+        "method": "pp-ocrv5-mobile",
+        "owner": {
+          "status": "known",
+          "value": "P9 本机玩家",
+          "evidence_box": [
+            1190,
+            338,
+            1219,
+            363
+          ],
+          "reason": null,
+          "method": "reviewed_highlighted_sidebar_row"
+        }
+      }
+    }
+  ]
+}

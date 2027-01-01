@@ -1,0 +1,455 @@
+{
+  "source": "BV1xK2kzwE2a",
+  "cid": 44921785194,
+  "match": "BV1xK2kzwE2a:P7:2100-new-lobby",
+  "notes": "2100 秒新局载入；与 P7 270–1260 的早局不同；早期备战多次采样有相关性",
+  "events": [
+    {
+      "part": 7,
+      "pts_ms": 2180000,
+      "file": "burst720-7-2180-3.png",
+      "history": [
+        {
+          "pts_ms": 2179000,
+          "file": "burst720-7-2180-1.png"
+        },
+        {
+          "pts_ms": 2179500,
+          "file": "burst720-7-2180-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "level": 2,
+        "xp": [
+          0,
+          2
+        ],
+        "gold": 0,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": false,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2420000,
+      "file": "burst720-7-2420-3.png",
+      "history": [
+        {
+          "pts_ms": 2419000,
+          "file": "burst720-7-2420-1.png"
+        },
+        {
+          "pts_ms": 2419500,
+          "file": "burst720-7-2420-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 100,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2425000,
+      "file": "burst720-7-2425-3.png",
+      "history": [
+        {
+          "pts_ms": 2424000,
+          "file": "burst720-7-2425-1.png"
+        },
+        {
+          "pts_ms": 2424500,
+          "file": "burst720-7-2425-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 100,
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2430000,
+      "file": "burst720-7-2430-3.png",
+      "history": [
+        {
+          "pts_ms": 2429000,
+          "file": "burst720-7-2430-1.png"
+        },
+        {
+          "pts_ms": 2429500,
+          "file": "burst720-7-2430-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "level": 4,
+        "xp": [
+          0,
+          10
+        ],
+        "gold": 16,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2435000,
+      "file": "burst720-7-2435-3.png",
+      "history": [
+        {
+          "pts_ms": 2434000,
+          "file": "burst720-7-2435-1.png"
+        },
+        {
+          "pts_ms": 2434500,
+          "file": "burst720-7-2435-2.png"
+        }
+      ],
+      "labels": {
+        "hp": 100,
+        "choice": "closed",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2500000,
+      "file": "burst720-7-2500-3.png",
+      "history": [
+        {
+          "pts_ms": 2499000,
+          "file": "burst720-7-2500-1.png"
+        },
+        {
+          "pts_ms": 2499500,
+          "file": "burst720-7-2500-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 94,
+        "choice": "carousel",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2545000,
+      "file": "burst720-7-2545-3.png",
+      "history": [
+        {
+          "pts_ms": 2544000,
+          "file": "burst720-7-2545-1.png"
+        },
+        {
+          "pts_ms": 2544500,
+          "file": "burst720-7-2545-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 94,
+        "level": 4,
+        "xp": [
+          2,
+          10
+        ],
+        "gold": 18,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2600000,
+      "file": "burst720-7-2600-3.png",
+      "history": [
+        {
+          "pts_ms": 2599000,
+          "file": "burst720-7-2600-1.png"
+        },
+        {
+          "pts_ms": 2599500,
+          "file": "burst720-7-2600-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 91,
+        "level": 4,
+        "xp": [
+          4,
+          10
+        ],
+        "gold": 28,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2660000,
+      "file": "burst720-7-2660-3.png",
+      "history": [
+        {
+          "pts_ms": 2659000,
+          "file": "burst720-7-2660-1.png"
+        },
+        {
+          "pts_ms": 2659500,
+          "file": "burst720-7-2660-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 85,
+        "level": 4,
+        "xp": [
+          4,
+          10
+        ],
+        "gold": 29,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2820000,
+      "file": "burst720-7-2820-3.png",
+      "history": [
+        {
+          "pts_ms": 2819000,
+          "file": "burst720-7-2820-1.png"
+        },
+        {
+          "pts_ms": 2819500,
+          "file": "burst720-7-2820-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 76,
+        "choice": "augment",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2855000,
+      "file": "burst720-7-2855-3.png",
+      "history": [
+        {
+          "pts_ms": 2854000,
+          "file": "burst720-7-2855-1.png"
+        },
+        {
+          "pts_ms": 2854500,
+          "file": "burst720-7-2855-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 76,
+        "level": 5,
+        "xp": [
+          4,
+          20
+        ],
+        "gold": 50,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 2980000,
+      "file": "burst720-7-2980-3.png",
+      "history": [
+        {
+          "pts_ms": 2979000,
+          "file": "burst720-7-2980-1.png"
+        },
+        {
+          "pts_ms": 2979500,
+          "file": "burst720-7-2980-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 59,
+        "choice": "carousel",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 3010000,
+      "file": "burst720-7-3010-3.png",
+      "history": [
+        {
+          "pts_ms": 3009000,
+          "file": "burst720-7-3010-1.png"
+        },
+        {
+          "pts_ms": 3009500,
+          "file": "burst720-7-3010-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 60,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 3020000,
+      "file": "burst720-7-3020-3.png",
+      "history": [
+        {
+          "pts_ms": 3019000,
+          "file": "burst720-7-3020-1.png"
+        },
+        {
+          "pts_ms": 3019500,
+          "file": "burst720-7-3020-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 41,
+        "choice": "closed",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 3030000,
+      "file": "burst720-7-3030-3.png",
+      "history": [
+        {
+          "pts_ms": 3029000,
+          "file": "burst720-7-3030-1.png"
+        },
+        {
+          "pts_ms": 3029500,
+          "file": "burst720-7-3030-2.png"
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 41,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 3200000,
+      "file": "burst720-7-3200-3.png",
+      "history": [
+        {
+          "pts_ms": 3199000,
+          "file": "burst720-7-3200-1.png"
+        },
+        {
+          "pts_ms": 3199500,
+          "file": "burst720-7-3200-2.png"
+        }
+      ],
+      "labels": {
+        "hp": 59,
+        "choice": "closed",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 7,
+      "pts_ms": 3220000,
+      "file": "burst720-7-3220-3.png",
+      "history": [
+        {
+          "pts_ms": 3219000,
+          "file": "burst720-7-3220-1.png"
+        },
+        {
+          "pts_ms": 3219500,
+          "file": "burst720-7-3220-2.png"
+        }
+      ],
+      "labels": {
+        "hp": 59,
+        "level": 6,
+        "xp": [
+          6,
+          36
+        ],
+        "gold": 41,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_enabled": true,
+        "xp_price": 4
+      },
+      "notes": "传送门与人口水印同现，无法仅从锚点确认锁定边界"
+    }
+  ]
+}

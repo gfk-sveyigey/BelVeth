@@ -1,0 +1,5808 @@
+{
+  "development": {
+    "totals": {
+      "phase": {
+        "rejected": 7,
+        "unscored": 4,
+        "correct": 2
+      },
+      "view": {
+        "correct": 5,
+        "rejected": 3,
+        "unscored": 4,
+        "asserted_without_truth": 1
+      },
+      "visibility.top": {
+        "rejected": 9,
+        "correct": 2,
+        "unscored": 2
+      },
+      "visibility.economy": {
+        "correct": 11,
+        "unscored": 2
+      },
+      "visibility.shop": {
+        "correct": 11,
+        "unscored": 2
+      },
+      "visibility.board": {
+        "rejected": 9,
+        "correct": 2,
+        "unscored": 2
+      },
+      "visibility.bench": {
+        "rejected": 7,
+        "correct": 2,
+        "unscored": 4
+      },
+      "visibility.sidebar": {
+        "rejected": 11,
+        "unscored": 2
+      },
+      "owners.local_player": {
+        "correct": 4,
+        "rejected": 3,
+        "unscored": 5,
+        "asserted_without_truth": 1
+      },
+      "owners.observed_player": {
+        "correct": 4,
+        "rejected": 3,
+        "unscored": 5,
+        "asserted_without_truth": 1
+      },
+      "owners.economy": {
+        "correct": 2,
+        "rejected": 2,
+        "unscored": 8,
+        "asserted_without_truth": 1
+      },
+      "owners.shop": {
+        "correct": 2,
+        "rejected": 1,
+        "unscored": 9,
+        "asserted_without_truth": 1
+      },
+      "owners.board": {
+        "rejected": 5,
+        "unscored": 4,
+        "correct": 4
+      },
+      "owners.bench": {
+        "rejected": 5,
+        "unscored": 8
+      },
+      "owners.sidebar": {
+        "rejected": 8,
+        "unscored": 5
+      }
+    },
+    "frames": [
+      {
+        "id": "p1-440000",
+        "fields": {
+          "phase": {
+            "truth": "pve_prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "own",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 48.16,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 66.46,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 60.13,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 26.01,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              284,
+              1270,
+              305
+            ],
+            "portrait_xyxy": [
+              1236,
+              285,
+              1258,
+              304
+            ],
+            "distance": 0.0,
+            "runner_up_distance": 55.9,
+            "chroma": 27.55,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 71.98,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p1-410000",
+        "fields": {
+          "phase": {
+            "truth": "pve_prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 15.28,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 4.08,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 3.58,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 49.7,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 74.71,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 57.38,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 21.29,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              452,
+              1270,
+              473
+            ],
+            "portrait_xyxy": [
+              1236,
+              453,
+              1258,
+              472
+            ],
+            "distance": 55.44,
+            "runner_up_distance": 55.46,
+            "chroma": 6.67,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 91.17,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p1-1380000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 13.06,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 4.27,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 23.61,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.39,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 69.32,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 43.03,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 0.0,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              337,
+              1270,
+              358
+            ],
+            "portrait_xyxy": [
+              1236,
+              338,
+              1258,
+              357
+            ],
+            "distance": 42.44,
+            "runner_up_distance": 56.06,
+            "chroma": 26.74,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 69.27,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p1-527000",
+        "fields": {
+          "phase": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 22.52,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 6.71,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 24.36,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 34.92,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 69.56,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 43.31,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 1.15,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              177,
+              1270,
+              198
+            ],
+            "portrait_xyxy": [
+              1236,
+              178,
+              1258,
+              197
+            ],
+            "distance": 27.98,
+            "runner_up_distance": 60.14,
+            "chroma": 26.26,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 69.98,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p1-1600000",
+        "fields": {
+          "phase": {
+            "truth": "carousel",
+            "actual": "carousel",
+            "score": "correct"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.bench": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "public",
+            "actual": "public",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 40.04,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 31.1,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 22.52,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 68.61,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 14.07,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              231,
+              1270,
+              252
+            ],
+            "portrait_xyxy": [
+              1236,
+              232,
+              1258,
+              251
+            ],
+            "distance": 44.77,
+            "runner_up_distance": 51.34,
+            "chroma": 26.39,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 0.0,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p4-2608000",
+        "fields": {
+          "phase": {
+            "truth": "combat",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "own",
+            "score": "asserted_without_truth"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "self",
+            "score": "asserted_without_truth"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "self",
+            "score": "asserted_without_truth"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "self",
+            "score": "asserted_without_truth"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "self",
+            "score": "asserted_without_truth"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 24.27,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 7.32,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 15.68,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.21,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 67.17,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 53.18,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 31.97,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              124,
+              1270,
+              145
+            ],
+            "portrait_xyxy": [
+              1236,
+              125,
+              1258,
+              144
+            ],
+            "distance": 41.45,
+            "runner_up_distance": 53.72,
+            "chroma": 39.87,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 67.47,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p4-2620000",
+        "fields": {
+          "phase": {
+            "truth": "carousel",
+            "actual": "carousel",
+            "score": "correct"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.bench": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "public",
+            "actual": "public",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 40.02,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 30.46,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 22.68,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 10.0,
+            "matched": true
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 5.7,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 69.42,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 12.96,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              231,
+              1270,
+              252
+            ],
+            "portrait_xyxy": [
+              1236,
+              232,
+              1258,
+              251
+            ],
+            "distance": 49.11,
+            "runner_up_distance": 54.82,
+            "chroma": 39.32,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 10.13,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p4-1866000",
+        "fields": {
+          "phase": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "view": {
+            "truth": "external_ob",
+            "actual": "external_ob",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {},
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "browser_chrome": {
+            "xyxy": [
+              275,
+              17,
+              615,
+              35
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "embedded_hud": {
+            "xyxy": [
+              298,
+              402,
+              462,
+              420
+            ],
+            "distance": 0.0,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p6-440000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 94.14,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 31.85,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 47.76,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.02,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 64.83,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 0.0,
+            "matched": true
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 9.71,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 32.85,
+            "runner_up_distance": 56.26,
+            "chroma": 40.22,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 64.2,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p6-505000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "post_elimination",
+            "actual": "post_elimination",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 66.39,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 37.08,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 39.32,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.19,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.38,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 39.4,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 42.45,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 42.53,
+            "runner_up_distance": 50.06,
+            "chroma": 4.42,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 10.05,
+            "matched": true
+          },
+          "other_formation": {
+            "boxes": [
+              [
+                732,
+                60,
+                773,
+                61
+              ],
+              [
+                800,
+                64,
+                827,
+                65
+              ],
+              [
+                606,
+                70,
+                622,
+                71
+              ],
+              [
+                404,
+                76,
+                420,
+                77
+              ],
+              [
+                380,
+                77,
+                421,
+                78
+              ],
+              [
+                448,
+                78,
+                490,
+                79
+              ],
+              [
+                384,
+                106,
+                400,
+                107
+              ],
+              [
+                420,
+                108,
+                448,
+                109
+              ],
+              [
+                478,
+                110,
+                522,
+                111
+              ],
+              [
+                466,
+                116,
+                518,
+                117
+              ],
+              [
+                376,
+                118,
+                393,
+                119
+              ],
+              [
+                424,
+                118,
+                456,
+                119
+              ],
+              [
+                710,
+                122,
+                744,
+                123
+              ],
+              [
+                422,
+                126,
+                478,
+                127
+              ],
+              [
+                422,
+                132,
+                443,
+                133
+              ],
+              [
+                720,
+                136,
+                751,
+                137
+              ],
+              [
+                416,
+                143,
+                432,
+                144
+              ],
+              [
+                398,
+                146,
+                434,
+                147
+              ],
+              [
+                444,
+                146,
+                474,
+                147
+              ],
+              [
+                365,
+                152,
+                406,
+                153
+              ],
+              [
+                428,
+                154,
+                458,
+                155
+              ],
+              [
+                465,
+                154,
+                481,
+                155
+              ],
+              [
+                365,
+                158,
+                396,
+                159
+              ],
+              [
+                562,
+                162,
+                586,
+                163
+              ],
+              [
+                365,
+                164,
+                394,
+                165
+              ],
+              [
+                640,
+                164,
+                667,
+                165
+              ],
+              [
+                365,
+                170,
+                396,
+                171
+              ],
+              [
+                365,
+                176,
+                400,
+                177
+              ],
+              [
+                365,
+                182,
+                408,
+                183
+              ],
+              [
+                386,
+                184,
+                416,
+                185
+              ],
+              [
+                365,
+                188,
+                384,
+                189
+              ],
+              [
+                384,
+                190,
+                428,
+                191
+              ],
+              [
+                546,
+                190,
+                588,
+                191
+              ],
+              [
+                383,
+                196,
+                412,
+                197
+              ],
+              [
+                472,
+                200,
+                498,
+                201
+              ],
+              [
+                383,
+                202,
+                402,
+                203
+              ],
+              [
+                384,
+                216,
+                400,
+                217
+              ],
+              [
+                384,
+                222,
+                400,
+                223
+              ]
+            ],
+            "matched": true
+          },
+          "zero_hp": {
+            "xyxy": [
+              1198,
+              500,
+              1209,
+              517
+            ],
+            "distance": 0.0,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p1-500000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "own",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 16.35,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 3.93,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 16.5,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 34.53,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 70.47,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 64.64,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 31.12,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              177,
+              1270,
+              198
+            ],
+            "portrait_xyxy": [
+              1236,
+              178,
+              1258,
+              197
+            ],
+            "distance": 30.07,
+            "runner_up_distance": 54.67,
+            "chroma": 27.97,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 107.03,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p1-2200000",
+        "fields": {
+          "phase": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "view": {
+            "truth": "post_elimination",
+            "actual": "post_elimination",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 65.96,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 110.51,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 78.8,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 31.64,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.39,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 65.63,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 95.61,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              337,
+              1270,
+              358
+            ],
+            "portrait_xyxy": [
+              1236,
+              338,
+              1258,
+              357
+            ],
+            "distance": 33.1,
+            "runner_up_distance": 58.37,
+            "chroma": 1.79,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 4.69,
+            "matched": true
+          },
+          "other_formation": {
+            "boxes": [
+              [
+                378,
+                52,
+                420,
+                53
+              ],
+              [
+                520,
+                57,
+                546,
+                58
+              ],
+              [
+                797,
+                82,
+                838,
+                83
+              ],
+              [
+                542,
+                106,
+                558,
+                107
+              ],
+              [
+                624,
+                148,
+                664,
+                149
+              ],
+              [
+                658,
+                162,
+                675,
+                163
+              ],
+              [
+                606,
+                164,
+                625,
+                165
+              ],
+              [
+                546,
+                168,
+                586,
+                169
+              ],
+              [
+                470,
+                174,
+                512,
+                175
+              ],
+              [
+                875,
+                183,
+                896,
+                184
+              ],
+              [
+                857,
+                184,
+                898,
+                185
+              ],
+              [
+                777,
+                194,
+                818,
+                195
+              ],
+              [
+                700,
+                196,
+                742,
+                197
+              ],
+              [
+                394,
+                205,
+                434,
+                206
+              ],
+              [
+                628,
+                264,
+                666,
+                265
+              ]
+            ],
+            "matched": true
+          },
+          "zero_hp": {
+            "xyxy": [
+              1198,
+              340,
+              1209,
+              357
+            ],
+            "distance": 8.12,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p4-1882000",
+        "fields": {
+          "phase": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {},
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "browser_chrome": {
+            "xyxy": [
+              275,
+              17,
+              615,
+              35
+            ],
+            "distance": 147.69,
+            "matched": false
+          },
+          "embedded_hud": {
+            "xyxy": [
+              298,
+              402,
+              462,
+              420
+            ],
+            "distance": 38.24,
+            "matched": false
+          }
+        }
+      }
+    ],
+    "view_by_truth": {
+      "own": {
+        "correct": 2,
+        "rejected": 3
+      },
+      "unknown": {
+        "unscored": 4,
+        "asserted_without_truth": 1
+      },
+      "external_ob": {
+        "correct": 1
+      },
+      "post_elimination": {
+        "correct": 2
+      }
+    }
+  },
+  "holdout": {
+    "totals": {
+      "phase": {
+        "rejected": 13,
+        "correct": 2,
+        "unscored": 1
+      },
+      "view": {
+        "rejected": 7,
+        "unscored": 6,
+        "correct": 3
+      },
+      "visibility.top": {
+        "rejected": 13,
+        "correct": 3
+      },
+      "visibility.economy": {
+        "rejected": 4,
+        "correct": 12
+      },
+      "visibility.shop": {
+        "rejected": 4,
+        "correct": 12
+      },
+      "visibility.board": {
+        "rejected": 14,
+        "correct": 2
+      },
+      "visibility.bench": {
+        "rejected": 14,
+        "correct": 2
+      },
+      "visibility.sidebar": {
+        "rejected": 16
+      },
+      "owners.local_player": {
+        "unscored": 4,
+        "rejected": 9,
+        "correct": 3
+      },
+      "owners.observed_player": {
+        "unscored": 7,
+        "rejected": 6,
+        "correct": 3
+      },
+      "owners.economy": {
+        "unscored": 12,
+        "rejected": 2,
+        "correct": 2
+      },
+      "owners.shop": {
+        "unscored": 12,
+        "rejected": 2,
+        "correct": 2
+      },
+      "owners.board": {
+        "unscored": 5,
+        "correct": 3,
+        "rejected": 8
+      },
+      "owners.bench": {
+        "unscored": 7,
+        "rejected": 9
+      },
+      "owners.sidebar": {
+        "unscored": 3,
+        "rejected": 13
+      }
+    },
+    "frames": [
+      {
+        "id": "fresh-272697",
+        "fields": {
+          "phase": {
+            "truth": "loading",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.board": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 47.88,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 30.25,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 35.91,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 63.47,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 44.77,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 46.68,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 40.77,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              171,
+              1270,
+              192
+            ],
+            "portrait_xyxy": [
+              1236,
+              172,
+              1258,
+              191
+            ],
+            "distance": 57.49,
+            "runner_up_distance": 58.35,
+            "chroma": 28.88,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 55.82,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-665917",
+        "fields": {
+          "phase": {
+            "truth": "carousel",
+            "actual": "carousel",
+            "score": "correct"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.bench": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "public",
+            "actual": "public",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 39.86,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 30.81,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 24.73,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 7.53,
+            "matched": true
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 5.14,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 74.99,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 8.23,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              304,
+              1270,
+              325
+            ],
+            "portrait_xyxy": [
+              1236,
+              305,
+              1258,
+              324
+            ],
+            "distance": 50.61,
+            "runner_up_distance": 51.15,
+            "chroma": 27.08,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 5.01,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "fresh-931608",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 25.48,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 9.64,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 17.16,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 31.72,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 60.06,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 56.17,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 27.63,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 48.12,
+            "runner_up_distance": 51.94,
+            "chroma": 56.42,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 69.32,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-1450676",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "own",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 25.71,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 8.7,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 16.17,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 33.76,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 50.41,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 57.72,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 28.64,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 39.67,
+            "runner_up_distance": 53.81,
+            "chroma": 49.61,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 59.11,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-1555676",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "scout",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 59.99,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 121.84,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 53.21,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.09,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.44,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 83.97,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 83.3,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 43.18,
+            "runner_up_distance": 53.72,
+            "chroma": 56.76,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 5.42,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "fresh-2161563",
+        "fields": {
+          "phase": {
+            "truth": "transition",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.board": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 49.15,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 62.42,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 31.1,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 92.69,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 60.03,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 51.18,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 38.51,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              492,
+              1270,
+              513
+            ],
+            "portrait_xyxy": [
+              1236,
+              493,
+              1258,
+              512
+            ],
+            "distance": 56.46,
+            "runner_up_distance": 56.73,
+            "chroma": 12.19,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 38.27,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-2166030",
+        "fields": {
+          "phase": {
+            "truth": "combat",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "post_elimination",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 45.38,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 33.41,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 29.54,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.12,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.52,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 40.64,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 34.54,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              444,
+              1270,
+              465
+            ],
+            "portrait_xyxy": [
+              1236,
+              445,
+              1258,
+              464
+            ],
+            "distance": 35.92,
+            "runner_up_distance": 55.96,
+            "chroma": 1.38,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 5.24,
+            "matched": true
+          },
+          "other_formation": {
+            "boxes": [
+              [
+                626,
+                92,
+                664,
+                93
+              ],
+              [
+                410,
+                119,
+                448,
+                120
+              ],
+              [
+                735,
+                132,
+                776,
+                133
+              ]
+            ],
+            "matched": true
+          },
+          "zero_hp": {
+            "xyxy": [
+              1198,
+              447,
+              1209,
+              464
+            ],
+            "distance": 55.44,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-2168297",
+        "fields": {
+          "phase": {
+            "truth": "results",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.board": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 45.64,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 38.83,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 25.52,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 42.13,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 57.2,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 32.02,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 30.97,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              470,
+              1270,
+              491
+            ],
+            "portrait_xyxy": [
+              1236,
+              471,
+              1258,
+              490
+            ],
+            "distance": 48.58,
+            "runner_up_distance": 50.7,
+            "chroma": 0.06,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 46.13,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p8-1969000",
+        "fields": {
+          "phase": {
+            "truth": "transition",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 64.48,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 108.24,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 79.2,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 12.18,
+            "matched": true
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 29.89,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 65.85,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 96.34,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              391,
+              1270,
+              412
+            ],
+            "portrait_xyxy": [
+              1236,
+              392,
+              1258,
+              411
+            ],
+            "distance": 36.62,
+            "runner_up_distance": 57.58,
+            "chroma": 39.56,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 9.98,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p8-2219000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 95.22,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 31.7,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 47.72,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 31.99,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 64.97,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 21.39,
+            "matched": true
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 9.44,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              444,
+              1270,
+              465
+            ],
+            "portrait_xyxy": [
+              1236,
+              445,
+              1258,
+              464
+            ],
+            "distance": 37.1,
+            "runner_up_distance": 55.89,
+            "chroma": 39.58,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 66.71,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p9-316000",
+        "fields": {
+          "phase": {
+            "truth": "carousel",
+            "actual": "carousel",
+            "score": "correct"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.bench": {
+            "truth": "not_applicable",
+            "actual": "not_applicable",
+            "score": "correct"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "public",
+            "actual": "public",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 40.23,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 30.66,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 22.69,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 6.79,
+            "matched": true
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 5.04,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 86.99,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 13.49,
+            "matched": true
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              231,
+              1270,
+              252
+            ],
+            "portrait_xyxy": [
+              1236,
+              232,
+              1258,
+              251
+            ],
+            "distance": 43.98,
+            "runner_up_distance": 54.8,
+            "chroma": 54.98,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 5.17,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p9-850000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "scout",
+            "actual": "scout",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "other",
+            "score": "correct"
+          },
+          "owners.bench": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 42.16,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 31.84,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 25.47,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.37,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.38,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 38.47,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 26.46,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              337,
+              1270,
+              358
+            ],
+            "portrait_xyxy": [
+              1236,
+              338,
+              1258,
+              357
+            ],
+            "distance": 36.31,
+            "runner_up_distance": 57.02,
+            "chroma": 54.63,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 4.99,
+            "matched": true
+          },
+          "other_formation": {
+            "boxes": [
+              [
+                798,
+                52,
+                840,
+                53
+              ],
+              [
+                670,
+                57,
+                698,
+                58
+              ],
+              [
+                378,
+                76,
+                416,
+                77
+              ],
+              [
+                679,
+                104,
+                695,
+                105
+              ],
+              [
+                546,
+                148,
+                587,
+                149
+              ],
+              [
+                584,
+                166,
+                606,
+                167
+              ],
+              [
+                780,
+                168,
+                820,
+                169
+              ],
+              [
+                584,
+                172,
+                606,
+                173
+              ],
+              [
+                624,
+                180,
+                666,
+                181
+              ],
+              [
+                392,
+                190,
+                432,
+                191
+              ],
+              [
+                700,
+                196,
+                741,
+                197
+              ],
+              [
+                472,
+                205,
+                512,
+                206
+              ]
+            ],
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "p7-665000",
+        "fields": {
+          "phase": {
+            "truth": "combat",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "partial",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 25.24,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 8.4,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 15.32,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 31.69,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 62.52,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 56.08,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 21.17,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              452,
+              1270,
+              473
+            ],
+            "portrait_xyxy": [
+              1236,
+              453,
+              1258,
+              472
+            ],
+            "distance": 55.25,
+            "runner_up_distance": 56.06,
+            "chroma": 7.89,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 60.43,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "p7-960000",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "scout",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "other",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 43.32,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 49.11,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 47.63,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.24,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 14.75,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 40.2,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 51.57,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              444,
+              1270,
+              465
+            ],
+            "portrait_xyxy": [
+              1236,
+              445,
+              1258,
+              464
+            ],
+            "distance": 43.15,
+            "runner_up_distance": 54.61,
+            "chroma": 39.91,
+            "matched": false
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 10.18,
+            "matched": true
+          }
+        }
+      },
+      {
+        "id": "fresh-1555143",
+        "fields": {
+          "phase": {
+            "truth": "prep",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "view": {
+            "truth": "own",
+            "actual": "own",
+            "score": "correct"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "visible",
+            "actual": "visible",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.observed_player": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.economy": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.shop": {
+            "truth": "self",
+            "actual": "self",
+            "score": "correct"
+          },
+          "owners.board": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.bench": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.sidebar": {
+            "truth": "shared",
+            "actual": "unknown",
+            "score": "rejected"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 24.02,
+            "matched": true
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 7.91,
+            "matched": true
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 11.25,
+            "matched": true
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 31.98,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 47.89,
+            "matched": false
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 61.34,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 27.84,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": true,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              497,
+              1270,
+              518
+            ],
+            "portrait_xyxy": [
+              1236,
+              498,
+              1258,
+              517
+            ],
+            "distance": 42.79,
+            "runner_up_distance": 56.11,
+            "chroma": 54.7,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 88.67,
+            "matched": false
+          }
+        }
+      },
+      {
+        "id": "fresh-2166563",
+        "fields": {
+          "phase": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "view": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "visibility.top": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.economy": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.shop": {
+            "truth": "hidden",
+            "actual": "hidden",
+            "score": "correct"
+          },
+          "visibility.board": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.bench": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "visibility.sidebar": {
+            "truth": "visible",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.local_player": {
+            "truth": "self",
+            "actual": "unknown",
+            "score": "rejected"
+          },
+          "owners.observed_player": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.economy": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.shop": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.board": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.bench": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          },
+          "owners.sidebar": {
+            "truth": "unknown",
+            "actual": "unknown",
+            "score": "unscored"
+          }
+        },
+        "anchors": {
+          "economy_left": {
+            "xyxy": [
+              176,
+              579,
+              191,
+              617
+            ],
+            "distance": 66.7,
+            "matched": false
+          },
+          "economy_right": {
+            "xyxy": [
+              947,
+              583,
+              995,
+              616
+            ],
+            "distance": 82.75,
+            "matched": false
+          },
+          "shop_controls": {
+            "xyxy": [
+              179,
+              619,
+              314,
+              719
+            ],
+            "distance": 55.17,
+            "matched": false
+          },
+          "carousel_icon": {
+            "xyxy": [
+              632,
+              3,
+              649,
+              20
+            ],
+            "distance": 32.12,
+            "matched": false
+          },
+          "return_control": {
+            "xyxy": [
+              625,
+              640,
+              655,
+              670
+            ],
+            "distance": 15.51,
+            "matched": true
+          },
+          "equipment_panel": {
+            "xyxy": [
+              371,
+              617,
+              905,
+              640
+            ],
+            "distance": 66.43,
+            "matched": false
+          },
+          "sell_panel": {
+            "xyxy": [
+              218,
+              642,
+              360,
+              701
+            ],
+            "distance": 77.39,
+            "matched": false
+          }
+        },
+        "shop_single_anchor_would_open": false,
+        "view_evidence": {
+          "local_badge": {
+            "xyxy": [
+              1182,
+              444,
+              1270,
+              465
+            ],
+            "portrait_xyxy": [
+              1236,
+              445,
+              1258,
+              464
+            ],
+            "distance": 36.78,
+            "runner_up_distance": 50.36,
+            "chroma": 1.38,
+            "matched": true
+          },
+          "return_frame": {
+            "xyxy": [
+              554,
+              626,
+              572,
+              678
+            ],
+            "distance": 5.01,
+            "matched": true
+          },
+          "other_formation": {
+            "boxes": [
+              [
+                548,
+                170,
+                584,
+                171
+              ]
+            ],
+            "matched": false
+          }
+        }
+      }
+    ],
+    "view_by_truth": {
+      "not_applicable": {
+        "rejected": 1
+      },
+      "unknown": {
+        "unscored": 6
+      },
+      "own": {
+        "rejected": 3,
+        "correct": 2
+      },
+      "scout": {
+        "rejected": 2,
+        "correct": 1
+      },
+      "post_elimination": {
+        "rejected": 1
+      }
+    }
+  }
+}

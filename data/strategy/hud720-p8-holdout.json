@@ -1,0 +1,755 @@
+{
+  "source": "BV1xK2kzwE2a",
+  "cid": 44923488000,
+  "match": "BV1xK2kzwE2a:P8:2-6-to-5-5",
+  "notes": "P8 同一高亮青色头像 80→1 血；未参与开发。每锚点读取同个截段的原生 2fps 三帧，t−1、t−0.5、t 为相对定位；仅标能由画面确认的相位/字段。",
+  "events": [
+    {
+      "part": 8,
+      "pts_ms": 1182000,
+      "round": "2-6",
+      "file": "burst720-8-1182-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1182-1.png",
+          "pts_ms": 1181000
+        },
+        {
+          "file": "burst720-8-1182-2.png",
+          "pts_ms": 1181500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 80,
+        "level": 4,
+        "xp": [
+          4,
+          10
+        ],
+        "gold": 25,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          1,
+          2,
+          null,
+          1,
+          1
+        ],
+        "shop_names": [
+          "吉格斯",
+          "烈娜塔·戈拉斯克",
+          "_",
+          "莉莉娅",
+          "妮蔻"
+        ],
+        "bench_occupied_min": 1,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1237000,
+      "round": "2-6",
+      "file": "burst720-8-1237-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1237-1.png",
+          "pts_ms": 1236000
+        },
+        {
+          "file": "burst720-8-1237-2.png",
+          "pts_ms": 1236500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 74,
+        "level": 4,
+        "xp": [
+          8,
+          10
+        ],
+        "gold": 20,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shop_names": [
+          "_",
+          "_",
+          "_",
+          "_",
+          "_"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1300000,
+      "round": "3-1",
+      "file": "burst720-8-1300-3.png",
+      "notes": "拖棋遮盖商店，显示出售报价",
+      "history": [
+        {
+          "file": "burst720-8-1300-1.png",
+          "pts_ms": 1299000
+        },
+        {
+          "file": "burst720-8-1300-2.png",
+          "pts_ms": 1299500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 74,
+        "level": 5,
+        "xp": [
+          2,
+          20
+        ],
+        "gold": 38,
+        "choice": "closed",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1362000,
+      "round": "3-1",
+      "file": "burst720-8-1362-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1362-1.png",
+          "pts_ms": 1361000
+        },
+        {
+          "file": "burst720-8-1362-2.png",
+          "pts_ms": 1361500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 74,
+        "level": 5,
+        "xp": [
+          2,
+          20
+        ],
+        "gold": 41,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          2,
+          3,
+          null,
+          3,
+          3
+        ],
+        "shop_names": [
+          "奇亚娜",
+          "玛尔扎哈",
+          "_",
+          "德莱文",
+          "德莱文"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1371000,
+      "round": "3-2",
+      "file": "burst720-8-1371-3.png",
+      "notes": "原片三张强化卡与刷新控件；未用未来领取判定",
+      "history": [
+        {
+          "file": "burst720-8-1371-1.png",
+          "pts_ms": 1370000
+        },
+        {
+          "file": "burst720-8-1371-2.png",
+          "pts_ms": 1370500
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 74,
+        "choice": "augment",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1395000,
+      "round": "3-2",
+      "file": "burst720-8-1395-3.png",
+      "notes": "同一轮强化刷新后的选项；与 1371 秒属于同次选择",
+      "history": [
+        {
+          "file": "burst720-8-1395-1.png",
+          "pts_ms": 1394000
+        },
+        {
+          "file": "burst720-8-1395-2.png",
+          "pts_ms": 1394500
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 74,
+        "choice": "augment",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1400000,
+      "round": "3-2",
+      "file": "burst720-8-1400-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1400-1.png",
+          "pts_ms": 1399000
+        },
+        {
+          "file": "burst720-8-1400-2.png",
+          "pts_ms": 1399500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 74,
+        "level": 5,
+        "xp": [
+          4,
+          20
+        ],
+        "gold": 50,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          2,
+          3,
+          1,
+          1,
+          2
+        ],
+        "shop_names": [
+          "内瑟斯",
+          "斯维因",
+          "佐伊",
+          "妮蔻",
+          "古拉加斯"
+        ],
+        "bench_occupied_min": 5,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1419000,
+      "round": "3-2",
+      "file": "burst720-8-1419-3.png",
+      "notes": "临近窗口结束，画面不足以单独确认能否移动棋子",
+      "history": [
+        {
+          "file": "burst720-8-1419-1.png",
+          "pts_ms": 1418000
+        },
+        {
+          "file": "burst720-8-1419-2.png",
+          "pts_ms": 1418500
+        }
+      ],
+      "labels": {
+        "hp": 74,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 40,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          2,
+          null,
+          1,
+          1,
+          2
+        ],
+        "shop_names": [
+          "内瑟斯",
+          "_",
+          "佐伊",
+          "妮蔻",
+          "古拉加斯"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1487000,
+      "round": "3-3",
+      "file": "burst720-8-1487-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1487-1.png",
+          "pts_ms": 1486000
+        },
+        {
+          "file": "burst720-8-1487-2.png",
+          "pts_ms": 1486500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 74,
+        "level": 6,
+        "xp": [
+          2,
+          36
+        ],
+        "gold": 50,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          1,
+          3,
+          1,
+          2,
+          3
+        ],
+        "shop_names": [
+          "奥拉夫",
+          "佛耶戈",
+          "奥拉夫",
+          "伊泽瑞尔",
+          "布隆"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1612000,
+      "round": "3-5",
+      "file": "burst720-8-1612-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1612-1.png",
+          "pts_ms": 1611000
+        },
+        {
+          "file": "burst720-8-1612-2.png",
+          "pts_ms": 1611500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 69,
+        "level": 7,
+        "xp": [
+          0,
+          60
+        ],
+        "gold": 32,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "shop_names": [
+          "韦鲁斯",
+          "卡尔萨斯",
+          "安妮",
+          "内瑟斯",
+          "内瑟斯"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1669000,
+      "round": "3-6",
+      "file": "burst720-8-1669-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1669-1.png",
+          "pts_ms": 1668000
+        },
+        {
+          "file": "burst720-8-1669-2.png",
+          "pts_ms": 1668500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 63,
+        "level": 7,
+        "xp": [
+          2,
+          60
+        ],
+        "gold": 40,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          3,
+          3,
+          3,
+          3,
+          null
+        ],
+        "shop_names": [
+          "佛耶戈",
+          "佛耶戈",
+          "佛耶戈",
+          "阿木木",
+          "_"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1732000,
+      "round": "3-7",
+      "file": "burst720-8-1732-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-1732-1.png",
+          "pts_ms": 1731000
+        },
+        {
+          "file": "burst720-8-1732-2.png",
+          "pts_ms": 1731500
+        }
+      ],
+      "labels": {
+        "hp": 63,
+        "level": 7,
+        "xp": [
+          4,
+          60
+        ],
+        "gold": 53,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "shop_names": [
+          "卢锡安",
+          "古拉加斯",
+          "卢锡安",
+          "斯维因",
+          "奇亚娜"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 1969000,
+      "round": "4-4",
+      "file": "burst720-8-1969-3.png",
+      "notes": "环形选秀已经离开，不能标为进行中",
+      "history": [
+        {
+          "file": "burst720-8-1969-1.png",
+          "pts_ms": 1968000
+        },
+        {
+          "file": "burst720-8-1969-2.png",
+          "pts_ms": 1968500
+        }
+      ],
+      "labels": {
+        "hp": 31,
+        "choice": "closed",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2032000,
+      "round": "4-5",
+      "file": "burst720-8-2032-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-2032-1.png",
+          "pts_ms": 2031000
+        },
+        {
+          "file": "burst720-8-2032-2.png",
+          "pts_ms": 2031500
+        }
+      ],
+      "labels": {
+        "hp": 31,
+        "level": 8,
+        "xp": [
+          4,
+          68
+        ],
+        "gold": 40,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          null,
+          null,
+          4,
+          3,
+          null
+        ],
+        "shop_names": [
+          "_",
+          "_",
+          "格雷福斯",
+          "卡莎",
+          "_"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2087000,
+      "round": "4-6",
+      "file": "burst720-8-2087-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-2087-1.png",
+          "pts_ms": 2086000
+        },
+        {
+          "file": "burst720-8-2087-2.png",
+          "pts_ms": 2086500
+        }
+      ],
+      "labels": {
+        "hp": 31,
+        "level": 8,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 60,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          4,
+          1,
+          2,
+          2,
+          1
+        ],
+        "shop_names": [
+          "希瓦娜",
+          "凯隐",
+          "卡蜜尔",
+          "伊泽瑞尔",
+          "塔里克"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2150000,
+      "round": "4-6",
+      "file": "burst720-8-2150-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-2150-1.png",
+          "pts_ms": 2149000
+        },
+        {
+          "file": "burst720-8-2150-2.png",
+          "pts_ms": 2149500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 15,
+        "level": 8,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 60,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          4,
+          1,
+          2,
+          2,
+          1
+        ],
+        "shop_names": [
+          "希瓦娜",
+          "凯隐",
+          "卡蜜尔",
+          "伊泽瑞尔",
+          "塔里克"
+        ],
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2219000,
+      "round": "5-1",
+      "file": "burst720-8-2219-3.png",
+      "notes": "原片显示散件选择标题和反曲之弓、巨人腰带、锁子甲、无用大棒",
+      "history": [
+        {
+          "file": "burst720-8-2219-1.png",
+          "pts_ms": 2218000
+        },
+        {
+          "file": "burst720-8-2219-2.png",
+          "pts_ms": 2218500
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 15,
+        "choice": "component_anvil",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2362000,
+      "round": "5-3",
+      "file": "burst720-8-2362-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-2362-1.png",
+          "pts_ms": 2361000
+        },
+        {
+          "file": "burst720-8-2362-2.png",
+          "pts_ms": 2361500
+        }
+      ],
+      "labels": {
+        "hp": 1,
+        "level": 9,
+        "xp": [
+          6,
+          68
+        ],
+        "gold": 0,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          2,
+          2,
+          3,
+          3,
+          null
+        ],
+        "shop_names": [
+          "贾克斯",
+          "烈娜塔·戈拉斯克",
+          "卡莎",
+          "布隆",
+          "_"
+        ],
+        "xp_price": 4,
+        "xp_enabled": false
+      }
+    },
+    {
+      "part": 8,
+      "pts_ms": 2500000,
+      "round": "5-5",
+      "file": "burst720-8-2500-3.png",
+      "notes": null,
+      "history": [
+        {
+          "file": "burst720-8-2500-1.png",
+          "pts_ms": 2499000
+        },
+        {
+          "file": "burst720-8-2500-2.png",
+          "pts_ms": 2499500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 1,
+        "level": 9,
+        "xp": [
+          8,
+          68
+        ],
+        "gold": 1,
+        "choice": "closed",
+        "shop_visible": true,
+        "shop_costs": [
+          3,
+          5,
+          null,
+          5,
+          3
+        ],
+        "shop_names": [
+          "德莱文",
+          "崔斯特",
+          "_",
+          null,
+          "斯维因"
+        ],
+        "xp_price": 4,
+        "xp_enabled": false
+      }
+    }
+  ]
+}

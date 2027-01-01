@@ -1,0 +1,11 @@
+{
+  "qitu-p1-272697": {"absent": ["gold", "level", "xp", "hp"]},
+  "qitu-p1-318230": {"truth": {"hp": 100}, "absent": ["gold", "level", "xp"]},
+  "qitu-p1-342697": {"truth": {"gold": 0, "level": 2, "xp": {"current": 0, "threshold": 2}, "hp": 100}},
+  "qitu-p1-665917": {"truth": {"hp": 88}, "absent": ["gold", "level", "xp"]},
+  "qitu-p1-931608": {"truth": {"gold": 52, "level": 5, "xp": {"current": 10, "threshold": 20}, "hp": 77}},
+  "qitu-p1-1450676": {"truth": {"gold": 30, "level": 8, "xp": {"current": 4, "threshold": 68}, "hp": 22}},
+  "qitu-p1-1555676": {"truth": {"hp": 22}, "absent": ["gold", "level", "xp"]},
+  "qitu-p1-2148275": {"truth": {"gold": 42, "level": 9, "xp": {"current": 4, "threshold": 68}, "hp": 1}},
+  "qitu-p1-2168297": {"absent": ["gold", "level", "xp"]}
+}

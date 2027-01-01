@@ -1,0 +1,659 @@
+{
+  "split": "held-out-for-v2",
+  "matches": 1,
+  "sources": {
+    "p7-late": {
+      "bvid": "BV1xK2kzwE2a",
+      "part": 7,
+      "cid": 44921785194
+    }
+  },
+  "frames": [
+    {
+      "id": "p7-late-2180",
+      "file": "burst720-7-2180-3.png",
+      "sha256": "2703dabc41246e8d691f234b314ceda8a738618aa5e56fc4e9772185f14e94c0",
+      "pts_ms": null,
+      "seek_ms": 2180000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "凯南"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "凯隐"
+          },
+          {
+            "state": "present",
+            "shown_name": "韦鲁斯"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2420",
+      "file": "burst720-7-2420-3.png",
+      "sha256": "d42915df4ed1792151d0438b1a6822f16e24838053f23bca61716a16fb2de992",
+      "pts_ms": null,
+      "seek_ms": 2420000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "伊泽瑞尔"
+          },
+          {
+            "state": "present",
+            "shown_name": "凯隐"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "奥拉夫"
+          },
+          {
+            "state": "present",
+            "shown_name": "卡特琳娜"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2425",
+      "file": "burst720-7-2425-3.png",
+      "sha256": "8863f2a5261534ee3f6ace769def1daafda5ddffb7283f7d64373abb69bc700e",
+      "pts_ms": null,
+      "seek_ms": 2425000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "伊泽瑞尔"
+          },
+          {
+            "state": "present",
+            "shown_name": "凯隐"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "奥拉夫"
+          },
+          {
+            "state": "present",
+            "shown_name": "卡特琳娜"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2430",
+      "file": "burst720-7-2430-3.png",
+      "sha256": "122962cd88ca098f5db167b1b067affc722455ace0082269be2c964a24954ced",
+      "pts_ms": null,
+      "seek_ms": 2430000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "伊泽瑞尔"
+          },
+          {
+            "state": "present",
+            "shown_name": "凯隐"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "奥拉夫"
+          },
+          {
+            "state": "present",
+            "shown_name": "卡特琳娜"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2435",
+      "file": "burst720-7-2435-3.png",
+      "sha256": "8aa6bf72b356eef166bcf105c84402f7e02ce2ad5b6d7ceee286c8905c106243",
+      "pts_ms": null,
+      "seek_ms": 2435000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "hidden",
+        "slots": [
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2500",
+      "file": "burst720-7-2500-3.png",
+      "sha256": "75691be20a8425e0ca95b44a03235f43735d169f0462429a5a923bec2ab83812",
+      "pts_ms": null,
+      "seek_ms": 2500000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "not_applicable",
+        "slots": [
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2545",
+      "file": "burst720-7-2545-3.png",
+      "sha256": "41a37d310f0a318c22da22ea512cb17fbfd989bc3c800c7ab26ebe6162752c71",
+      "pts_ms": null,
+      "seek_ms": 2545000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "瑟提"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "佐伊"
+          },
+          {
+            "state": "present",
+            "shown_name": "佐伊"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2600",
+      "file": "burst720-7-2600-3.png",
+      "sha256": "dcc1c6c533b87f26561ebecf9acc4d9dd45268b411c3de9f9774cdfeb4f11ba1",
+      "pts_ms": null,
+      "seek_ms": 2600000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "烈娜塔·戈拉斯克"
+          },
+          {
+            "state": "present",
+            "shown_name": "瑟提"
+          },
+          {
+            "state": "present",
+            "shown_name": "奥拉夫"
+          },
+          {
+            "state": "present",
+            "shown_name": "韦鲁斯"
+          },
+          {
+            "state": "present",
+            "shown_name": "莎弥拉"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2660",
+      "file": "burst720-7-2660-3.png",
+      "sha256": "d750ee28cfd181748c7ba5be656348e5c5c4fe18228db3a5e36c8225cec8632d",
+      "pts_ms": null,
+      "seek_ms": 2660000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "烈娜塔·戈拉斯克"
+          },
+          {
+            "state": "present",
+            "shown_name": "瑟提"
+          },
+          {
+            "state": "present",
+            "shown_name": "奥拉夫"
+          },
+          {
+            "state": "present",
+            "shown_name": "韦鲁斯"
+          },
+          {
+            "state": "present",
+            "shown_name": "莎弥拉"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2820",
+      "file": "burst720-7-2820-3.png",
+      "sha256": "d9a1f63af836e885fa77da93eb7ff55ce9623728a22f082f2584d2de9bb5d52e",
+      "pts_ms": null,
+      "seek_ms": 2820000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "hidden",
+        "slots": [
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2855",
+      "file": "burst720-7-2855-3.png",
+      "sha256": "dbd68e13e82701f476c325b045c58bca1c66944316f9e9bc71e244b629978645",
+      "pts_ms": null,
+      "seek_ms": 2855000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "凯隐"
+          },
+          {
+            "state": "present",
+            "shown_name": "玛尔扎哈"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-2980",
+      "file": "burst720-7-2980-3.png",
+      "sha256": "a5410f86e5c3a22ed2d02ed5a8186b9a1649d181087dc068d6fcf8e22b87f0a1",
+      "pts_ms": null,
+      "seek_ms": 2980000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "not_applicable",
+        "slots": [
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          },
+          {
+            "state": "not_applicable",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-3010",
+      "file": "burst720-7-3010-3.png",
+      "sha256": "0b34cdb7291f55147146bd08ce6a89e0aa8939fa2b2939090d1da4d9c7e203cd",
+      "pts_ms": null,
+      "seek_ms": 3010000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "俄洛伊"
+          },
+          {
+            "state": "present",
+            "shown_name": "佐伊"
+          },
+          {
+            "state": "present",
+            "shown_name": "纳尔"
+          },
+          {
+            "state": "present",
+            "shown_name": "伊泽瑞尔"
+          },
+          {
+            "state": "present",
+            "shown_name": "古拉加斯"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-3020",
+      "file": "burst720-7-3020-3.png",
+      "sha256": "441651c39988db35c02cbf5a585999c38c0ec98cb5ab05044e328cf67a73850b",
+      "pts_ms": null,
+      "seek_ms": 3020000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "hidden",
+        "slots": [
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-3030",
+      "file": "burst720-7-3030-3.png",
+      "sha256": "6f7c81bc9a938d797627d47f23d07005095f2c0ad932747aa33ba105e76fd4e7",
+      "pts_ms": null,
+      "seek_ms": 3030000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "present",
+            "shown_name": "佛耶戈"
+          },
+          {
+            "state": "present",
+            "shown_name": "拉克丝"
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          },
+          {
+            "state": "empty",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-3200",
+      "file": "burst720-7-3200-3.png",
+      "sha256": "9e434be8e42fb45e863fa800f3cfe73fea253820f66a8d0c07229045c637e035",
+      "pts_ms": null,
+      "seek_ms": 3200000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "hidden",
+        "slots": [
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          },
+          {
+            "state": "hidden",
+            "shown_name": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7-late-3220",
+      "file": "burst720-7-3220-3.png",
+      "sha256": "0a4e55fac2249603f5aabc234072dad9866c20c02a8ae0820dda6a218ef13238",
+      "pts_ms": null,
+      "seek_ms": 3220000,
+      "source": "p7-late",
+      "scene": {
+        "client": "in_game",
+        "view": "unknown",
+        "phase": "unknown"
+      },
+      "shop": {
+        "visibility": "visible",
+        "slots": [
+          {
+            "state": "present",
+            "shown_name": "雷克顿"
+          },
+          {
+            "state": "present",
+            "shown_name": "妮蔻"
+          },
+          {
+            "state": "present",
+            "shown_name": "卢锡安"
+          },
+          {
+            "state": "present",
+            "shown_name": "斯维因"
+          },
+          {
+            "state": "present",
+            "shown_name": "佐伊"
+          }
+        ]
+      }
+    }
+  ]
+}

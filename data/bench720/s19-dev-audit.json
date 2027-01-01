@@ -1,0 +1,125 @@
+[
+  {
+    "part": 1,
+    "pts_ms": 449000,
+    "file": "bv720-1-449.png",
+    "sha256": "3412d58566e1c47716308bdefde346d00bc13b8730f9fb365d673eb8231e2117",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "?oooeeeee"
+  },
+  {
+    "part": 1,
+    "pts_ms": 650000,
+    "file": "bv720-1-650.png",
+    "sha256": "313126b99d5671bd87a014987cd86a6b42e77400120bfce289c0b80483a916b4",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "oooooeeee"
+  },
+  {
+    "part": 1,
+    "pts_ms": 700000,
+    "file": "bv720-1-700.png",
+    "sha256": "46d3a56c2bd5977b0cba0f0f1aa811c838c93ddcbee27b56143ffd97aec3bd1f",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "oooooeeee"
+  },
+  {
+    "part": 1,
+    "pts_ms": 900000,
+    "file": "bv720-1-900.png",
+    "sha256": "5442f9b0f8a4659ca86d5287251de741ad33a33fef52c332571260e4075f2b15",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "ooooooeeo"
+  },
+  {
+    "part": 1,
+    "pts_ms": 527000,
+    "file": "bv720-1-527.png",
+    "sha256": "08f163ae8eb6c5e1a01083e6c042080ed0ded7b591048f301fb8c7467912b252",
+    "view": "opponent_scout",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "?????????"
+  },
+  {
+    "part": 1,
+    "pts_ms": 1380000,
+    "file": "bv720-1-1380.png",
+    "sha256": "a720e1a07b5aa3307a550a044b8b1a71d73913d13510f25d0c0e8a6347b0c8cc",
+    "view": "own",
+    "choice": "closed",
+    "settled": false,
+    "obscured_slots": [],
+    "truth": "?????????"
+  },
+  {
+    "part": 1,
+    "pts_ms": 1600000,
+    "file": "bv720-1-1600.png",
+    "sha256": "881d2d0557b03b07415c74e048279c9b5ed09238fef4f1d79be8a97647d55222",
+    "view": null,
+    "choice": "carousel",
+    "settled": false,
+    "obscured_slots": [],
+    "truth": "?????????"
+  },
+  {
+    "part": 5,
+    "pts_ms": 2900000,
+    "file": "bv720-5-2900.png",
+    "sha256": "b7e39e456d3570876d74c49020775b5cd3f6374b882e8166da0c3e15641329b2",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "ooooooeee"
+  },
+  {
+    "part": 5,
+    "pts_ms": 3040000,
+    "file": "bv720-5-3040.png",
+    "sha256": "f8ef231b4234c9d047df391d6d9a83e2f3b08a5235e0f17204ec5c60e5c437b2",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [
+      9
+    ],
+    "truth": "oeeeeeee?"
+  },
+  {
+    "part": 6,
+    "pts_ms": 310000,
+    "file": "bv720-6-310.png",
+    "sha256": "e1039914287ed22feea7e9f371439d3555e8025ca2cdf61dd2ffc16ab223165e",
+    "view": "own",
+    "choice": "closed",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "oeeeeeooo"
+  },
+  {
+    "part": 6,
+    "pts_ms": 440000,
+    "file": "bv720-6-440.png",
+    "sha256": "faf84306dfb37d57b2197db29c9b39137cc948531b48c6dd67a4da0e05038c71",
+    "view": "own",
+    "choice": "component_anvil",
+    "settled": true,
+    "obscured_slots": [],
+    "truth": "?????????"
+  }
+]

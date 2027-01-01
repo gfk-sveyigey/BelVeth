@@ -1,0 +1,480 @@
+{
+  "source": "BV1xK2kzwE2a",
+  "cid": 44924014315,
+  "match": "BV1xK2kzwE2a:P9:2-7-to-3-5",
+  "events": [
+    {
+      "part": 9,
+      "pts_ms": 30000,
+      "round": "2-7",
+      "file": "burst720-9-30-3.png",
+      "history": [
+        {
+          "file": "burst720-9-30-1.png",
+          "pts_ms": 29000
+        },
+        {
+          "file": "burst720-9-30-2.png",
+          "pts_ms": 29500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 87,
+        "level": 5,
+        "xp": [
+          6,
+          20
+        ],
+        "gold": 61,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 42000,
+      "round": "2-7",
+      "file": "burst720-9-42-3.png",
+      "history": [
+        {
+          "file": "burst720-9-42-1.png",
+          "pts_ms": 41000
+        },
+        {
+          "file": "burst720-9-42-2.png",
+          "pts_ms": 41500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 87,
+        "level": 5,
+        "xp": [
+          6,
+          20
+        ],
+        "gold": 59,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 62000,
+      "round": "2-7",
+      "file": "burst720-9-62-3.png",
+      "history": [
+        {
+          "file": "burst720-9-62-1.png",
+          "pts_ms": 61000
+        },
+        {
+          "file": "burst720-9-62-2.png",
+          "pts_ms": 61500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 87,
+        "level": 5,
+        "xp": [
+          6,
+          20
+        ],
+        "gold": 61,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 92000,
+      "round": "3-1",
+      "file": "burst720-9-92-3.png",
+      "history": [
+        {
+          "file": "burst720-9-92-1.png",
+          "pts_ms": 91000
+        },
+        {
+          "file": "burst720-9-92-2.png",
+          "pts_ms": 91500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 87,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 53,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 105000,
+      "round": "3-1",
+      "file": "burst720-9-105-3.png",
+      "history": [
+        {
+          "file": "burst720-9-105-1.png",
+          "pts_ms": 104000
+        },
+        {
+          "file": "burst720-9-105-2.png",
+          "pts_ms": 104500
+        }
+      ],
+      "labels": {
+        "hp": 87,
+        "level": 6,
+        "xp": [
+          0,
+          36
+        ],
+        "gold": 49,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 150000,
+      "round": "3-2",
+      "file": "burst720-9-150-3.png",
+      "history": [
+        {
+          "file": "burst720-9-150-1.png",
+          "pts_ms": 149000
+        },
+        {
+          "file": "burst720-9-150-2.png",
+          "pts_ms": 149500
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 87,
+        "choice": "augment",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 167000,
+      "round": "3-2",
+      "file": "burst720-9-167-3.png",
+      "history": [
+        {
+          "file": "burst720-9-167-1.png",
+          "pts_ms": 166000
+        },
+        {
+          "file": "burst720-9-167-2.png",
+          "pts_ms": 166500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 87,
+        "shop_visible": false
+      },
+      "notes": "可能处于强化隐藏视图，商店不可见"
+    },
+    {
+      "part": 9,
+      "pts_ms": 179000,
+      "round": "3-2",
+      "file": "burst720-9-179-3.png",
+      "history": [
+        {
+          "file": "burst720-9-179-1.png",
+          "pts_ms": 178000
+        },
+        {
+          "file": "burst720-9-179-2.png",
+          "pts_ms": 178500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 87,
+        "level": 6,
+        "xp": [
+          3,
+          36
+        ],
+        "gold": 61,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 197000,
+      "round": "3-2",
+      "file": "burst720-9-197-3.png",
+      "history": [
+        {
+          "file": "burst720-9-197-1.png",
+          "pts_ms": 196000
+        },
+        {
+          "file": "burst720-9-197-2.png",
+          "pts_ms": 196500
+        }
+      ],
+      "labels": {
+        "hp": 87,
+        "level": 6,
+        "xp": [
+          15,
+          36
+        ],
+        "gold": 50,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 209000,
+      "round": "3-2",
+      "file": "burst720-9-209-3.png",
+      "history": [
+        {
+          "file": "burst720-9-209-1.png",
+          "pts_ms": 208000
+        },
+        {
+          "file": "burst720-9-209-2.png",
+          "pts_ms": 208500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 87,
+        "level": 6,
+        "xp": [
+          15,
+          36
+        ],
+        "gold": 53,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 222000,
+      "round": "3-2",
+      "file": "burst720-9-222-3.png",
+      "history": [
+        {
+          "file": "burst720-9-222-1.png",
+          "pts_ms": 221000
+        },
+        {
+          "file": "burst720-9-222-2.png",
+          "pts_ms": 221500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 78,
+        "level": 6,
+        "xp": [
+          20,
+          36
+        ],
+        "gold": 53,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 241000,
+      "round": "3-3",
+      "file": "burst720-9-241-3.png",
+      "history": [
+        {
+          "file": "burst720-9-241-1.png",
+          "pts_ms": 240000
+        },
+        {
+          "file": "burst720-9-241-2.png",
+          "pts_ms": 240500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 78,
+        "level": 7,
+        "xp": [
+          2,
+          60
+        ],
+        "gold": 43,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 254000,
+      "round": "3-3",
+      "file": "burst720-9-254-3.png",
+      "history": [
+        {
+          "file": "burst720-9-254-1.png",
+          "pts_ms": 253000
+        },
+        {
+          "file": "burst720-9-254-2.png",
+          "pts_ms": 253500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 78,
+        "level": 7,
+        "xp": [
+          2,
+          60
+        ],
+        "gold": 40,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 272000,
+      "round": "3-3",
+      "file": "burst720-9-272-3.png",
+      "history": [
+        {
+          "file": "burst720-9-272-1.png",
+          "pts_ms": 271000
+        },
+        {
+          "file": "burst720-9-272-2.png",
+          "pts_ms": 271500
+        }
+      ],
+      "labels": {
+        "phase": "combat",
+        "hp": 78,
+        "level": 7,
+        "xp": [
+          2,
+          60
+        ],
+        "gold": 48,
+        "choice": "closed",
+        "shop_visible": true,
+        "xp_price": 4,
+        "xp_enabled": true
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 316000,
+      "round": "3-4",
+      "file": "burst720-9-316-3.png",
+      "history": [
+        {
+          "file": "burst720-9-316-1.png",
+          "pts_ms": 315000
+        },
+        {
+          "file": "burst720-9-316-2.png",
+          "pts_ms": 315500
+        }
+      ],
+      "labels": {
+        "phase": "choice",
+        "hp": 78,
+        "choice": "carousel",
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 329000,
+      "round": "3-4",
+      "file": "burst720-9-329-3.png",
+      "history": [
+        {
+          "file": "burst720-9-329-1.png",
+          "pts_ms": 328000
+        },
+        {
+          "file": "burst720-9-329-2.png",
+          "pts_ms": 328500
+        }
+      ],
+      "labels": {
+        "hp": 78,
+        "shop_visible": false
+      }
+    },
+    {
+      "part": 9,
+      "pts_ms": 347000,
+      "round": "3-5",
+      "file": "burst720-9-347-3.png",
+      "history": [
+        {
+          "file": "burst720-9-347-1.png",
+          "pts_ms": 346000
+        },
+        {
+          "file": "burst720-9-347-2.png",
+          "pts_ms": 346500
+        }
+      ],
+      "labels": {
+        "phase": "planning",
+        "hp": 78,
+        "level": 7,
+        "xp": [
+          4,
+          60
+        ],
+        "gold": 51,
+        "choice": "closed",
+        "shop_visible": false
+      },
+      "notes": "拖棋出售报价遮盖商店"
+    }
+  ]
+}

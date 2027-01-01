@@ -7,10 +7,10 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = json.loads((ROOT / 'data/match_variants/collab-heading.json').read_text())
+PROFILE = json.loads((ROOT / 'data/match_variants/collab-heading.json').read_text(encoding="utf-8"))
 HEADING = np.array([[bit == '1' for bit in row] for row in PROFILE['heading_mask']])
 ROSTER = frozenset(
-    unit['id'] for unit in json.loads((ROOT / 'data/roster/s19.json').read_text())['units']
+    unit['id'] for unit in json.loads((ROOT / 'data/roster/s19.json').read_text(encoding="utf-8"))['units']
 )
 
 
