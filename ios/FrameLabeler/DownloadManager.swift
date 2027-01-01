@@ -111,7 +111,7 @@ final class DownloadManager: ObservableObject {
     func syncOwners(_ library: WorkspaceLibrary) {
         for job in ledger.jobs.values {
             let owners = Set(library.workspaces.values.filter { workspace in
-                workspace.task.frames.contains { $0.source.key == job.clip.key }
+                workspace.sources.contains { $0.key == job.clip.key }
             }.map { $0.task.task_id })
             if owners.isEmpty { removeUnused(job) }
             else if owners != job.taskIDs { _ = change(job.id) { $0.taskIDs = owners } }

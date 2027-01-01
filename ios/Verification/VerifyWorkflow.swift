@@ -1,5 +1,61 @@
 import Foundation
 
+enum VerifyFrameSelection {
+    static func run() throws {
+        func require(_ condition: Bool, _ message: String) throws { if !condition { throw LabelError(message) } }
+        let plan = FrameSamplingPlan()
+        let times: [Int64] = [503, 537, 503, 603, 1536, 1510, 2501, 2600, 3505]
+        try require(try plan.selecting(times) == [503, 1510, 2600, 3505], "Interval sampling drifted or invented times absent from the source.")
+        let every = FrameSamplingPlan(mode: .everyFrame)
+        try require(try every.selecting(times) == Array(Set(times)).sorted(), "Per-frame sampling lost or repeated presentation times.")
+        try require((try? FrameSamplingPlan(interval_ms: 0).selecting(times)) == nil &&
+                    (try? plan.selecting([-1, 0])) == nil && (try? plan.selecting([])) == nil, "Invalid sampling input was accepted.")
+        try require((try? every.selecting(Array(Int64(0)...100_000))) == nil, "Oversized generated task was silently truncated.")
+        let clip = Clip(bvid: nil, cid: nil, part: 1, local_id: "sampling-source")
+        let sampling = FrameSamplingRequest(clip: clip, plan: plan)
+        var pending = Workspace(task: TaskFile(task_id: "auto", frames: []))
+        pending.retainedSources = [clip]; pending.pendingSampling = sampling
+        pending = try JSONDecoder().decode(Workspace.self, from: JSONEncoder().encode(pending)).validated()
+        try require(pending.pendingSampling == sampling && pending.sources == [clip] && (try? pending.task.validated()) == nil,
+                    "An empty pending local task lost its source, or leaked into the nonempty export contract.")
+        let generated = try pending.generatingFrames(request: sampling, times: times)
+        try require(generated.task.frames.map(\.time_ms) == [503, 1510, 2600, 3505] && generated.pendingSampling == nil &&
+                    Set(generated.task.frames.map(\.id)).count == 4, "Generation failed to create stable unique requests.")
+        try require((try? generated.generatingFrames(request: sampling, times: times)) == nil, "Late generation overwrote an existing task.")
+
+        let frames = (0..<3).map { FrameRequest(frame_id: "delete-\($0)", source: clip, time_ms: Int64($0 * 1000)) }
+        let evidence = Evidence(value: 1000, timescale: 1000, width: 1280, height: 720, pixel_sha256: String(repeating: "a", count: 64))
+        let mark = Mark(disposition: "labeled", cid: nil, evidence: evidence, labels: Labels(match: "kept"))
+        var original = Workspace(task: TaskFile(task_id: "deletion", frames: frames, results: [frames[1].id: mark]))
+        original.index = 1
+        original.previousMarks = [frames[1].id: mark]
+        original.drafts = [frames[1].id: FrameDraft(source: clip, time_ms: 1000, cid: nil, evidence: evidence, labels: Labels(match: "draft"), relabel: true)]
+        original.videos[clip.key] = LocalVideo(filename: "retained-video.mp4", displayName: "source.mp4")
+        let removed = try original.removingFrame(id: frames[1].id)
+        try require(removed.task.frames == [frames[0], frames[2]] && removed.index == 1 &&
+                    removed.task.results?[frames[1].id] == nil && removed.drafts?[frames[1].id] == nil &&
+                    removed.previousMarks?[frames[1].id] == nil && removed.videos[clip.key]?.filename == "retained-video.mp4",
+                    "Deletion changed neighboring frame identities, left an exported label, or removed the video.")
+        let restarted = try JSONDecoder().decode(Workspace.self, from: JSONEncoder().encode(removed)).validated()
+        let restored = try restarted.restoringRemovedFrame()
+        try require(restored.task == original.task && restored.drafts == original.drafts && restored.previousMarks == original.previousMarks && restored.index == 1,
+                    "Undo after restart did not restore exact frame IDs, saved labels, drafts and prior labels.")
+        try require(original.task.frames.count == 3 && original.task.results?[frames[1].id] == mark, "Deletion mutated its source before persistence.")
+        try require((try? removed.removingFrame(id: "stale-id")) == nil, "A stale deletion removed a different frame.")
+        var empty = original
+        for frame in frames { empty = try empty.removingFrame(id: frame.id) }
+        empty = try JSONDecoder().decode(Workspace.self, from: JSONEncoder().encode(empty)).validated()
+        try require(empty.task.frames.isEmpty && empty.index == 0 && empty.sources == [clip] && empty.hasUnexported &&
+                    empty.videos[clip.key]?.filename == "retained-video.mp4", "Deleting every frame lost the source or broke empty-task recovery.")
+        for _ in frames { empty = try empty.restoringRemovedFrame() }
+        try require(empty.task == original.task && empty.drafts == original.drafts, "Repeated undo lost original order or annotations.")
+        var library = WorkspaceLibrary(selected: pending.task.task_id, workspaces: [pending.task.task_id: pending])
+        _ = try library.setVideo(LocalVideo(filename: "pending.mp4", displayName: "pending"), taskID: pending.task.task_id, clipKey: clip.key)
+        try require(library.workspaces[pending.task.task_id]?.videos[clip.key] != nil, "A timestamp-free task could not bind its first video.")
+        print("Frame selection: actual sorted PTS sampling, bounds, empty pending task/video binding, deletion/export exclusion, repeated undo/restart, labels/drafts/source preservation and stale request guards verified.")
+    }
+}
+
 enum VerifyWorkflow {
     static func run() throws {
         func require(_ condition: Bool, _ message: String) throws { if !condition { throw LabelError(message) } }

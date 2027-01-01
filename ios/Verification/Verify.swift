@@ -8,6 +8,7 @@ struct Verify {
 
     static func main() async throws {
         try VerifyWorkflow.run()
+        try VerifyFrameSelection.run()
         try VerifySheets.run()
         try await VerifyVideoQuality.run()
         try await VerifyRedirects.run()

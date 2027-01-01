@@ -131,6 +131,13 @@ struct FrameEditorView: View {
             Section {
                 panelRow(.info, title: "帧信息与时间校准", summary: "\(request.time_ms) 毫秒")
             }
+            Section {
+                Button("删除本帧", systemImage: "trash", role: .destructive) {
+                    deleteFrame(expectedID: request.id)
+                }
+                .disabled(store.importing || store.completing || submitting)
+                .accessibilityIdentifier("delete-frame")
+            } footer: { Text("从待标帧和导出清单中移除；可撤销，不删除原视频。") }
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("frame-edit-form")
@@ -188,6 +195,11 @@ struct FrameEditorView: View {
         #endif
         return ""
     }
+    private func deleteFrame(expectedID: String) {
+        guard store.request?.id == expectedID else { return }
+        let wasLast = store.workspace.map { $0.index == $0.task.frames.count - 1 } ?? true
+        if store.removeFrame(id: expectedID), wasLast { dismiss() }
+    }
 
     @ToolbarContentBuilder private var editorToolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
@@ -200,6 +212,13 @@ struct FrameEditorView: View {
                 Button("清空本帧草稿", systemImage: "eraser") { store.beginRelabel(clear: true) }
                     .disabled(store.frame == nil)
                 Button("跳过此帧", systemImage: "forward.end") { store.skip() }
+                if let id = store.request?.id {
+                    Button("删除本帧", systemImage: "trash", role: .destructive) { deleteFrame(expectedID: id) }
+                        .disabled(store.importing || store.completing || submitting)
+                }
+                if store.workspace?.removedFrames?.isEmpty == false {
+                    Button("撤销删除上一帧", systemImage: "arrow.uturn.backward") { store.undoRemoveFrame() }
+                }
             } label: { Label("本帧操作", systemImage: "ellipsis.circle") }
         }
         ToolbarItem(placement: .bottomBar) {

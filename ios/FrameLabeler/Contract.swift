@@ -160,8 +160,8 @@ struct TaskFile: Codable, Equatable {
     var frames: [FrameRequest]
     var results: [String: Mark]?
 
-    func validated() throws -> Self {
-        guard (1...5).contains(schema_version), !task_id.isEmpty, !frames.isEmpty,
+    func validated(allowEmptyFrames: Bool = false) throws -> Self {
+        guard (1...5).contains(schema_version), !task_id.isEmpty, (allowEmptyFrames || !frames.isEmpty),
               Set(frames.map(\.id)).count == frames.count else {
             throw LabelError("需要版本 1 至 5、任务 ID 和至少一个帧 ID 不重复的时间戳。")
         }
@@ -261,11 +261,45 @@ struct Workspace: Codable {
     var lastExportedResults: [String: Mark]?
     var drafts: [String: FrameDraft]?
     var previousMarks: [String: Mark]?
+    var retainedSources: [Clip]?
+    var pendingSampling: FrameSamplingRequest?
+    var removedFrames: [RemovedFrame]?
+    var lastExportedFrames: [FrameRequest]?
     var hasUnexported: Bool {
         let current = task.results ?? [:]
-        return drafts?.isEmpty == false || (!current.isEmpty && current != (lastExportedResults ?? [:]))
+        return drafts?.isEmpty == false || (!current.isEmpty && current != (lastExportedResults ?? [:])) ||
+            (lastExportedFrames.map { $0 != task.frames } ?? (removedFrames?.isEmpty == false))
     }
     var videos = [String: LocalVideo]()
+    var sources: [Clip] {
+        var seen = Set<String>()
+        let candidates = task.frames.map(\.source) + (retainedSources ?? []) +
+            (pendingSampling.map { [$0.clip] } ?? []) + (removedFrames ?? []).map { $0.request.source }
+        return candidates.filter { seen.insert($0.key).inserted }
+    }
+    func validated() throws -> Self {
+        _ = try task.validated(allowEmptyFrames: !sources.isEmpty)
+        guard (task.frames.isEmpty && index == 0) || task.frames.indices.contains(index) else {
+            throw LabelError("工作记录中的帧位置无效。")
+        }
+        let sourceChecks = sources.enumerated().map { FrameRequest(frame_id: String($0.offset), source: $0.element, time_ms: 0) }
+        _ = try TaskFile(task_id: task.task_id, frames: sourceChecks).validated()
+        if let pendingSampling {
+            guard pendingSampling.plan.valid, task.frames.isEmpty, task.results?.isEmpty != false, drafts?.isEmpty != false else {
+                throw LabelError("待生成帧的任务内容无效。")
+            }
+        }
+        var removedIDs = Set(task.frames.map(\.id))
+        for removed in removedFrames ?? [] {
+            guard removed.index >= 0, removedIDs.insert(removed.request.id).inserted,
+                  removed.draft.map({ $0.source == removed.request.source && $0.time_ms == removed.request.time_ms }) ?? true else {
+                throw LabelError("已删除帧的恢复记录无效。")
+            }
+            let result = removed.mark.map { [removed.request.id: $0] }
+            _ = try TaskFile(schema_version: task.schema_version, task_id: task.task_id, frames: [removed.request], results: result).validated()
+        }
+        return self
+    }
 }
 
 struct WorkspaceLibrary: Codable {
@@ -274,7 +308,7 @@ struct WorkspaceLibrary: Codable {
 
     mutating func setVideo(_ replacement: LocalVideo?, taskID: String, clipKey: String) throws -> String? {
         guard var workspace = workspaces[taskID],
-              workspace.task.frames.contains(where: { $0.source.key == clipKey }) else {
+              workspace.sources.contains(where: { $0.key == clipKey }) else {
             throw LabelError("当前任务已没有这个分 P。")
         }
         let previous = workspace.videos[clipKey]

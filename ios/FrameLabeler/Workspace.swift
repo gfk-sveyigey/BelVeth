@@ -13,6 +13,8 @@ final class LabelStore: ObservableObject {
     @Published private(set) var loading = false
     @Published private(set) var importing = false
     @Published private(set) var completing = false
+    @Published private(set) var generating = false
+    @Published private(set) var generationIssue: String?
     @Published private(set) var online = false
     @Published var issue: String?
     @Published var frameIssue: String?
@@ -25,16 +27,21 @@ final class LabelStore: ObservableObject {
     private var renderTask: Task<Void, Never>?
     private var renderToken = UUID()
     private var relabelOnLoad: String?
+    private var acquisitionClipKey: String?
+    private var failedSamplingID: UUID?
 
     var workspace: Workspace? { library.selected.flatMap { library.workspaces[$0] } }
-    var request: FrameRequest? { workspace.map { $0.task.frames[$0.index] } }
+    var request: FrameRequest? { workspace.flatMap { $0.task.frames.indices.contains($0.index) ? $0.task.frames[$0.index] : nil } }
+    private var bindingClip: Clip? {
+        workspace?.sources.first(where: { $0.key == acquisitionClipKey }) ?? request?.source ?? workspace?.sources.first
+    }
     var mark: Mark? {
         guard let request else { return nil }
         return workspace?.task.results?[request.id]
     }
     var local: LocalVideo? { request.flatMap { workspace?.videos[$0.source.key] } }
     var canAttach: Bool {
-        request != nil && !importing
+        bindingClip != nil && !importing && !generating
     }
     var draft: FrameDraft? { request.flatMap { workspace?.drafts?[$0.id] } }
     var hasDraft: Bool { draft != nil }
@@ -52,8 +59,8 @@ final class LabelStore: ObservableObject {
             if FileManager.default.fileExists(atPath: stateURL.path) {
                 let saved = try JSONDecoder().decode(WorkspaceLibrary.self, from: Data(contentsOf: stateURL))
                 for (id, workspace) in saved.workspaces {
-                    _ = try workspace.task.validated()
-                    guard id == workspace.task.task_id, workspace.task.frames.indices.contains(workspace.index) else {
+                    _ = try workspace.validated()
+                    guard id == workspace.task.task_id else {
                         throw LabelError("工作记录中的任务或位置无效。")
                     }
                 }
@@ -121,6 +128,8 @@ final class LabelStore: ObservableObject {
             try save(Workspace(task: task))
         }
         online = false
+        acquisitionClipKey = nil
+        generationIssue = nil
         status = nil
         refresh()
     }
@@ -130,6 +139,8 @@ final class LabelStore: ObservableObject {
         do {
             try save(previous)
             online = false
+            acquisitionClipKey = nil
+            generationIssue = nil
             status = nil
             refresh()
         } catch {
@@ -163,6 +174,7 @@ final class LabelStore: ObservableObject {
     func recordExport(_ task: TaskFile) {
         guard var workspace = library.workspaces[task.task_id] else { return }
         workspace.lastExportedResults = task.results
+        workspace.lastExportedFrames = task.frames
         var changed = library
         changed.workspaces[task.task_id] = workspace
         do { try save(changed) }
@@ -184,9 +196,9 @@ final class LabelStore: ObservableObject {
             online = false
             refresh()
         }
-        let legacyCIDs = Set(removed.task.frames.compactMap { $0.source.cid ?? removed.task.results?[$0.id]?.cid })
+        let legacyCIDs = Set(removed.sources.compactMap(\.cid))
         let remainingFrames = changed.workspaces.values.flatMap { workspace in
-            workspace.task.frames.map { ($0.source.bvid, $0.source.cid ?? workspace.task.results?[$0.id]?.cid) }
+            workspace.sources.map { ($0.bvid, $0.cid) }
         }
         let legacyUnused = legacyCIDs.filter { cid in
             !remainingFrames.contains { $0.0 != nil && ($0.1 == nil || $0.1 == cid) }
@@ -204,7 +216,7 @@ final class LabelStore: ObservableObject {
         }
     }
 
-    func create(link: String, part: Int?, times: [Int64]) async throws {
+    func create(link: String, part: Int?, times: [Int64], sampling: FrameSamplingPlan? = nil) async throws {
         importing = true
         defer { importing = false }
         let clip: Clip
@@ -216,12 +228,24 @@ final class LabelStore: ObservableObject {
         let frames = times.enumerated().map { index, time in
             FrameRequest(frame_id: "frame-\(index + 1)", source: clip, time_ms: time)
         }
-        try activate(TaskFile(task_id: UUID().uuidString, frames: frames))
-        if clip.bvid != nil { enableOnline() }
+        if let sampling {
+            guard sampling.valid else { throw LabelError("请设置有效的取帧间隔。") }
+            var workspace = Workspace(task: TaskFile(task_id: UUID().uuidString, frames: []))
+            workspace.retainedSources = [clip]
+            workspace.pendingSampling = FrameSamplingRequest(clip: clip, plan: sampling)
+            try save(workspace.validated())
+            acquisitionClipKey = nil
+            generationIssue = nil
+            refresh()
+            if clip.bvid != nil { acquire(clip, in: workspace) }
+        } else {
+            try activate(TaskFile(task_id: UUID().uuidString, frames: frames))
+            if clip.bvid != nil { enableOnline() }
+        }
     }
 
     func attach(_ source: URL) {
-        guard !importing, canAttach, let workspace, let request else { return }
+        guard !importing, canAttach, let workspace, let clip = bindingClip else { return }
         importing = true
         let copy = ImportStorage.beginCopy(source, kind: .video, into: directory)
         Task {
@@ -237,7 +261,7 @@ final class LabelStore: ObservableObject {
                     throw LabelError("副本需要一条系统可读的主视频轨。")
                 }
                 let replacement = LocalVideo(filename: target.lastPathComponent, displayName: source.lastPathComponent)
-                try changeBinding(replacement, taskID: workspace.task.task_id, clipKey: request.source.key)
+                try changeBinding(replacement, taskID: workspace.task.task_id, clipKey: clip.key)
                 uncommitted = nil
             } catch {
                 if let uncommitted { try? FileManager.default.removeItem(at: uncommitted) }
@@ -247,9 +271,9 @@ final class LabelStore: ObservableObject {
     }
 
     func detach() {
-        guard !importing, local != nil, let workspace, let request else { return }
+        guard !importing, !generating, let workspace, let clip = bindingClip, workspace.videos[clip.key] != nil else { return }
         do {
-            try changeBinding(nil, taskID: workspace.task.task_id, clipKey: request.source.key)
+            try changeBinding(nil, taskID: workspace.task.task_id, clipKey: clip.key)
         } catch {
             issue = "无法解绑本地视频。\(error.localizedDescription)"
         }
@@ -262,6 +286,8 @@ final class LabelStore: ObservableObject {
         // Cancel any older decode and clear its preview before releasing the previous copy.
         online = false
         refresh()
+        failedSamplingID = nil
+        generateFramesIfReady()
         if let unused {
             let file = URL(fileURLWithPath: unused)
             if unused == file.lastPathComponent,
@@ -281,6 +307,70 @@ final class LabelStore: ObservableObject {
         } catch {
             issue = "无法保存当前位置。\(error.localizedDescription)"
         }
+    }
+
+    func selectSource(_ clip: Clip) {
+        acquisitionClipKey = clip.key
+        if let index = workspace?.task.frames.firstIndex(where: { $0.source.key == clip.key }) { navigate(to: index) }
+    }
+
+    func configureSampling(_ plan: FrameSamplingPlan) throws {
+        guard !generating, var workspace, workspace.task.frames.isEmpty, let clip = bindingClip, plan.valid else {
+            throw LabelError("当前任务不能重新生成帧。")
+        }
+        workspace.pendingSampling = FrameSamplingRequest(clip: clip, plan: plan)
+        try save(workspace.validated())
+        failedSamplingID = nil
+        generationIssue = nil
+        generateFramesIfReady()
+    }
+
+    func generateFramesIfReady(retry: Bool = false) {
+        guard !generating, let workspace, let pending = workspace.pendingSampling,
+              retry || failedSamplingID != pending.id, let url = videoURL(pending.clip, in: workspace) else { return }
+        generating = true
+        generationIssue = nil
+        let taskID = workspace.task.task_id
+        Task {
+            defer {
+                generating = false
+                if library.selected != taskID { generateFramesIfReady() }
+            }
+            do {
+                let times = try await FrameSampler.timestamps(url, plan: pending.plan)
+                guard let current = library.workspaces[taskID], current.pendingSampling == pending,
+                      videoURL(pending.clip, in: current) == url else { return }
+                let changedWorkspace = try current.generatingFrames(request: pending, times: times)
+                var changedLibrary = library
+                changedLibrary.workspaces[taskID] = changedWorkspace
+                try save(changedLibrary)
+                failedSamplingID = nil
+                if library.selected == taskID { refresh(); status = "已自动生成 \(times.count) 帧" }
+            } catch {
+                failedSamplingID = pending.id
+                if library.selected == taskID { generationIssue = "未改动已有标注。" + error.localizedDescription }
+            }
+        }
+    }
+
+    @discardableResult func removeFrame(id: String) -> Bool {
+        guard !importing, !completing, !generating, let workspace else { return false }
+        do {
+            try save(workspace.removingFrame(id: id))
+            relabelOnLoad = nil
+            refresh()
+            status = "已删除本帧，可撤销"
+            return true
+        } catch { issue = "删除未保存，原帧和标注仍保留。" + error.localizedDescription; return false }
+    }
+
+    func undoRemoveFrame() {
+        guard !importing, !completing, !generating, let workspace else { return }
+        do {
+            try save(workspace.restoringRemovedFrame())
+            refresh()
+            status = "已恢复删除的帧及标注"
+        } catch { issue = error.localizedDescription }
     }
 
     func openFrame(_ index: Int, relabel: Bool = false) {

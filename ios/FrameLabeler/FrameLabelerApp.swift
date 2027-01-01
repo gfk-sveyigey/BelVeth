@@ -44,6 +44,7 @@ struct LabelerView: View {
     @State private var path = [LabelRoute]()
     @State private var fileType: ImportKind?
     @State private var creating = false
+    @State private var samplingSettings = false
     @State private var exporting = false
     @State private var exportTask: TaskFile?
     @State private var confirmingDetach = false
@@ -71,7 +72,7 @@ struct LabelerView: View {
                             Button("新建任务", systemImage: "plus") { creating = true }
                             Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }
                             Button("任务列表", systemImage: "list.bullet") { path.append(.tasks) }
-                            if let task = store.workspace?.task {
+                            if let task = store.workspace?.task, !task.frames.isEmpty {
                                 Button("导出已保存标注", systemImage: "square.and.arrow.up") {
                                     exportTask = task; exporting = true
                                 }
@@ -81,6 +82,7 @@ struct LabelerView: View {
                     }
                 }
                 .sheet(isPresented: $creating) { NewTaskView(store: store) }
+                .sheet(isPresented: $samplingSettings) { FrameSamplingSettingsView(store: store) }
                 .sheet(item: $fileType) { kind in
                     DocumentPicker(types: kind.types) { url in
                         if let url {
@@ -110,12 +112,14 @@ struct LabelerView: View {
         .onChange(of: scenePhase) { _, phase in if phase == .active { downloads.recover() } }
         .onReceive(downloads.$ledger) { _ in
             Task { @MainActor in
+                store.generateFramesIfReady()
                 if store.frame == nil, !store.loading, let request = store.request, let workspace = store.workspace,
                    store.videoURL(request.source, in: workspace) != nil { store.refresh() }
             }
         }
         .onReceive(store.$library) { library in
             if store.libraryRecovered { downloads.syncOwners(library) }
+            Task { @MainActor in store.generateFramesIfReady() }
         }
         .task {
             #if DEBUG
@@ -142,8 +146,8 @@ struct LabelerView: View {
             #endif
             if let workspace = store.workspace {
                 Section {
-                    LabeledContent("当前任务", value: workspace.task.frames.first?.source.title ?? "标注任务")
-                    ProgressView(value: Double(workspace.task.results?.count ?? 0), total: Double(workspace.task.frames.count)) {
+                    LabeledContent("当前任务", value: workspace.sources.first?.title ?? "标注任务")
+                    ProgressView(value: Double(workspace.task.results?.count ?? 0), total: Double(max(1, workspace.task.frames.count))) {
                         Text("已处理 \(workspace.task.results?.count ?? 0) / \(workspace.task.frames.count) 帧")
                     }
                     if workspace.drafts?.isEmpty == false {
@@ -156,6 +160,18 @@ struct LabelerView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("open-frame-list")
+                    if workspace.task.frames.isEmpty {
+                        if let pending = workspace.pendingSampling { Text("视频就绪后自动生成 · " + pending.plan.title).font(.subheadline) }
+                        if store.generating { ProgressView("正在读取视频帧时间…") }
+                        if let issue = store.generationIssue {
+                            Text(issue).font(.footnote).foregroundStyle(.secondary)
+                            Button("重试自动取帧") { store.generateFramesIfReady(retry: true) }.disabled(store.generating)
+                        }
+                        Button("设置自动取帧…") { samplingSettings = true }.disabled(store.generating)
+                    }
+                    if workspace.removedFrames?.isEmpty == false {
+                        Button("撤销删除上一帧", systemImage: "arrow.uturn.backward") { store.undoRemoveFrame() }.disabled(store.generating)
+                    }
                 }
                 ForEach(sources(workspace), id: \.key) { clip in
                     Section(clip.title) {
@@ -168,7 +184,7 @@ struct LabelerView: View {
                 }
             } else {
                 Section {
-                    ContentUnavailableView("准备标注视频", systemImage: "film.stack", description: Text("导入时间戳任务，或为授权视频新建任务。"))
+                    ContentUnavailableView("准备标注视频", systemImage: "film.stack", description: Text("新建任务自动取帧，或导入已有任务。"))
                     Button("新建任务", systemImage: "plus") { creating = true }.frame(minHeight: 44)
                     Button("导入任务 JSON", systemImage: "doc.badge.plus") { fileType = .task }.frame(minHeight: 44)
                 }
@@ -191,11 +207,10 @@ struct LabelerView: View {
         return "版本 \(info["CFBundleShortVersionString"] as? String ?? "1.1") (\(info["CFBundleVersion"] as? String ?? ""))\(commit.isEmpty ? "" : " · " + commit)"
     }
     private func sources(_ workspace: Workspace) -> [Clip] {
-        var seen = Set<String>()
-        return workspace.task.frames.map(\.source).filter { seen.insert($0.key).inserted }
+        workspace.sources
     }
     private func select(_ clip: Clip, in workspace: Workspace) {
-        if let index = workspace.task.frames.firstIndex(where: { $0.source.key == clip.key }) { store.navigate(to: index) }
+        store.selectSource(clip)
     }
 }
 
@@ -282,12 +297,29 @@ struct FrameListView: View {
                                 .buttonStyle(.bordered).frame(minHeight: 44)
                                 .accessibilityLabel("第 \(index + 1) 帧\(mark == nil ? "标注" : "一键重标")")
                         }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button("删除", role: .destructive) { store.removeFrame(id: request.id) }
+                        }
                     }
-                } footer: { Text("草稿自动保存在本机。点完成保存并进入下一帧，最后一帧返回此列表；重标保留旧记录与帧身份。") }
+                } footer: { Text("草稿自动保存在本机。点完成保存并进入下一帧，最后一帧返回列表；左滑可删除无用帧，删除可撤销，原视频保留。") }
+            }
+        }
+        .overlay {
+            if store.workspace?.task.frames.isEmpty == true {
+                ContentUnavailableView("没有待标帧", systemImage: "rectangle.stack",
+                    description: Text(store.workspace?.pendingSampling == nil ? "可撤销删除，或返回获取视频页自动生成。" : "视频就绪后会自动生成待标帧。"))
             }
         }
         .navigationTitle("帧列表")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if store.workspace?.removedFrames?.isEmpty == false {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("撤销删除上一帧", systemImage: "arrow.uturn.backward") { store.undoRemoveFrame() }
+                        .disabled(store.generating)
+                }
+            }
+        }
     }
 }
 
@@ -303,6 +335,6 @@ struct TaskDocument: FileDocument {
     }
 
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: try task.json())
+        FileWrapper(regularFileWithContents: try task.validated().json())
     }
 }

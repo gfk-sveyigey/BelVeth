@@ -8,6 +8,8 @@ struct NewTaskView: View {
     @State private var link = ""
     @State private var part = ""
     @State private var timestamps = ""
+    @State private var automatic = true
+    @State private var sampling = FrameSamplingPlan()
     @State private var authorized = false
     @State private var issue: String?
 
@@ -25,12 +27,22 @@ struct NewTaskView: View {
                         Toggle("我有权使用此视频进行标注", isOn: $authorized)
                     }
                 }
-                Section("分 P 内时间戳（毫秒）") {
-                    TextEditor(text: $timestamps)
-                        .frame(minHeight: 96)
-                        .accessibilityLabel("时间戳（毫秒）")
-                    Text("例如 500、1000、1500。支持换行或逗号分隔。")
-                        .font(.footnote).foregroundStyle(.secondary)
+                Section("取帧") {
+                    Picker("时间来源", selection: $automatic) {
+                        Text("自动生成").tag(true)
+                        Text("手动时间戳").tag(false)
+                    }
+                    if automatic {
+                        FrameSamplingOptions(plan: $sampling)
+                        Text("获取视频后自动读取真实帧时间，无需填写毫秒。")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    } else {
+                        TextEditor(text: $timestamps)
+                            .frame(minHeight: 96)
+                            .accessibilityLabel("时间戳（毫秒）")
+                        Text("例如 500、1000、1500。支持换行或逗号分隔。")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 if let issue { Section { Text(issue).foregroundStyle(.red) } }
                 if store.importing { Section { ProgressView("正在读取片源信息…") } }
@@ -44,7 +56,7 @@ struct NewTaskView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("创建", systemImage: "plus") { submit() }
-                        .disabled(store.importing || timestamps.isEmpty ||
+                        .disabled(store.importing || (automatic ? !sampling.valid : timestamps.isEmpty) ||
                                   (!link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !authorized))
                 }
             }
@@ -55,8 +67,8 @@ struct NewTaskView: View {
         let tokens = timestamps.split { $0.isWhitespace || ["、", "，", ","].contains($0) }
         let numbers = tokens.compactMap { Int64($0) }
         let override = Int(part)
-        guard !numbers.isEmpty, numbers.count == tokens.count,
-              numbers.allSatisfy({ (0...604_800_000).contains($0) }),
+        guard (automatic && sampling.valid) || (!numbers.isEmpty && numbers.count == tokens.count &&
+              numbers.allSatisfy({ (0...604_800_000).contains($0) })),
               part.isEmpty || override.map({ (1...10000).contains($0) }) == true else {
             issue = "请输入非负整数毫秒和有效分 P。"
             return
@@ -64,10 +76,61 @@ struct NewTaskView: View {
         issue = nil
         Task {
             do {
-                try await store.create(link: link, part: override, times: numbers)
+                try await store.create(link: link, part: override, times: numbers, sampling: automatic ? sampling : nil)
                 dismiss()
             } catch {
                 issue = "无法创建任务。\(error.localizedDescription)"
+            }
+        }
+    }
+}
+
+struct FrameSamplingOptions: View {
+    @Binding var plan: FrameSamplingPlan
+    var body: some View {
+        Picker("方式", selection: $plan.mode) {
+            Text("按间隔抽帧").tag(FrameSamplingPlan.Mode.interval)
+            Text("原视频逐帧").tag(FrameSamplingPlan.Mode.everyFrame)
+        }
+        if plan.mode == .interval {
+            LabeledContent("间隔（秒）") {
+                TextField("例如 1", value: Binding(get: { Double(plan.interval_ms) / 1000 }, set: { seconds in
+                    plan.interval_ms = seconds.isFinite && (0...604800).contains(seconds) ? Int64((seconds * 1000).rounded()) : 0
+                }), format: .number)
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+                .accessibilityLabel("取帧间隔，秒")
+            }
+        }
+        Text("最多生成 10 万帧；长视频建议按间隔抽帧，图像仅在标注时解码。")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+}
+
+struct FrameSamplingSettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var store: LabelStore
+    @State private var plan: FrameSamplingPlan
+    @State private var issue: String?
+    init(store: LabelStore) {
+        self.store = store
+        _plan = State(initialValue: store.workspace?.pendingSampling?.plan ?? FrameSamplingPlan())
+    }
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("自动取帧") { FrameSamplingOptions(plan: $plan) }
+                if let issue { Text(issue).foregroundStyle(.red) }
+            }
+            .navigationTitle("生成待标帧")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("生成") {
+                        do { try store.configureSampling(plan); dismiss() }
+                        catch { issue = error.localizedDescription }
+                    }.disabled(!plan.valid || store.generating)
+                }
             }
         }
     }
@@ -202,7 +265,7 @@ struct TaskListView: View {
                             if store.library.selected == id { dismiss() }
                         } label: {
                             VStack(alignment: .leading) {
-                                Label(workspace.task.frames.first?.source.title ?? id, systemImage: "doc.text").font(.headline)
+                                Label(workspace.sources.first?.title ?? id, systemImage: "doc.text").font(.headline)
                                 Text(id).font(.footnote).foregroundStyle(.secondary)
                                 if store.library.selected == id {
                                     Label("当前任务", systemImage: "checkmark")

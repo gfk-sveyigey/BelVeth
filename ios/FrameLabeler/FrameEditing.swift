@@ -11,6 +11,103 @@ struct FrameDraft: Codable, Equatable {
     var clearedLabels: Labels?
 }
 
+struct FrameSamplingPlan: Codable, Equatable, Sendable {
+    enum Mode: String, Codable, CaseIterable, Sendable { case interval, everyFrame }
+    var mode = Mode.interval
+    var interval_ms: Int64 = 1000
+    var valid: Bool { mode == .everyFrame || (1...604_800_000).contains(interval_ms) }
+    var title: String { mode == .everyFrame ? "按原视频逐帧" : "每 \(Double(interval_ms) / 1000) 秒一帧" }
+
+    func selecting(_ presentationTimes: [Int64]) throws -> [Int64] {
+        guard valid else { throw LabelError("请设置有效的取帧间隔。") }
+        let sorted = Set(presentationTimes).sorted()
+        guard !sorted.isEmpty, sorted.allSatisfy({ (0...604_800_000).contains($0) }) else {
+            throw LabelError("没有可用的视频帧时间。")
+        }
+        var selected = [Int64]()
+        var nextTarget = sorted[0]
+        for time in sorted {
+            if mode == .everyFrame || time >= nextTarget {
+                selected.append(time)
+                if mode == .interval { nextTarget = sorted[0] + ((time - sorted[0]) / interval_ms + 1) * interval_ms }
+            }
+            guard selected.count <= 100_000 else { throw LabelError("待标帧超过 10 万，请增大取帧间隔。") }
+        }
+        return selected
+    }
+}
+
+struct FrameSamplingRequest: Codable, Equatable {
+    var id = UUID()
+    var clip: Clip
+    var plan: FrameSamplingPlan
+}
+
+struct RemovedFrame: Codable {
+    var request: FrameRequest
+    var index: Int
+    var mark: Mark?
+    var draft: FrameDraft?
+    var previousMark: Mark?
+}
+
+extension Workspace {
+    func removingFrame(id: String) throws -> Workspace {
+        guard let removedIndex = task.frames.firstIndex(where: { $0.id == id }) else {
+            throw LabelError("当前帧已变化，未删除其他帧。")
+        }
+        var changed = self
+        changed.retainedSources = sources
+        let removed = RemovedFrame(request: task.frames[removedIndex], index: removedIndex,
+            mark: task.results?[id], draft: drafts?[id], previousMark: previousMarks?[id])
+        changed.removedFrames = (removedFrames ?? []) + [removed]
+        changed.task.frames.remove(at: removedIndex)
+        changed.task.results?[id] = nil
+        changed.drafts?[id] = nil
+        changed.previousMarks?[id] = nil
+        if removedIndex < index { changed.index -= 1 }
+        changed.index = min(max(0, changed.index), max(0, changed.task.frames.count - 1))
+        return try changed.validated()
+    }
+
+    func restoringRemovedFrame() throws -> Workspace {
+        guard let removed = removedFrames?.last, !task.frames.contains(where: { $0.id == removed.request.id }) else {
+            throw LabelError("没有可恢复的已删除帧。")
+        }
+        var changed = self
+        changed.removedFrames?.removeLast()
+        changed.pendingSampling = nil
+        let restoredIndex = min(removed.index, task.frames.count)
+        changed.task.frames.insert(removed.request, at: restoredIndex)
+        if let mark = removed.mark {
+            if changed.task.results == nil { changed.task.results = [:] }
+            changed.task.results?[removed.request.id] = mark
+        }
+        if let draft = removed.draft {
+            if changed.drafts == nil { changed.drafts = [:] }
+            changed.drafts?[removed.request.id] = draft
+        }
+        if let mark = removed.previousMark {
+            if changed.previousMarks == nil { changed.previousMarks = [:] }
+            changed.previousMarks?[removed.request.id] = mark
+        }
+        changed.index = restoredIndex
+        return try changed.validated()
+    }
+
+    func generatingFrames(request: FrameSamplingRequest, times: [Int64]) throws -> Workspace {
+        guard pendingSampling == request, task.frames.isEmpty, task.results?.isEmpty != false, drafts?.isEmpty != false else {
+            throw LabelError("任务已变化，未用自动取帧覆盖标注。")
+        }
+        let selected = try request.plan.selecting(times)
+        var changed = self
+        changed.task.frames = selected.map { FrameRequest(frame_id: UUID().uuidString, source: request.clip, time_ms: $0) }
+        changed.pendingSampling = nil
+        changed.index = 0
+        return try changed.validated()
+    }
+}
+
 extension Evidence {
     func sameIdentity(as other: Evidence) -> Bool {
         abs(pts_ms - other.pts_ms) < 0.000001 && matchesPixelsAndSize(other)

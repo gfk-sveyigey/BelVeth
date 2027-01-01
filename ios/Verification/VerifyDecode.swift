@@ -4,6 +4,23 @@ import AVFoundation
 @main struct VerifyDecode {
     static func main() async throws {
         let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+        for name in ["cfr24", "cfr25", "cfr2997", "vfr", "offset"] {
+            let source = root.appendingPathComponent(name + ".mp4")
+            let all = try await FrameSampler.timestamps(source, plan: FrameSamplingPlan(mode: .everyFrame))
+            let interval = try await FrameSampler.timestamps(source, plan: FrameSamplingPlan(interval_ms: 200))
+            guard !all.isEmpty, all == Array(Set(all)).sorted(),
+                  interval == (try FrameSamplingPlan(interval_ms: 200).selecting(all)) else {
+                throw LabelError("Automatic timestamps did not reflect the source sample timing in \(name).")
+            }
+            for time in Set([all[0], all[all.count / 2], all[all.count - 1]]) {
+                let decoded = try await FrameDecoder.decode(source, at: time, cid: nil, videoOnly: false)
+                guard decoded.evidence.validTiming(request: time, schema: 5),
+                      abs(decoded.evidence.pts_ms - Double(time)) <= 1.01 else {
+                    throw LabelError("A generated integer timestamp did not decode its actual frame in \(name).")
+                }
+            }
+            print("Automatic frame sampling \(name): \(all.count) actual sample PTS; every-frame/interval and first/middle/last decode verified.")
+        }
         for name in ["cfr24", "cfr25", "cfr2997"] {
             let url = root.appendingPathComponent(name + ".mp4")
             let frame = try await FrameDecoder.decode(url, at: 36, cid: nil, videoOnly: false)

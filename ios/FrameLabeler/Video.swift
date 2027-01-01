@@ -259,6 +259,55 @@ struct DecodedFrame {
     var cid: Int64?
 }
 
+enum FrameSampler {
+    static func timestamps(_ url: URL, plan: FrameSamplingPlan) async throws -> [Int64] {
+        try await Task.detached(priority: .userInitiated) {
+            let asset = AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
+            let tracks = try await asset.loadTracks(withMediaType: .video)
+            guard tracks.count == 1, let track = tracks.first else { throw LabelError("需要一条可辨认的主视频轨。") }
+            let range = try await track.load(.timeRange)
+            guard range.start.isNumeric, range.end.isNumeric, range.duration.seconds > 0 else {
+                throw LabelError("无法读取视频的真实时间轴。")
+            }
+            let reader = try AVAssetReader(asset: asset)
+            // Read compressed sample timings only; no image decoding or frame cache.
+            let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
+            output.alwaysCopiesSampleData = false
+            guard reader.canAdd(output) else { throw LabelError("此视频无法自动读取帧时间，请改用手动时间戳。") }
+            reader.add(output)
+            reader.timeRange = range
+            guard reader.startReading() else { throw reader.error ?? LabelError("无法开始读取视频时间轴。") }
+            defer { if reader.status == .reading { reader.cancelReading() } }
+            var times = [Int64]()
+            while reader.status == .reading {
+                try Task.checkCancellation()
+                let hasSample = try autoreleasepool { () throws -> Bool in
+                    guard let buffer = output.copyNextSampleBuffer() else { return false }
+                    for index in 0..<CMSampleBufferGetNumSamples(buffer) {
+                        var info = CMSampleTimingInfo(duration: .invalid, presentationTimeStamp: .invalid, decodeTimeStamp: .invalid)
+                        guard CMSampleBufferGetSampleTimingInfo(buffer, at: index, timingInfoOut: &info) == 0 else {
+                            throw LabelError("视频包含无法读取的帧时间。")
+                        }
+                        let pts = info.presentationTimeStamp
+                        guard pts.isNumeric, pts.epoch == 0, CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0 else { continue }
+                        let milliseconds = ceil(pts.seconds * 1000)
+                        guard milliseconds.isFinite, (0...604_800_000).contains(milliseconds),
+                              milliseconds < range.end.seconds * 1000 else { continue }
+                        times.append(Int64(milliseconds))
+                        guard times.count <= (plan.mode == .everyFrame ? 100_001 : 10_000_000) else {
+                            throw LabelError("视频帧数过多，请按间隔取帧或先剪短视频。")
+                        }
+                    }
+                    return true
+                }
+                if !hasSample { break }
+            }
+            guard reader.status == .completed else { throw reader.error ?? LabelError("视频时间轴未读取完整，请重试。") }
+            return try plan.selecting(times)
+        }.value
+    }
+}
+
 enum FrameDecoder {
     static func decode(_ url: URL, at ms: Int64, cid: Int64?, videoOnly: Bool,
                        previewAt: Int64? = nil, restore: Evidence? = nil) async throws -> DecodedFrame {
