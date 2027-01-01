@@ -44,19 +44,43 @@ jobs:
             INFOPLIST_KEY_BelVethBuildCommit="$GITHUB_SHA" archive
       - name: Verify and package unsigned IPA
         run: bash ios/Verification/package-unsigned.sh
-      - name: Run isolated Simulator UI checks and collect actual screenshots
-        timeout-minutes: 20
+      - name: Prepare Simulator for UI checks
+        id: simulator
+        timeout-minutes: 12
         run: |
-          set -o pipefail
+          set -euo pipefail
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=[d for group in json.load(sys.stdin)["devices"].values() for d in group if d["isAvailable"] and "iPhone" in d["name"]]; print(next((d["udid"] for d in ds if "Pro" in d["name"]), ds[0]["udid"]))')
           xcrun simctl boot "$device" || true
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool NO
           open -a Simulator --args -CurrentDeviceUDID "$device" || true
           python3 -c 'import subprocess,sys; subprocess.run(["xcrun","simctl","bootstatus",sys.argv[1],"-b"],check=True,timeout=600)' "$device"
+          xcrun simctl ui "$device" appearance light
           cp ios/Verification/Fixtures/ui-silent.mp4 "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/FrameLabeler.app/ui-fixture.mp4"
+          echo "device=$device" >> "$GITHUB_OUTPUT"
+      - name: Verify system Live Activity in its own UI test session
+        timeout-minutes: 5
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.device }}
+        run: |
+          set -o pipefail
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
-            -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/simulator" \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -derivedDataPath "$RUNNER_TEMP/simulator" \
+            -resultBundlePath "$RUNNER_TEMP/FrameLabeler-Activity.xcresult" \
+            -only-testing:FrameLabelerUITests/FrameLabelerUITests/testLiveActivityDisplaySample \
+            -destination-timeout 120 \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" test-without-building
+      - name: Run isolated Simulator UI checks and collect actual screenshots
+        if: ${{ !cancelled() && steps.simulator.outcome == 'success' }}
+        timeout-minutes: 20
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.device }}
+        run: |
+          set -o pipefail
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -derivedDataPath "$RUNNER_TEMP/simulator" \
             -resultBundlePath "$RUNNER_TEMP/FrameLabeler-UI.xcresult" \
+            -skip-testing:FrameLabelerUITests/FrameLabelerUITests/testLiveActivityDisplaySample \
             -destination-timeout 120 \
             -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" test-without-building
@@ -70,7 +94,15 @@ jobs:
             xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" \
               --format json > "$RUNNER_TEMP/ios-evidence/test-summary.json" || true
           fi
+          if test -d "$RUNNER_TEMP/FrameLabeler-Activity.xcresult"; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/FrameLabeler-Activity.xcresult" --output-path "$RUNNER_TEMP/ios-evidence/activity/screenshots" || true
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/FrameLabeler-Activity.xcresult" \
+              --format json > "$RUNNER_TEMP/ios-evidence/activity-test-summary.json" || true
+          fi
           printf '%s\n' "Commit: $GITHUB_SHA" "Build: 1.1 ($BUILD_NUMBER)" > "$RUNNER_TEMP/ios-evidence/build.txt"
+      - name: Verify both UI sessions executed the complete suite
+        if: ${{ !cancelled() && steps.simulator.outcome == 'success' }}
+        run: python3 ios/Verification/verify-ui-results.py "$RUNNER_TEMP/ios-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

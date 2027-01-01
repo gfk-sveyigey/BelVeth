@@ -8,8 +8,12 @@ final class FrameLabelerUITests: XCTestCase {
         // Teardown blocks run in reverse order, so the fixture app stops before
         // restoring system appearance. A following test never owns its cleanup.
         addTeardownBlock {
-            XCUIDevice.shared.orientation = .portrait
-            XCUIDevice.shared.appearance = appearance
+            if XCUIDevice.shared.orientation != .portrait {
+                XCUIDevice.shared.orientation = .portrait
+            }
+            if XCUIDevice.shared.appearance != appearance {
+                XCUIDevice.shared.appearance = appearance
+            }
         }
     }
     private func stop(_ app: XCUIApplication) {
@@ -73,7 +77,7 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertEqual(preview.value as? String, "sample-2")
         capture("05-relabel-same-frame")
     }
-    func testKeyboardLandscapeAndDarkAppearance() throws {
+    func testKeyboardAndLandscape() throws {
         let app = launch()
         openFrame(app)
         let match = revealMatchField(app)
@@ -98,12 +102,15 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
         capture("07-landscape")
         XCUIDevice.shared.orientation = .portrait
-        stop(app)
+        app.buttons["cancel-annotation-sheet"].tap()
+    }
+
+    func testVisualDarkAppearance() throws {
+        // Keep the appearance launch independent of the keyboard/rotation flow,
+        // which reached the per-test deadline on the shared Simulator runner.
         XCUIDevice.shared.appearance = .dark
         XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
-        app.launchArguments = ["--ui-fixture", "--ui-dark-appearance"]
-        app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        let app = launch(extraArguments: ["--ui-dark-appearance"])
         openFrame(app)
         XCTAssertEqual(app.buttons["complete-frame"].value as? String, "dark")
         capture("08-dark")
