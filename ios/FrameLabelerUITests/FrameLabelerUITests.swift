@@ -99,8 +99,12 @@ final class FrameLabelerUITests: XCTestCase {
         capture("07-landscape")
         XCUIDevice.shared.orientation = .portrait
         app.terminate()
+        let previousAppearance = XCUIDevice.shared.appearance
+        defer { XCUIDevice.shared.appearance = previousAppearance }
+        XCUIDevice.shared.appearance = .dark
+        XCTAssertEqual(XCUIDevice.shared.appearance, .dark)
         let dark = XCUIApplication()
-        dark.launchArguments = ["--ui-fixture", "-AppleInterfaceStyle", "Dark"]
+        dark.launchArguments = ["--ui-fixture"]
         dark.launch()
         openFrame(dark)
         capture("08-dark")
