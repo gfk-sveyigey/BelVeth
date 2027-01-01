@@ -60,6 +60,124 @@ extension Workspace {
     }
 }
 
+// A sheet works on a local copy. "未标" means no observation, including when
+// clearing an older record; it never creates a false zero or an unknown truth.
+struct ObservationInput: Equatable, Identifiable {
+    let id: UUID
+    let original: SparseObservation?
+    var draft: SparseObservation
+    var state: String
+    var reading: String
+    var quantity: String
+
+    init(field: ObservationField, original: SparseObservation? = nil) {
+        let record = original ?? SparseObservation(field: field.id)
+        id = record.id
+        self.original = original
+        draft = record
+        state = original?.state ?? "unmarked"
+        reading = record.number.map(String.init) ?? record.name ?? ""
+        quantity = record.count.map(String.init) ?? ""
+    }
+
+    var field: ObservationField { ObservationField.byID[draft.field]! }
+    var isConfirmed: Bool { state == "known" }
+    var preservesLegacyState: Bool { !["unmarked", "hidden", "known"].contains(state) }
+    var valid: Bool {
+        if state == "unmarked" { return true }
+        if let original, prepared == original { return original.valid }
+        if state == "known", field.allowsQuantity, !quantity.isEmpty, Int(quantity).map({ $0 >= 0 }) != true { return false }
+        return prepared?.valid == true
+    }
+    var prepared: SparseObservation? {
+        if state == "unmarked" { return nil }
+        if let original, draft == original, state == original.state,
+           reading == (original.number.map(String.init) ?? original.name ?? ""),
+           quantity == (original.count.map(String.init) ?? "") { return original }
+        var result = draft
+        result.state = state
+        result.position = Self.clean(draft.position)
+        result.holder_position = Self.clean(draft.holder_position)
+        result.note = Self.clean(draft.note)
+        result.name = state == "known" && !field.numeric ? Self.clean(reading) : nil
+        result.number = state == "known" && field.numeric ? Self.clean(reading).flatMap(Int.init) : nil
+        result.count = state == "known" && !field.numeric ?
+            (field.allowsQuantity ? Self.clean(quantity).flatMap(Int.init) : original?.count) : nil
+        if result.name != draft.name || result.name == nil { result.stable_id = nil; result.catalog_version = nil }
+        return result
+    }
+    static func clean(_ value: String?) -> String? {
+        guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
+        return value
+    }
+}
+
+extension ObservationField {
+    var allowsQuantity: Bool {
+        ["unit_item", "inventory_item", "consumable", "ground_drop", "pending_loot", "season_choice"].contains(id)
+    }
+    var inputPrompt: String {
+        switch id {
+        case "hud_round": "例如 3-2"
+        case "hud_streak": "例如 3 连胜"
+        case "hud_player", "local_player", "observed_player", "sidebar_player", "actual_opponent": "输入玩家名"
+        default: numeric ? "输入\(title)" : "输入名称或可见状态"
+        }
+    }
+}
+
+extension SparseObservation {
+    static func stateTitle(_ state: String) -> String {
+        switch state {
+        case "known": "可确认"
+        case "hidden": "不可见"
+        case "empty": "明确为空 / 无"
+        case "not_applicable": "不适用"
+        case "unknown": "未知"
+        default: "未标"
+        }
+    }
+}
+
+extension Labels {
+    func applying(_ inputs: [ObservationInput]) throws -> Labels {
+        var result = self
+        var records = observations ?? []
+        for input in inputs {
+            guard input.valid else { throw LabelError("请补全“\(input.field.title)”的有效读数或位置。") }
+            if let old = input.original {
+                guard let index = records.firstIndex(where: { $0.id == old.id }), records[index] == old else {
+                    throw LabelError("此项标注已变化，请重新打开后编辑。")
+                }
+                if let replacement = input.prepared { records[index] = replacement }
+                else { records.remove(at: index) }
+            } else if let replacement = input.prepared { records.append(replacement) }
+        }
+        result.observations = records.isEmpty ? nil : records
+        return result
+    }
+}
+
+extension Workspace {
+    func applyingSheet(_ labels: Labels, baseline: Labels, expectedID: String, evidence: Evidence,
+                       cid: Int64?, advance: Bool) throws -> (Workspace, FrameCompletion) {
+        guard task.frames.indices.contains(index), task.frames[index].id == expectedID else {
+            throw LabelError("当前帧已变化，未把弹窗内容写入其他帧。")
+        }
+        let request = task.frames[index]
+        let current = drafts?[expectedID]?.labels ??
+            (task.results?[expectedID]?.evidence?.sameIdentity(as: evidence) == true ? task.results?[expectedID]?.labels : nil) ?? Labels()
+        guard current == baseline, Choices.valid(labels), labels.units?.valid != false,
+              labels.observations?.allSatisfy(\.valid) != false else {
+            throw LabelError("原标注已变化或填写内容无效，请核对后重试。")
+        }
+        var changed = self
+        try changed.editFrame(request, evidence: evidence, cid: cid) { $0 = labels }
+        if advance { return try changed.completingFrame(expectedID: expectedID, evidence: evidence, cid: cid, advance: true) }
+        return (changed, .saved)
+    }
+}
+
 // Return a replacement value: the owner persists mark + position in one atomic write.
 // A stale completion from the previous frame cannot commit onto the next frame.
 enum FrameCompletion: Equatable { case saved, next, finished }

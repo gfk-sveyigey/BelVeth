@@ -5,14 +5,11 @@ struct FrameEditorView: View {
     @ObservedObject var store: LabelStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
-    @State private var unitPosition: UnitPosition?
-    @State private var observationEdit: ObservationEdit?
+    @State private var panel: AnnotationPanel?
+    @State private var finishAfterSheet = false
     @State private var zoom: UIImage?
-    @State private var previewTime = ""
-    @State private var enteringPreview = false
     @State private var confirmingCandidate = false
     @State private var submitting = false
-    @FocusState private var matchFocused: Bool
     private var picture: UIImage? { (store.frame ?? store.candidate).map { UIImage(cgImage: $0.image) } }
 
     var body: some View {
@@ -25,40 +22,25 @@ struct FrameEditorView: View {
         .navigationTitle(store.workspace.map { "第 \($0.index + 1) / \($0.task.frames.count) 帧" } ?? "标注")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { editorToolbar }
-        .sheet(item: $unitPosition) { position in
-            UnitPicker(position: position, current: store.editingLabels?.units?[position.region][position.key], image: picture) { mark in
-                guard store.request?.id == position.frameID else { return }
-                store.update { labels in
-                    var units = labels.units ?? UnitLabels()
-                    units[position.region][position.key] = mark
-                    labels.units = units.isEmpty ? nil : units
-                }
+        .sheet(item: $panel, onDismiss: {
+            if finishAfterSheet { finishAfterSheet = false; dismiss() }
+        }) { panel in
+            AnnotationSheet(panel: panel, image: picture, request: store.request, local: store.local != nil) { labels, advance in
+                guard let evidence = panel.evidence else { throw LabelError("尚未取得当前截图，请先取帧。") }
+                let outcome = try store.saveSheet(labels, baseline: panel.baseline, expectedID: panel.frameID,
+                                                  evidence: evidence, advance: advance)
+                finishAfterSheet = outcome == .finished
+                self.panel = nil
+                return outcome
+            } preview: { ms in
+                self.panel = nil
+                store.refresh(previewAt: ms)
             }
         }
-        .sheet(item: $observationEdit) { edit in
-            ObservationEditor(edit: edit, image: picture) { replacement in
-                guard store.request?.id == edit.frameID else { return }
-                store.update { labels in
-                    var records = labels.observations ?? []
-                    if let id = edit.record?.id, let index = records.firstIndex(where: { $0.id == id }) {
-                        if let replacement { records[index] = replacement } else { records.remove(at: index) }
-                    } else if let replacement { records.append(replacement) }
-                    labels.observations = records.isEmpty ? nil : records
-                }
-            }
-            .interactiveDismissDisabled()
-        }
+        .onChange(of: store.request?.id) { _, _ in panel = nil }
         .fullScreenCover(isPresented: Binding(get: { zoom != nil }, set: { if !$0 { zoom = nil } })) {
             if let zoom { ZoomScreen(image: zoom) }
         }
-        .alert("预览指定时间", isPresented: $enteringPreview) {
-            TextField("毫秒", text: $previewTime).keyboardType(.numberPad)
-            Button("预览") {
-                if let ms = Int64(previewTime), (0...604_800_000).contains(ms) { store.refresh(previewAt: ms) }
-                else { store.issue = "请输入有效的非负整数毫秒。" }
-            }
-            Button("取消", role: .cancel) {}
-        } message: { Text("按当前文件的容器时间轴输入毫秒值。") }
         .alert("使用这张人工选帧？", isPresented: $confirmingCandidate) {
             Button("使用此帧") { store.confirmCandidate() }
             Button("取消", role: .cancel) { store.refresh() }
@@ -99,6 +81,7 @@ struct FrameEditorView: View {
 
     private func fields(_ request: FrameRequest) -> some View {
         let labels = store.editingLabels ?? Labels()
+        let unitCount = UnitRegion.allCases.reduce(0) { total, region in total + (labels.units?[region].count ?? 0) }
         return Form {
             if let issue = store.frameIssue {
                 Section {
@@ -116,17 +99,20 @@ struct FrameEditorView: View {
                 }
             }
             Group {
-                Section("场景") {
-                    picker("画面", Choices.game, labels.game_state) { $0.game_state = $1 }
-                    picker("阶段", Choices.phase, labels.phase) { $0.phase = $1 }
-                    picker("视角", Choices.view, labels.view) { $0.view = $1 }
+                Section {
+                    panelRow(.scene, title: "场景与对局", summary: sceneSummary(labels))
+                    panelRow(.units, title: "棋子标注", summary: unitCount == 0 ? "未标" : "已标 \(unitCount) 处")
+                }
+                Section("可选信息") {
+                    ForEach(ObservationField.groups.indices, id: \.self) { index in
+                        let group = ObservationField.groups[index]
+                        let ids = Set(group.1.map(\.id))
+                        let count = labels.observations?.filter { ids.contains($0.field) }.count ?? 0
+                        panelRow(.observations(index), title: group.0, summary: count == 0 ? "未标" : "已标 \(count) 项")
+                    }
                 }
                 Section {
-                    DisclosureGroup("棋子标注") { unitFields(labels, request: request) }
-                    DisclosureGroup("可见信息 · \(labels.observations?.count ?? 0) 条") {
-                        SparseObservationFields(observations: labels.observations ?? [], frameID: request.id) { observationEdit = $0 }
-                    }
-                    DisclosureGroup("区域、边界与叠加层") { advancedFields(labels, frameID: request.id) }
+                    panelRow(.regions, title: "区域与遮挡", summary: labels.overlays.isEmpty ? "按需标注" : "\(labels.overlays.count) 项叠加")
                 }
                 Section {
                     if let status = store.status { Text(status).font(.footnote).foregroundStyle(.secondary) }
@@ -143,80 +129,36 @@ struct FrameEditorView: View {
             }
             .disabled(store.frame == nil)
             Section {
-                DisclosureGroup("帧信息与时间校准") {
-                    LabeledContent("帧 ID", value: request.id)
-                    Text(request.source.title)
-                    if let cid = store.frame?.cid ?? request.source.cid ?? store.mark?.cid { LabeledContent("CID", value: String(cid)) }
-                    if let evidence = (store.frame ?? store.candidate)?.evidence {
-                        LabeledContent("实际 PTS", value: "\(evidence.pts_ms.formatted(.number.precision(.fractionLength(3)))) 毫秒")
-                        LabeledContent("原始尺寸", value: "\(evidence.width) × \(evidence.height)")
-                        Text(evidence.selection == "manual" ? "人工选帧" : "自动取帧").font(.footnote)
-                    }
-                    if store.local != nil, !store.loading {
-                        Button("人工预览时间", systemImage: "clock") {
-                            previewTime = String(request.time_ms); enteringPreview = true
-                        }
-                    }
-                }
+                panelRow(.info, title: "帧信息与时间校准", summary: "\(request.time_ms) 毫秒")
             }
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("frame-edit-form")
     }
 
-    private func unitFields(_ labels: Labels, request: FrameRequest) -> some View {
-        ForEach(UnitRegion.allCases) { region in
-            let marks = labels.units?[region] ?? [:]
-            DisclosureGroup("\(region.title) · 已标 \(marks.count) 处") {
-                if region == .board { picker("棋盘归属", Choices.owner, labels.owners["board"] ?? "unknown") { $0.owners["board"] = $1 } }
-                ForEach(0..<region.count, id: \.self) { index in
-                    let position = UnitPosition(region: region, index: index, frameID: request.id)
-                    Button { unitPosition = position } label: {
-                        LabeledContent(position.title, value: UnitRoster.display(marks[position.key]))
-                    }
-                    .frame(minHeight: 44)
+    private func panelRow(_ section: AnnotationPanel.Section, title: String, summary: String) -> some View {
+        Button {
+            guard let request = store.request, store.frame != nil || section.key == "info" else { return }
+            panel = AnnotationPanel(section: section, frameID: request.id, evidence: (store.frame ?? store.candidate)?.evidence,
+                                    baseline: store.editingLabels ?? Labels())
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).foregroundStyle(.primary)
+                    Text(summary).font(.subheadline).foregroundStyle(.secondary)
                 }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
             }
+            .frame(minHeight: 44)
         }
+        .accessibilityIdentifier("open-" + section.key)
+        .accessibilityHint("在弹出表单中标注")
     }
-    private func advancedFields(_ labels: Labels, frameID: String) -> some View {
-        Group {
-            picker("边界", Choices.boundary, labels.boundary) { $0.boundary = $1 }
-            TextField("局号（留空为未知）", text: Binding(get: { store.editingLabels?.match ?? "" }, set: { value in
-                guard store.request?.id == frameID else { return }
-                store.update { $0.match = value }
-            }))
-                .textInputAutocapitalization(.never).autocorrectionDisabled().focused($matchFocused)
-                .accessibilityIdentifier("match-field")
-            ForEach(Choices.regions, id: \.0) { key, name in
-                DisclosureGroup(name) {
-                    picker("归属", Choices.owner, labels.owners[key] ?? "unknown") { $0.owners[key] = $1 }
-                    picker("可见性", Choices.visibility, labels.visibility[key] ?? "unknown") { $0.visibility[key] = $1 }
-                }
-            }
-            picker("叠加层状态", Choices.overlayState, labels.overlay_status) {
-                $0.overlay_status = $1
-                if $1 == "unknown" { $0.overlays = [] }
-            }
-            DisclosureGroup("可见叠加层 · \(labels.overlays.count) 项") {
-                ForEach(Choices.overlays, id: \.0) { key, name in
-                    Toggle(name, isOn: Binding(get: { store.editingLabels?.overlays.contains(key) == true }, set: { enabled in
-                        store.update {
-                            $0.overlays.removeAll { $0 == key }
-                            if enabled { $0.overlays.append(key); if $0.overlay_status == "unknown" { $0.overlay_status = "partial" } }
-                            $0.overlays.sort()
-                        }
-                    }))
-                }
-            }
-        }
-    }
-    private func picker(_ title: String, _ choices: [Choices.Entry], _ value: String,
-                        apply: @escaping (inout Labels, String) -> Void) -> some View {
-        Picker(title, selection: Binding(get: { value }, set: { value in store.update { apply(&$0, value) } })) {
-            ForEach(choices, id: \.0) { key, title in Text(title).tag(key) }
-        }
-        .pickerStyle(.menu)
+    private func sceneSummary(_ labels: Labels) -> String {
+        [Choices.game.first { $0.0 == labels.game_state }?.1,
+         Choices.phase.first { $0.0 == labels.phase }?.1,
+         Choices.view.first { $0.0 == labels.view }?.1].compactMap { $0 }.joined(separator: " · ")
     }
     private func completionButton(keyboard: Bool = false) -> some View {
         let frameID = store.request?.id
@@ -227,7 +169,6 @@ struct FrameEditorView: View {
         ) {
             guard !submitting, let frameID else { return }
             submitting = true
-            matchFocused = false
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             // End text editing before taking the snapshot. Retain the originating ID
             // so a late binding/second tap cannot write into the following frame.
@@ -276,7 +217,7 @@ struct FrameEditorView: View {
         }
         ToolbarItemGroup(placement: .keyboard) {
             Spacer()
-            Button("收起键盘") { matchFocused = false }
+            Button("收起键盘") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
             completionButton(keyboard: true)
         }
     }
@@ -285,7 +226,7 @@ struct FrameEditorView: View {
 // An automatic SwiftUI toolbar Button becomes a 36pt native bar item, ignoring
 // a minimum frame on its Text label. Host a standard UIButton as a custom item
 // so its intrinsic control/hit area (not only the text) remains at least 44pt.
-private struct ToolbarCompletionButton: UIViewRepresentable {
+struct ToolbarCompletionButton: UIViewRepresentable {
     let enabled: Bool
     let identifier: String
     let evidenceValue: String

@@ -22,27 +22,12 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["fixed-frame-preview"].waitForExistence(timeout: 15))
     }
     private func revealMatchField(_ app: XCUIApplication) -> XCUIElement {
-        let advanced = app.buttons["区域、边界与叠加层"].firstMatch
-        if !advanced.isHittable { app.collectionViews["frame-edit-form"].swipeUp() }
-        advanced.tap()
+        let scene = app.buttons["open-scene"]
+        if !scene.isHittable { app.collectionViews["frame-edit-form"].swipeDown() }
+        scene.tap()
         let match = app.textFields["match-field"]
-        let form = app.collectionViews["frame-edit-form"]
-        var upward = true
-        for _ in 0..<8 {
-            if match.exists {
-                let frame = match.frame
-                if match.isHittable && frame.minY > form.frame.minY + 24 && frame.maxY < form.frame.maxY - 100 { return match }
-                upward = frame.midY > form.frame.midY
-            } else {
-                // A full swipe can recycle this cell above the fixed preview.
-                // Recover toward it instead of repeatedly scrolling to the bottom.
-                upward.toggle()
-            }
-            let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: upward ? 0.75 : 0.4))
-            let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: upward ? 0.5 : 0.65))
-            start.press(forDuration: 0.1, thenDragTo: end)
-        }
-        XCTAssertTrue(match.exists && match.isHittable, "局号字段应滚动到固定截图与底部工具栏之间")
+        XCTAssertTrue(match.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
         return match
     }
     func testFixedPreviewAndFrameIdentity() throws {
@@ -79,10 +64,11 @@ final class FrameLabelerUITests: XCTestCase {
         match.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
         match.typeText("sample-match")
-        XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
-        XCTAssertEqual(app.buttons["fixed-frame-preview"].value as? String, "sample-1")
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
+        XCTAssertEqual(app.buttons["sheet-frame-preview"].value as? String, "sample-1")
         capture("06-keyboard-fixed-image")
         app.buttons["收起键盘"].tap()
+        app.buttons["save-annotation-sheet"].tap()
         app.buttons["complete-frame"].tap()
         let preview = app.buttons["fixed-frame-preview"]
         expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
@@ -93,7 +79,7 @@ final class FrameLabelerUITests: XCTestCase {
         let restored = revealMatchField(app)
         XCTAssertEqual(restored.value as? String, "sample-match")
         XCUIDevice.shared.orientation = .landscapeLeft
-        XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
         capture("07-landscape")
         XCUIDevice.shared.orientation = .portrait
         app.terminate()
@@ -146,7 +132,7 @@ final class FrameLabelerUITests: XCTestCase {
         match.typeText("latest-first")
         capture("15-complete-keyboard-latest-input")
         // One actual tap, without dismissing the keyboard or retrying the action.
-        app.buttons["complete-frame-keyboard"].tap()
+        app.buttons["complete-sheet-keyboard"].tap()
         let preview = app.buttons["fixed-frame-preview"]
         expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
         waitForExpectations(timeout: 10)
@@ -156,7 +142,7 @@ final class FrameLabelerUITests: XCTestCase {
         second.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
         second.typeText("latest-second")
-        app.buttons["complete-frame-keyboard"].tap()
+        app.buttons["complete-sheet-keyboard"].tap()
         XCTAssertTrue(app.navigationBars["帧列表"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["第 1 帧一键重标"].exists)
         XCTAssertTrue(app.buttons["第 2 帧一键重标"].exists)
@@ -165,6 +151,7 @@ final class FrameLabelerUITests: XCTestCase {
         XCTAssertEqual(preview.value as? String, "sample-1")
         XCTAssertEqual(revealMatchField(app).value as? String, "latest-first")
         capture("17-complete-first-saved-value")
+        app.buttons["cancel-annotation-sheet"].tap()
         app.buttons["下一帧"].tap()
         expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
         waitForExpectations(timeout: 10)
@@ -181,11 +168,11 @@ final class FrameLabelerUITests: XCTestCase {
         match.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
         match.typeText("keep-on-failure")
-        app.buttons["complete-frame-keyboard"].tap()
+        app.buttons["complete-sheet-keyboard"].tap()
         XCTAssertTrue(app.alerts["操作未完成"].waitForExistence(timeout: 8))
         capture("19-complete-save-failure")
         app.alerts.buttons["好"].tap()
-        XCTAssertEqual(app.buttons["fixed-frame-preview"].value as? String, "sample-1")
+        XCTAssertEqual(app.buttons["sheet-frame-preview"].value as? String, "sample-1")
         XCTAssertEqual(app.textFields["match-field"].value as? String, "keep-on-failure")
     }
 
@@ -194,6 +181,119 @@ final class FrameLabelerUITests: XCTestCase {
         openFrame(app)
         XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
         capture("09-accessibility-largest-text")
+        openObservations(app)
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
+        XCTAssertTrue(app.buttons["state-hud_gold"].waitForExistence(timeout: 8))
+        capture("24-sheet-accessibility-largest-text")
+    }
+
+    private func openObservations(_ app: XCUIApplication, group: Int = 0) {
+        let button = app.buttons["open-observations-\(group)"]
+        if !button.isHittable { app.collectionViews["frame-edit-form"].swipeUp() }
+        button.tap()
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].waitForExistence(timeout: 8))
+    }
+    private func selectState(_ app: XCUIApplication, _ state: String, field: String = "hud_gold") {
+        let picker = app.buttons["state-" + field]
+        XCTAssertTrue(picker.waitForExistence(timeout: 8))
+        picker.tap()
+        app.buttons[state].firstMatch.tap()
+    }
+    private func stateText(_ app: XCUIApplication, field: String = "hud_gold") -> String {
+        let element = app.buttons["state-" + field]
+        return element.label + " " + (element.value as? String ?? "")
+    }
+    func testOptionalGoldStatesAndCancel() throws {
+        let app = launch()
+        openFrame(app)
+        openObservations(app)
+        XCTAssertFalse(app.textFields["value-hud_gold"].exists)
+        XCTAssertFalse(app.staticTexts["归属"].exists)
+        XCTAssertFalse(app.staticTexts["区域可见性"].exists)
+        capture("20-sheet-optional-unmarked")
+        selectState(app, "可确认")
+        let value = app.textFields["value-hud_gold"]
+        XCTAssertTrue(value.waitForExistence(timeout: 5))
+        value.tap(); value.typeText("0")
+        XCTAssertTrue(app.buttons["save-annotation-sheet"].isEnabled)
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].isHittable)
+        capture("21-sheet-gold-confirmed-zero")
+        app.buttons["收起键盘"].tap()
+        selectState(app, "不可见")
+        XCTAssertFalse(value.exists)
+        capture("22-sheet-gold-invisible")
+        app.buttons["save-annotation-sheet"].tap()
+        openObservations(app)
+        XCTAssertTrue(stateText(app).contains("不可见"))
+        selectState(app, "可确认")
+        XCTAssertTrue(value.waitForExistence(timeout: 5))
+        value.tap(); value.typeText("42")
+        app.buttons["cancel-annotation-sheet"].tap()
+        openObservations(app)
+        XCTAssertFalse(value.exists)
+        XCTAssertTrue(stateText(app).contains("不可见"))
+        capture("23-sheet-cancel-retains-saved-state")
+    }
+    func testOptionalGoldFrameIsolationAndUnmark() throws {
+        let app = launch()
+        openFrame(app)
+        openObservations(app)
+        selectState(app, "可确认")
+        let value = app.textFields["value-hud_gold"]
+        XCTAssertTrue(value.waitForExistence(timeout: 5))
+        value.tap(); value.typeText("42")
+        app.buttons["complete-sheet-keyboard"].tap()
+        let preview = app.buttons["fixed-frame-preview"]
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        openObservations(app)
+        XCTAssertFalse(value.exists)
+        XCTAssertEqual(app.buttons["sheet-frame-preview"].value as? String, "sample-2")
+        app.buttons["cancel-annotation-sheet"].tap()
+        app.buttons["上一帧"].tap()
+        expectation(for: NSPredicate(format: "value == %@", "sample-1"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        openObservations(app)
+        XCTAssertEqual(value.value as? String, "42")
+        selectState(app, "未标")
+        XCTAssertFalse(value.exists)
+        app.buttons["save-annotation-sheet"].tap()
+        app.buttons["complete-frame"].tap()
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        app.buttons["上一帧"].tap()
+        expectation(for: NSPredicate(format: "value == %@", "sample-1"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        openObservations(app)
+        XCTAssertFalse(value.exists)
+        XCTAssertTrue(stateText(app).contains("未标"))
+        capture("25-sheet-unmark-clears-only-current-field")
+    }
+    func testUnitAndItemSheets() throws {
+        let app = launch()
+        openFrame(app)
+        app.buttons["open-units"].tap()
+        XCTAssertTrue(app.buttons["sheet-frame-preview"].waitForExistence(timeout: 8))
+        app.buttons["unit-board-0"].tap()
+        app.buttons["明确为空"].tap()
+        app.buttons["save-annotation-sheet"].tap()
+        openObservations(app, group: 1)
+        selectState(app, "可确认", field: "unit_item")
+        let position = app.textFields["position-unit_item"]
+        XCTAssertTrue(position.waitForExistence(timeout: 5))
+        position.tap(); position.typeText("board:1,2/item:1")
+        let value = app.textFields["value-unit_item"]
+        value.tap(); value.typeText("test-item")
+        app.buttons["收起键盘"].tap()
+        capture("26-sheet-item-position-and-value")
+        app.buttons["save-annotation-sheet"].tap()
+        openObservations(app, group: 1)
+        XCTAssertEqual(position.value as? String, "board:1,2/item:1")
+        XCTAssertEqual(value.value as? String, "test-item")
+        app.buttons["cancel-annotation-sheet"].tap()
+        app.buttons["open-units"].tap()
+        XCTAssertTrue((app.buttons["unit-board-0"].label + (app.buttons["unit-board-0"].value as? String ?? "")).contains("明确为空"))
+        capture("27-sheet-unit-slot-preserved")
     }
     func testLiveActivityDisplaySample() throws {
         let app = XCUIApplication()

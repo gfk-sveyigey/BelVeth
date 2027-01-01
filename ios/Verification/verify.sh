@@ -9,7 +9,7 @@ swiftc "$ios_dir/FrameLabeler/Contract.swift" "$ios_dir/FrameLabeler/Redirects.s
     "$ios_dir/FrameLabeler/FrameEditing.swift" "$ios_dir/FrameLabeler/VideoQuality.swift" "$ios_dir/FrameLabeler/DownloadState.swift" \
     "$ios_dir/FrameLabeler/ImportStorage.swift" "$ios_dir/Verification/Verify.swift" \
     "$ios_dir/Verification/VerifyRedirects.swift" "$ios_dir/Verification/VerifyImports.swift" \
-    "$ios_dir/Verification/VerifyWorkflow.swift" "$ios_dir/Verification/VerifyVideoQuality.swift" -o "$test_dir/verify"
+    "$ios_dir/Verification/VerifyWorkflow.swift" "$ios_dir/Verification/VerifySheets.swift" "$ios_dir/Verification/VerifyVideoQuality.swift" -o "$test_dir/verify"
 "$test_dir/verify" "$ios_dir/Examples"
 swift "$ios_dir/Verification/VerifyProject.swift" "$ios_dir"
 if [[ "$(uname -s)" == Darwin ]]; then

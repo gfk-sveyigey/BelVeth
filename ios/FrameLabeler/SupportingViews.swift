@@ -295,8 +295,7 @@ struct UnitPicker: View {
     let choose: (UnitMark?) -> Void
 
     var body: some View {
-        NavigationStack {
-            List {
+        List {
                 if search.isEmpty {
                     Section("位置状态") {
                         LabeledContent("当前标注", value: UnitRoster.display(current))
@@ -329,16 +328,10 @@ struct UnitPicker: View {
                     Section { Text("棋子名册不可用，仍可记录位置状态。") }
                 }
             }
-            .safeAreaInset(edge: .top) { PickerFramePreview(image: image) }
+            .safeAreaInset(edge: .top) { PickerFramePreview(image: image, frameID: position.frameID) }
             .searchable(text: $search, prompt: "搜索中文名或 ID")
             .navigationTitle("\(position.region.title) · \(position.title)")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("取消", systemImage: "xmark") { dismiss() }
-                }
-            }
-        }
     }
 
     private func positionSymbol(_ state: String) -> String {
@@ -423,230 +416,23 @@ struct ObservationGallery: View {
     }
 }
 
-struct ObservationEdit: Identifiable {
-    let frameID: String
-    let field: ObservationField
-    let record: SparseObservation?
-    var id: String { "\(frameID)-\(field.id)-\(record?.id.uuidString ?? "new")" }
-}
-
-struct ObservationEditor: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var draft: SparseObservation
-    @State private var reading: String
-    @State private var count: String
-    let edit: ObservationEdit
-    let image: UIImage?
-    let save: (SparseObservation?) -> Void
-
-    private static let catalogs: [String: UnitRoster] = {
-        guard let url = Bundle.main.url(forResource: "observations-19.2", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return [:] }
-        return (try? JSONDecoder().decode([String: UnitRoster].self, from: data)) ?? [:]
-    }()
-
-    init(edit: ObservationEdit, image: UIImage? = nil, save: @escaping (SparseObservation?) -> Void) {
-        self.edit = edit
-        self.image = image
-        self.save = save
-        let current = edit.record ?? SparseObservation(field: edit.field.id)
-        _draft = State(initialValue: current)
-        _reading = State(initialValue: current.number.map(String.init) ?? current.name ?? "")
-        _count = State(initialValue: current.count.map(String.init) ?? "")
-    }
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    Picker("字段状态", selection: $draft.state) {
-                        Text("已确认").tag("known")
-                        Text("明确为空 / 无").tag("empty")
-                        Text("不可见").tag("hidden")
-                        Text("未知").tag("unknown")
-                        Text("不适用").tag("not_applicable")
-                    }
-                    if let prompt = edit.field.locationPrompt {
-                        TextField(prompt, text: optional($draft.position))
-                            .accessibilityLabel("位置")
-                    }
-                    Picker("归属", selection: optional($draft.owner)) {
-                        Text("未标").tag("")
-                        ForEach(Choices.owner, id: \.0) { key, title in Text(title).tag(key) }
-                    }
-                    if edit.field.id == "unit_item" {
-                        TextField("所属棋子位置，如 board:1,2", text: optional($draft.holder_position))
-                    }
-                    Picker("区域可见性", selection: optional($draft.visibility)) {
-                        Text("未标").tag("")
-                        ForEach(Choices.visibility, id: \.0) { key, title in Text(title).tag(key) }
-                    }
-                }
-                if draft.state == "known" {
-                    Section {
-                        if edit.field.id == "unit_star" || edit.field.id == "sidebar_event_star" {
-                            Picker("可见星级", selection: $reading) {
-                                Text("请选择").tag("")
-                                ForEach(1...4, id: \.self) { count in Text("\(count) 星").tag(String(count)) }
-                            }
-                        } else {
-                            TextField(edit.field.numeric ? "可见整数" : "画面名称或可见状态", text: $reading)
-                                .keyboardType(edit.field.numeric ? .numbersAndPunctuation : .default)
-                                .onChange(of: reading) { _, name in
-                                    if name != draft.name { draft.stable_id = nil; draft.catalog_version = nil }
-                                }
-                        }
-                        if !edit.field.numeric {
-                            TextField("可见数量（可留空）", text: $count).keyboardType(.numberPad)
-                            catalogMatches
-                        }
-                    }
-                }
-                Section {
-                    TextField("同帧细节（可留空）", text: optional($draft.note), axis: .vertical)
-                    if edit.record != nil {
-                        Button("恢复为未标", systemImage: "eraser", role: .destructive) {
-                            save(nil)
-                            dismiss()
-                        }
-                    }
-                }
-            }
-            .safeAreaInset(edge: .top) { PickerFramePreview(image: image) }
-            .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(edit.field.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消", systemImage: "xmark") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("保存", systemImage: "checkmark") {
-                        save(prepared)
-                        dismiss()
-                    }
-                    .disabled(!prepared.valid || (draft.state == "known" && !edit.field.numeric && !count.isEmpty && Int(count) == nil))
-                }
-            }
-        }
-    }
-
-    @ViewBuilder private var catalogMatches: some View {
-        if let choice = edit.field.catalog,
-           let roster = choice == .champions ? UnitRoster.bundled : Self.catalogs[choice.rawValue] {
-            NavigationLink {
-                ObservationGallery(roster: roster, selected: draft.stable_id, image: image) { entry in
-                    draft.name = entry.name
-                    reading = entry.name
-                    draft.stable_id = entry.id
-                    draft.catalog_version = roster.patch
-                }
-            } label: {
-                Label("打开可搜索图鉴", systemImage: "square.grid.2x2")
-            }
-            if let id = draft.stable_id {
-                LabeledContent("名录 ID", value: id)
-            }
-
-        }
-    }
-
-    private var prepared: SparseObservation {
-        var result = draft
-        result.position = clean(draft.position)
-        result.holder_position = clean(draft.holder_position)
-        result.note = clean(draft.note)
-        result.name = draft.state == "known" && !edit.field.numeric ? clean(reading) : nil
-        result.number = draft.state == "known" && edit.field.numeric ? clean(reading).flatMap { Int($0) } : nil
-        result.count = draft.state == "known" && !edit.field.numeric ? Int(count) : nil
-        if result.name == nil {
-            result.stable_id = nil
-            result.catalog_version = nil
-        }
-        return result
-    }
-
-    private func clean(_ value: String?) -> String? {
-        guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
-        return value
-    }
-
-    private func optional(_ value: Binding<String?>) -> Binding<String> {
-        Binding(get: { value.wrappedValue ?? "" }, set: { value.wrappedValue = $0.isEmpty ? nil : $0 })
-    }
-}
-
 struct PickerFramePreview: View {
     let image: UIImage?
+    var height: CGFloat? = nil
+    var frameID: String = ""
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var zoom = false
     var body: some View {
         if let image {
             Button { zoom = true } label: {
                 Image(uiImage: image).resizable().scaledToFit()
-                    .frame(maxWidth: .infinity).frame(height: verticalSizeClass == .compact ? 64 : 120)
+                    .frame(maxWidth: .infinity).frame(height: height ?? (verticalSizeClass == .compact ? 64 : 120))
             }
             .buttonStyle(.plain).accessibilityLabel("放大当前帧截图")
+            .accessibilityIdentifier("sheet-frame-preview")
+            .accessibilityValue(frameID)
             .background(Color(uiColor: .secondarySystemBackground))
             .fullScreenCover(isPresented: $zoom) { ZoomScreen(image: image) }
-        }
-    }
-}
-
-struct SparseObservationFields: View {
-    let observations: [SparseObservation]
-    let frameID: String
-    let edit: (ObservationEdit) -> Void
-
-    var body: some View {
-        DisclosureGroup("常用观测") {
-            ForEach(Array(ObservationField.groups.prefix(3)), id: \.0) { title, fields in
-                group(title, fields: fields)
-            }
-        }
-        DisclosureGroup("扩展观测") {
-            ForEach(Array(ObservationField.groups.dropFirst(3)), id: \.0) { title, fields in
-                group(title, fields: fields)
-            }
-        }
-    }
-
-    private func group(_ title: String, fields: [ObservationField]) -> some View {
-        DisclosureGroup(title) {
-            ForEach(fields) { field in
-                let records = observations.filter { $0.field == field.id }
-                if records.isEmpty {
-                    Button(field.title, systemImage: "plus.circle") { edit(ObservationEdit(frameID: frameID, field: field, record: nil)) }
-                        .accessibilityHint("此字段未标")
-                } else {
-                    DisclosureGroup("\(field.title) · \(records.count) 条") {
-                        ForEach(records) { record in
-                            Button {
-                                edit(ObservationEdit(frameID: frameID, field: field, record: record))
-                            } label: {
-                                LabeledContent {
-                                    Text(summary(record))
-                                } label: {
-                                    Label(record.position ?? field.title, systemImage: "pencil")
-                                }
-                            }
-                        }
-                        if field.locationPrompt != nil {
-                            Button("添加位置", systemImage: "plus") {
-                                edit(ObservationEdit(frameID: frameID, field: field, record: nil))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private func summary(_ record: SparseObservation) -> String {
-        switch record.state {
-        case "known": return record.name ?? record.number.map(String.init) ?? "已确认"
-        case "empty": return "明确为空 / 无"
-        case "hidden": return "不可见"
-        case "not_applicable": return "不适用"
-        default: return "未知"
         }
     }
 }

@@ -311,16 +311,17 @@ struct ObservationField: Identifiable {
     }
 
     static let groups: [(String, [Self])] = [
-        ("HUD 与操作控件", [
-            .init("hud_player", "HUD 玩家"), .init("local_player", "本机玩家"),
-            .init("observed_player", "被观察玩家"), .init("game_mode", "可见游戏模式"),
-            .init("view_control", "观战 / 回放 / 返回控件", at: "界面位置"),
-            .init("hud_free_refresh", "可见免费刷新次数", numeric: true), .init("hud_gold", "金币", numeric: true),
+        ("状态信息与按钮", [
+            .init("hud_gold", "金币", numeric: true), .init("hud_hp", "血量", numeric: true),
             .init("hud_level", "等级", numeric: true), .init("hud_xp_current", "当前经验", numeric: true),
-            .init("hud_xp_threshold", "经验门槛", numeric: true), .init("hud_hp", "血量", numeric: true),
+            .init("hud_xp_threshold", "升级所需经验", numeric: true),
             .init("hud_round", "回合"), .init("hud_countdown", "倒计时（秒）", numeric: true),
             .init("hud_population", "已上场人口", numeric: true), .init("hud_population_cap", "人口上限", numeric: true),
-            .init("hud_streak", "连胜 / 连败"), .init("hud_control", "按钮状态或可见价签", at: "控件名，如经验、刷新、锁店")
+            .init("hud_streak", "连胜 / 连败"), .init("hud_free_refresh", "免费刷新次数", numeric: true),
+            .init("hud_player", "状态栏玩家"), .init("local_player", "操作玩家"),
+            .init("observed_player", "当前查看的玩家"), .init("game_mode", "游戏模式"),
+            .init("view_control", "观战 / 回放 / 返回按钮", at: "按钮位置，如右下角"),
+            .init("hud_control", "按钮状态或价格", at: "按钮名，如经验、刷新、锁店")
         ]),
         ("装备、物品与战利品", [
             .init("unit_item", "棋子携带装备 / 散件", at: "棋盘行列或备战席槽 ＋ 装备槽", catalog: .items),
@@ -410,7 +411,10 @@ struct SparseObservation: Codable, Equatable, Identifiable {
               visibility.map({ value in Choices.visibility.contains { $0.0 == value } }) ?? true,
               (count ?? 0) >= 0,
               (stable_id == nil) == (catalog_version == nil) else { return false }
-        if type.locationPrompt != nil && position?.isEmpty != false { return false }
+        // "不可见" can describe this whole optional field without fabricating
+        // the location of something the annotator cannot see. A confirmed value
+        // (or an explicitly empty slot) still needs its identifying position.
+        if ["known", "empty"].contains(state), type.locationPrompt != nil && position?.isEmpty != false { return false }
         if state != "known" { return name == nil && stable_id == nil && number == nil && count == nil }
         if type.numeric {
             guard let number, name == nil, stable_id == nil, count == nil else { return false }

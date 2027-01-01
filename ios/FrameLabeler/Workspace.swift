@@ -395,6 +395,23 @@ final class LabelStore: ObservableObject {
         }
     }
 
+    func saveSheet(_ labels: Labels, baseline: Labels, expectedID: String,
+                   evidence: Evidence, advance: Bool) throws -> FrameCompletion {
+        guard !completing, !importing, !loading, let frame, let request, let workspace,
+              request.id == expectedID, frame.evidence.sameIdentity(as: evidence) else {
+            throw LabelError("当前截图已变化，未覆盖原标注。")
+        }
+        completing = true
+        defer { completing = false }
+        let (changed, outcome) = try workspace.applyingSheet(labels, baseline: baseline, expectedID: expectedID,
+            evidence: evidence, cid: frame.cid ?? request.source.cid, advance: advance)
+        try save(changed)
+        status = advance ? "已保存标注" : "草稿已保存"
+        if advance { replacingFrame = false }
+        if outcome == .next { refresh() }
+        return outcome
+    }
+
     func beginRelabel(clear: Bool = false) {
         guard let frame, let request, var workspace, !importing else { return }
         do {
