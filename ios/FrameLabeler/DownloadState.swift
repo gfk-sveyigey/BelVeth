@@ -82,6 +82,19 @@ struct DownloadLedger: Codable {
     }
 }
 
+// Pure reconciliation decisions shared by the ActivityKit adapter and recovery checks.
+enum DownloadActivityPolicy {
+    enum ExistingAction { case update, finish, remove }
+    static func action(for job: VideoDownload?, duplicate: Bool) -> ExistingAction {
+        guard let job, !job.taskIDs.isEmpty, !duplicate else { return .remove }
+        return job.phase.active ? .update : .finish
+    }
+    static func mayRequest(_ job: VideoDownload, retained: Bool, alreadyRequested: Bool,
+                           foreground: Bool, enabled: Bool) -> Bool {
+        foreground && enabled && job.phase.active && !job.taskIDs.isEmpty && !retained && !alreadyRequested
+    }
+}
+
 // Background sessions follow redirects themselves. Only a preflighted direct URL may
 // be scheduled; a changed final URL (or an observed redirect) is never accepted as media.
 enum BackgroundMediaBoundary {

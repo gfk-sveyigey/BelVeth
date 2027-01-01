@@ -24,6 +24,8 @@ test "$(/usr/libexec/PlistBuddy -c 'Print :NSSupportsLiveActivities' "$app/Info.
 test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$widget/Info.plist")" = com.apple.widgetkit-extension
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$widget/Info.plist")"
 test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" != 1
+test "$(/usr/libexec/PlistBuddy -c 'Print :BelVethBuildCommit' "$app/Info.plist")" = "$GITHUB_SHA"
+test "$(/usr/libexec/PlistBuddy -c 'Print :BelVethBuildCommit' "$widget/Info.plist")" = "$GITHUB_SHA"
 test ! -e "$app/ui-fixture.mp4"
 test ! -e "$app/local-fixture.mp4"
 test ! -e "$app/local-task.json"

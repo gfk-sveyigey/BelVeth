@@ -35,7 +35,25 @@ enum VerifyWorkflow {
             try require(recovered.jobs[id]?.phase == terminal && recovered.jobs[id]?.fraction == 0.25 &&
                         recovered.jobs[id]?.sessionTaskID == nil && recovered.jobs[id]?.accepts(attempt) == false,
                         "A cancelled/finished task was resurrected by a late callback.")
+            try require(DownloadActivityPolicy.action(for: recovered.jobs[id], duplicate: false) == .finish,
+                        "An activity was not ended after cancellation, failure or completion.")
         }
+        let active = ledger.jobs[id]!
+        try require(DownloadActivityPolicy.action(for: active, duplicate: false) == .update &&
+                    DownloadActivityPolicy.action(for: active, duplicate: true) == .remove &&
+                    DownloadActivityPolicy.action(for: nil, duplicate: false) == .remove,
+                    "Existing, duplicate or orphan activities were not reconciled.")
+        try require(DownloadActivityPolicy.mayRequest(active, retained: false, alreadyRequested: false, foreground: true, enabled: true),
+                    "An eligible foreground download cannot request its activity.")
+        for flags in [(true, false, true, true), (false, true, true, true),
+                      (false, false, false, true), (false, false, true, false)] {
+            try require(!DownloadActivityPolicy.mayRequest(active, retained: flags.0, alreadyRequested: flags.1,
+                foreground: flags.2, enabled: flags.3), "Activity denial/dismissal or recovery started a duplicate activity.")
+        }
+        var unowned = active; unowned.taskIDs = []
+        try require(DownloadActivityPolicy.action(for: unowned, duplicate: false) == .remove,
+                    "An unowned activity was retained.")
+        try require(ledger.jobs[id] == active, "Optional activity availability changed the underlying transfer.")
         let direct = URL(string: "https://media.example.org/video.mp4?token=private")!
         try require(BackgroundMediaBoundary.accepts(canonical: direct, final: direct, redirects: 0), "Direct HTTPS media was rejected.")
         for final in [URL(string: "http://media.example.org/video.mp4")!, URL(string: "https://other.example.org/video.mp4")!, URL(string: "https://127.0.0.1/a")!] {
@@ -69,6 +87,6 @@ enum VerifyWorkflow {
         try require(workspace.task.results?[first.id]?.labels == Labels(), "Unknown fields were promoted to true labels.")
         let exported = try JSONDecoder().decode(TaskFile.self, from: workspace.task.json()).validated()
         try require(exported.results?[first.id]?.evidence == evidence && exported.frames == [first, second], "Relabeling changed video/time/pixel identity.")
-        print("Download recovery, true/unknown progress, cancellation, redirect boundary, isolated drafts, safe clear/relabel and rollback verified.")
+        print("Download recovery, true/unknown progress, cancellation, ActivityKit terminal/duplicate/denial policy, redirect boundary, isolated drafts, safe clear/relabel and rollback verified.")
     }
 }

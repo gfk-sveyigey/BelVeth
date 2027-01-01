@@ -48,19 +48,20 @@ final class DownloadActivities {
                 if ProcessInfo.processInfo.arguments.contains("--ui-activity-sample") { continue }
             }
             #endif
-            guard let job = byID[id], !job.taskIDs.isEmpty, retained.insert(id).inserted else {
+            let duplicate = !retained.insert(id).inserted
+            switch DownloadActivityPolicy.action(for: byID[id], duplicate: duplicate) {
+            case .remove:
                 await activity.end(nil, dismissalPolicy: .immediate)
-                continue
-            }
-            if job.phase.active {
-                await activity.update(content(job))
-            } else {
-                await activity.end(content(job), dismissalPolicy: .after(Date().addingTimeInterval(30)))
+            case .update:
+                if let job = byID[id] { await activity.update(content(job)) }
+            case .finish:
+                if let job = byID[id] { await activity.end(content(job), dismissalPolicy: .after(Date().addingTimeInterval(30))) }
             }
         }
-        guard mayStart, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        for job in jobs where job.phase.active && !job.taskIDs.isEmpty && !retained.contains(job.id) {
-            guard !requested.contains(job.id.uuidString) else { continue }
+        let enabled = ActivityAuthorizationInfo().areActivitiesEnabled
+        for job in jobs {
+            guard DownloadActivityPolicy.mayRequest(job, retained: retained.contains(job.id),
+                alreadyRequested: requested.contains(job.id.uuidString), foreground: mayStart, enabled: enabled) else { continue }
             // Remember requests even if denied/dismissed: no repeat prompt on every byte update.
             requested.insert(job.id.uuidString)
             do {

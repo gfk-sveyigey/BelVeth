@@ -21,6 +21,30 @@ final class FrameLabelerUITests: XCTestCase {
         app.buttons["第 1 帧标注"].tap()
         XCTAssertTrue(app.buttons["fixed-frame-preview"].waitForExistence(timeout: 15))
     }
+    private func revealMatchField(_ app: XCUIApplication) -> XCUIElement {
+        let advanced = app.buttons["区域、边界与叠加层"].firstMatch
+        if !advanced.isHittable { app.collectionViews["frame-edit-form"].swipeUp() }
+        advanced.tap()
+        let match = app.textFields["match-field"]
+        let form = app.collectionViews["frame-edit-form"]
+        var upward = true
+        for _ in 0..<8 {
+            if match.exists {
+                let frame = match.frame
+                if match.isHittable && frame.minY > form.frame.minY + 24 && frame.maxY < form.frame.maxY - 100 { return match }
+                upward = frame.midY > form.frame.midY
+            } else {
+                // A full swipe can recycle this cell above the fixed preview.
+                // Recover toward it instead of repeatedly scrolling to the bottom.
+                upward.toggle()
+            }
+            let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: upward ? 0.75 : 0.4))
+            let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: upward ? 0.5 : 0.65))
+            start.press(forDuration: 0.1, thenDragTo: end)
+        }
+        XCTAssertTrue(match.exists && match.isHittable, "局号字段应滚动到固定截图与底部工具栏之间")
+        return match
+    }
     func testFixedPreviewAndFrameIdentity() throws {
         let app = launch()
         capture("01-acquisition")
@@ -52,21 +76,24 @@ final class FrameLabelerUITests: XCTestCase {
     func testKeyboardLandscapeAndDarkAppearance() throws {
         let app = launch()
         openFrame(app)
-        let advanced = app.buttons["区域、边界与叠加层"].firstMatch
-        if !advanced.isHittable { app.swipeUp() }
-        advanced.tap()
-        let match = app.textFields["match-field"]
-        let form = app.collectionViews["frame-edit-form"]
-        for _ in 0..<6 {
-            if match.isHittable && match.frame.midY < app.frame.height * 0.7 { break }
-            form.swipeUp(velocity: .slow)
-        }
+        let match = revealMatchField(app)
         match.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
         match.typeText("sample-match")
         XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
+        XCTAssertEqual(app.buttons["fixed-frame-preview"].value as? String, "sample-1")
         capture("06-keyboard-fixed-image")
         app.buttons["收起键盘"].tap()
+        app.buttons["保存"].tap()
+        app.buttons["下一帧"].tap()
+        let preview = app.buttons["fixed-frame-preview"]
+        expectation(for: NSPredicate(format: "value == %@", "sample-2"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        app.buttons["上一帧"].tap()
+        expectation(for: NSPredicate(format: "value == %@", "sample-1"), evaluatedWith: preview)
+        waitForExpectations(timeout: 10)
+        let restored = revealMatchField(app)
+        XCTAssertEqual(restored.value as? String, "sample-match")
         XCUIDevice.shared.orientation = .landscapeLeft
         XCTAssertTrue(app.buttons["fixed-frame-preview"].isHittable)
         capture("07-landscape")
@@ -101,6 +128,7 @@ final class FrameLabelerUITests: XCTestCase {
         hierarchy.name = "ActivityKit-system-accessibility"
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
+        XCTAssertTrue(springboard.debugDescription.contains("展示样例"), "系统活动应实际呈现，不能只依据请求结果判定成功")
         // The explicit display sample expires after 60 seconds and is excluded from release builds.
         app.activate()
     }
