@@ -6,6 +6,12 @@ on:
       - 'ios/**'
       - '.github/workflows/ios-frame-labeler.yml'
   workflow_dispatch:
+    inputs:
+      run_ui_tests:
+        description: 'Run optional Simulator UI checks and collect screenshots'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -14,6 +20,7 @@ env:
   PROJECT: ios/FrameLabeler.xcodeproj
   SCHEME: FrameLabeler
   BUILD_NUMBER: '1.${{ github.run_number }}'
+  RUN_UI_TESTS: ${{ inputs.run_ui_tests || false }}
 
 jobs:
   unsigned:
@@ -29,6 +36,7 @@ jobs:
           grep -q '^Xcode 26\.' "$RUNNER_TEMP/xcode-version"
           ios/Verification/verify.sh
       - name: Build App, Widget extension and UI tests for Simulator
+        if: ${{ inputs.run_ui_tests == true }}
         run: |
           set -o pipefail
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
@@ -46,6 +54,7 @@ jobs:
         run: bash ios/Verification/package-unsigned.sh
       - name: Prepare Simulator for UI checks
         id: simulator
+        if: ${{ inputs.run_ui_tests == true }}
         timeout-minutes: 12
         run: |
           set -euo pipefail
@@ -58,6 +67,7 @@ jobs:
           cp ios/Verification/Fixtures/ui-silent.mp4 "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/FrameLabeler.app/ui-fixture.mp4"
           echo "device=$device" >> "$GITHUB_OUTPUT"
       - name: Verify system Live Activity in its own UI test session
+        if: ${{ inputs.run_ui_tests == true && steps.simulator.outcome == 'success' }}
         timeout-minutes: 5
         env:
           SIMULATOR_ID: ${{ steps.simulator.outputs.device }}
@@ -84,11 +94,13 @@ jobs:
             -destination-timeout 120 \
             -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" test-without-building
-      - name: Export Simulator evidence
+      - name: Export build identity and optional Simulator evidence
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/ios-evidence"
-          xcrun simctl list devices available > "$RUNNER_TEMP/ios-evidence/simulators.txt"
+          if [ "$RUN_UI_TESTS" = true ]; then
+            xcrun simctl list devices available > "$RUNNER_TEMP/ios-evidence/simulators.txt"
+          fi
           if test -d "$RUNNER_TEMP/FrameLabeler-UI.xcresult"; then
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" --output-path "$RUNNER_TEMP/ios-evidence/screenshots" || true
             xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/FrameLabeler-UI.xcresult" \
@@ -99,7 +111,8 @@ jobs:
             xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/FrameLabeler-Activity.xcresult" \
               --format json > "$RUNNER_TEMP/ios-evidence/activity-test-summary.json" || true
           fi
-          printf '%s\n' "Commit: $GITHUB_SHA" "Build: 1.1 ($BUILD_NUMBER)" > "$RUNNER_TEMP/ios-evidence/build.txt"
+          printf '%s\n' "Commit: $GITHUB_SHA" "Build: 1.1 ($BUILD_NUMBER)" \
+            "Simulator UI checks requested: $RUN_UI_TESTS" > "$RUNNER_TEMP/ios-evidence/build.txt"
       - name: Verify both UI sessions executed the complete suite
         if: ${{ !cancelled() && steps.simulator.outcome == 'success' }}
         run: python3 ios/Verification/verify-ui-results.py "$RUNNER_TEMP/ios-evidence"

@@ -81,12 +81,12 @@ Apple 后台 URLSession 不提供逐跳重定向拒绝回调。App 先沿用原�
 
 ## 界面与验证环境
 
-界面使用原生 SwiftUI NavigationStack、Form、Picker、sheet 和工具栏，按系统深浅色、动态字号与辅助功能显示。主页面及标注 sheet 的截图独立于表单滚动区域，键盘出现时随可用高度缩小，仍可点图放大。同一时刻只有一个标注 sheet，图鉴和槽位选择在其内部导航。模拟器用自制无声样例和隔离目录验证，样例不包含在交付 IPA 中。
+界面使用原生 SwiftUI NavigationStack、Form、Picker、sheet 和工具栏，按系统深浅色、动态字号与辅助功能显示。主页面及标注 sheet 的截图独立于表单滚动区域，键盘出现时随可用高度缩小，仍可点图放大。同一时刻只有一个标注 sheet，图鉴和槽位选择在其内部导航。可选模拟器检查使用自制无声样例和隔离目录，样例不包含在交付 IPA 中。
 
-验证脚本覆盖单次完成事务与帧隔离、合成播放响应的 720p 门槛、未知/低清拒绝与旧缓存兼容、以及既有 v1–v5 契约、公开地址/备轨/刷新、帧时间轴、草稿隔离与恢复、后台任务关联、未知总量/取消/失败收尾和临时文件同步落盘。GitHub Actions 用实际 Xcode 编译 App 与 Widget extension，构建 UI 测试并作 arm64 设备归档。真机锁屏传输、系统终止后唤回、具体签名工具的实时活动支持仍需在用户签名设备上验证。设计与实现记录见 [新版交付记录](Delivery/video-labeling-v2.md)。
+验证脚本覆盖单次完成事务与帧隔离、合成播放响应的 720p 门槛、未知/低清拒绝与旧缓存兼容、以及既有 v1–v5 契约、公开地址/备轨/刷新、帧时间轴、草稿隔离与恢复、后台任务关联、未知总量/取消/失败收尾和临时文件同步落盘。GitHub Actions 默认执行契约检查、App 与 Widget extension 的 arm64 设备归档和 IPA 核验；模拟器 UI 检查仅在手动开启时执行，界面交互由用户试用反馈。真机锁屏传输、系统终止后唤回、具体签名工具的实时活动支持仍需在用户签名设备上验证。设计与实现记录见 [新版交付记录](Delivery/video-labeling-v2.md)。
 
 ## GitHub Actions 打包
 
-任务分支中的 iOS 变更会触发 **iOS Frame Labeler**。工作流使用 macOS 与 Xcode 26 构建 App、Widget extension 和模拟器 UI 测试，再创建 arm64 真机归档并校验 `Payload/FrameLabeler.app`、可执行文件平台及架构。登录 GitHub 后，在成功运行页面底部的 **Artifacts** 下载 `FrameLabeler-unsigned-ipa`，解开外层下载包得到 `FrameLabeler-UNSIGNED.ipa`。也可用 `gh run download RUN_ID -n FrameLabeler-unsigned-ipa` 下载。产物保留 7 天。
+任务分支中的 iOS 变更会触发 **iOS Frame Labeler**。工作流使用 macOS 与 Xcode 26 运行契约检查，创建含 App 与 Widget extension 的 arm64 真机归档并核验 IPA 的构建身份、签名状态、平台及架构，默认跳过模拟器构建、启动和 UI 测试。若要主动运行 UI 检查，可在 **Run workflow** 勾选 `run_ui_tests`。登录 GitHub 后，在成功运行页面底部的 **Artifacts** 下载 `FrameLabeler-unsigned-ipa`，解开外层下载包得到 `FrameLabeler-UNSIGNED.ipa`。也可用 `gh run download RUN_ID -n FrameLabeler-unsigned-ipa` 下载。产物保留 7 天。
 
 该 IPA 未签名，不能直接安装到 iPhone。安装需要另行使用匹配的签名和 provisioning。包内保留 PlugIns/DownloadWidget.appex；重签工具必须同时处理主 App 与 extension 的 bundle id、签名和 provisioning。部分重签工具会移除 extension 或不支持系统功能，可能导致实时活动不可用；本流程不读取签名 secrets，不声称未经签名可直接安装。每次 Actions 使用独立构建号，并写入关联提交身份。
