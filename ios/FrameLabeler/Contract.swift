@@ -411,8 +411,8 @@ struct SparseObservation: Codable, Equatable, Identifiable {
               visibility.map({ value in Choices.visibility.contains { $0.0 == value } }) ?? true,
               (count ?? 0) >= 0,
               (stable_id == nil) == (catalog_version == nil) else { return false }
-        // "不可见" can describe this whole optional field without fabricating
-        // the location of something the annotator cannot see. A confirmed value
+        // "不可见" or "不适用" can describe this whole optional field without
+        // fabricating the location of an unseen or inapplicable item. A confirmed value
         // (or an explicitly empty slot) still needs its identifying position.
         if ["known", "empty"].contains(state), type.locationPrompt != nil && position?.isEmpty != false { return false }
         if state != "known" { return name == nil && stable_id == nil && number == nil && count == nil }

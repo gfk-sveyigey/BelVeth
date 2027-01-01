@@ -19,6 +19,12 @@ enum VerifySheets {
                     "Hidden retained a truth reading, or changing a local choice lost recoverable typing.")
         input.state = "known"
         try require(input.valid && input.prepared?.number == 0, "Re-selecting confirmed lost the local value.")
+        input.state = "not_applicable"
+        try require(input.valid && !input.isConfirmed && !input.preservesLegacyState &&
+                    input.prepared?.state == "not_applicable" && input.prepared?.number == nil && input.reading == "0",
+                    "An inapplicable field was hidden, unmarked, required a value or exported a stale zero.")
+        input.state = "known"
+        try require(input.valid && input.prepared?.number == 0, "Returning from inapplicable lost the local confirmed value.")
         let savedGold = input.prepared!
         var remove = ObservationInput(field:gold,original:savedGold)
         remove.state = "unmarked"
@@ -42,6 +48,24 @@ enum VerifySheets {
         try require(!hidden.valid, "A known repeated item with no identifying position passed.")
         hidden.draft.position = "bench:1/item:1"
         try require(hidden.valid, "A known repeated item with an explicit position was rejected.")
+        for field in ObservationField.groups.flatMap({ $0.1 }) {
+            var absent = ObservationInput(field: field)
+            absent.state = "not_applicable"
+            let records = try Labels().applying([absent]).observations
+            try require(absent.valid && records?.count == 1 && records?.first?.state == "not_applicable" &&
+                        records?.first?.position == nil && records?.first?.number == nil && records?.first?.name == nil,
+                        "An inapplicable category required a fabricated reading/location or disappeared.")
+            let reopened = ObservationInput(field: field, original: records!.first!)
+            try require(reopened.valid && reopened.state == "not_applicable" && !reopened.preservesLegacyState,
+                        "A saved inapplicable field did not reopen as a standard choice.")
+        }
+        var absentItem = ObservationInput(field: item, original: resource)
+        absentItem.state = "not_applicable"
+        try require(absentItem.valid && absentItem.prepared?.id == resource.id &&
+                    absentItem.prepared?.name == nil && absentItem.prepared?.stable_id == nil &&
+                    absentItem.prepared?.catalog_version == nil && absentItem.prepared?.count == nil &&
+                    absentItem.prepared?.owner == resource.owner && absentItem.prepared?.position == resource.position,
+                    "Switching a catalog item to inapplicable leaked a confirmed value or lost record metadata.")
         for state in ["empty","unknown","not_applicable","hidden"] {
             let old = SparseObservation(field:"unit_item",state:state,position:"shop:2",owner:"other",visibility:"partial",note:"保留")
             let legacy = ObservationInput(field:item,original:old)
@@ -82,6 +106,23 @@ enum VerifySheets {
                     "A stale observation overwrote a newer one.")
         let roundtrip = try JSONDecoder().decode(TaskFile.self,from:finished.task.json()).validated()
         try require(roundtrip == finished.task, "Sheet results lost compatibility on export/import.")
-        print("Annotation sheets: unmarked/hidden/confirmed, conditional integer/zero input, legacy metadata, repeated positions, stale-frame guards, cancel isolation and atomic keyboard save/advance verified.")
+
+        var absentGold = ObservationInput(field: gold, original: savedGold)
+        absentGold.state = "not_applicable"
+        var absentXP = ObservationInput(field: ObservationField.byID["hud_xp_current"]!)
+        absentXP.state = "not_applicable"
+        var loading = try baseline.applying([absentGold, absentXP])
+        loading.game_state = "loading"; loading.phase = "loading"; loading.view = "not_applicable"
+        let (loadingSaved, loadingOutcome) = try workspace.applyingSheet(loading,baseline:baseline,expectedID:first.id,evidence:evidence,cid:clip.cid,advance:true)
+        let loadingRoundtrip = try JSONDecoder().decode(TaskFile.self,from:loadingSaved.task.json()).validated()
+        let loadingRecords = loadingRoundtrip.results?[first.id]?.labels?.observations ?? []
+        try require(loadingOutcome == .next && loadingRoundtrip.results?[first.id]?.labels?.game_state == "loading" &&
+                    loadingRecords.filter { ["hud_gold", "hud_xp_current"].contains($0.field) }.allSatisfy { $0.state == "not_applicable" && $0.number == nil } &&
+                    loadingRecords.count == 3 && loadingRoundtrip.results?[second.id] == neighborMark &&
+                    workspace.task.results?[first.id] == originalMark,
+                    "Loading-screen inapplicable gold/XP did not survive save/advance/export, or changed another frame or its source.")
+        let restoredWorkspace = try JSONDecoder().decode(Workspace.self,from:JSONEncoder().encode(loadingSaved))
+        try require(restoredWorkspace.task == loadingSaved.task, "Inapplicable observations were lost on workspace restoration.")
+        print("Annotation sheets: unmarked/inapplicable/hidden/confirmed, loading-screen gold/XP save/export/reopen, conditional integer/zero input, legacy metadata, repeated positions, stale-frame guards, cancel isolation and atomic keyboard save/advance verified.")
     }
 }

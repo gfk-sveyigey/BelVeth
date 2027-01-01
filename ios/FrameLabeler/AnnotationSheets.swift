@@ -175,6 +175,10 @@ struct AnnotationSheet: View {
     }
 
     @ViewBuilder private func observations(_ group: Int) -> some View {
+        Section {
+            Text("当前场景没有的项目选“不适用”；适用但被遮挡或看不清的项目选“不可见”。")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
         ForEach(ObservationField.groups[group].1.filter { search.isEmpty || $0.title.localizedStandardContains(search) }) { field in
             Section {
                 ForEach(inputs.indices.filter { inputs[$0].field.id == field.id }, id: \.self) { index in
@@ -284,9 +288,9 @@ private struct ObservationInputRow: View {
     var body: some View {
         Group {
             Picker(field.title, selection: $input.state) {
-                Text("未标").tag("unmarked")
-                Text("不可见").tag("hidden")
-                Text("可确认").tag("known")
+                ForEach(ObservationInput.selectableStates, id: \.self) { state in
+                    Text(SparseObservation.stateTitle(state)).tag(state)
+                }
                 if input.preservesLegacyState { Text(SparseObservation.stateTitle(input.state)).tag(input.state) }
             }
             .pickerStyle(.menu)

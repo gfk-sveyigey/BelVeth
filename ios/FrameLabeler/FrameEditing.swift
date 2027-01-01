@@ -63,6 +63,8 @@ extension Workspace {
 // A sheet works on a local copy. "未标" means no observation, including when
 // clearing an older record; it never creates a false zero or an unknown truth.
 struct ObservationInput: Equatable, Identifiable {
+    static let selectableStates = ["unmarked", "not_applicable", "hidden", "known"]
+
     let id: UUID
     let original: SparseObservation?
     var draft: SparseObservation
@@ -82,7 +84,7 @@ struct ObservationInput: Equatable, Identifiable {
 
     var field: ObservationField { ObservationField.byID[draft.field]! }
     var isConfirmed: Bool { state == "known" }
-    var preservesLegacyState: Bool { !["unmarked", "hidden", "known"].contains(state) }
+    var preservesLegacyState: Bool { !Self.selectableStates.contains(state) }
     var valid: Bool {
         if state == "unmarked" { return true }
         if let original, prepared == original { return original.valid }
