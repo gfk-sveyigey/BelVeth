@@ -1,0 +1,123 @@
+{
+  "inspection_date": "2027-01-01",
+  "scope": "仅检查已在本机的缓存，不访问 Actions 或凭据",
+  "feature_commit": "7670e8815b294414d05c7ec7f2872bbb8d6c96da",
+  "matching_feature_ipa_found": false,
+  "ipas": [
+    {
+      "local_path": "/tmp/belveth-final-ipa.c1NISf/FrameLabeler-UNSIGNED.ipa",
+      "size": 250461,
+      "sha256": "835d555930c3824ec515626114647ded9ddb6ca3d8091f08ef19f5f57e807343",
+      "zip_crc_ok": true,
+      "bundle_id": "org.belveth.FrameLabeler",
+      "version": "1.0",
+      "build": "1",
+      "embedded_commit": null,
+      "cpu_type": "0x100000c",
+      "build_platforms": [
+        {
+          "platform": 2,
+          "minimum_os": "26.0.0",
+          "sdk": "26.5.0"
+        }
+      ],
+      "signature_commands": [],
+      "signature_directory": false,
+      "embedded_profile": false,
+      "widget_extensions": [],
+      "supports_live_activities": null
+    },
+    {
+      "local_path": "/tmp/belveth-gallery-ipa.OYcyFq/FrameLabeler-UNSIGNED.ipa",
+      "size": 321777,
+      "sha256": "a669437e74e3e2b0bd4b7952dd59de323b78763a730ff2bf40cc8f9ce333726a",
+      "zip_crc_ok": true,
+      "bundle_id": "org.belveth.FrameLabeler",
+      "version": "1.0",
+      "build": "1",
+      "embedded_commit": null,
+      "cpu_type": "0x100000c",
+      "build_platforms": [
+        {
+          "platform": 2,
+          "minimum_os": "26.0.0",
+          "sdk": "26.5.0"
+        }
+      ],
+      "signature_commands": [],
+      "signature_directory": false,
+      "embedded_profile": false,
+      "widget_extensions": [],
+      "supports_live_activities": null
+    },
+    {
+      "local_path": "/tmp/belveth-https-ipa.LnmEgK/FrameLabeler-UNSIGNED.ipa",
+      "size": 336417,
+      "sha256": "a75b503dbc429ece5c142c933d60d862178244f4f4115e32ec2e8f08b181a41a",
+      "zip_crc_ok": true,
+      "bundle_id": "org.belveth.FrameLabeler",
+      "version": "1.0",
+      "build": "1",
+      "embedded_commit": null,
+      "cpu_type": "0x100000c",
+      "build_platforms": [
+        {
+          "platform": 2,
+          "minimum_os": "26.0.0",
+          "sdk": "26.5.0"
+        }
+      ],
+      "signature_commands": [],
+      "signature_directory": false,
+      "embedded_profile": false,
+      "widget_extensions": [],
+      "supports_live_activities": null
+    },
+    {
+      "local_path": "/tmp/belveth-ipa.BKJ5ni/FrameLabeler-UNSIGNED.ipa",
+      "size": 240663,
+      "sha256": "273dd01eb8fa3445d880f00c4911046924d946bb7ddf357dfe8ef12555686b37",
+      "zip_crc_ok": true,
+      "bundle_id": "org.belveth.FrameLabeler",
+      "version": "1.0",
+      "build": "1",
+      "embedded_commit": null,
+      "cpu_type": "0x100000c",
+      "build_platforms": [
+        {
+          "platform": 2,
+          "minimum_os": "26.0.0",
+          "sdk": "26.5.0"
+        }
+      ],
+      "signature_commands": [],
+      "signature_directory": false,
+      "embedded_profile": false,
+      "widget_extensions": [],
+      "supports_live_activities": null
+    },
+    {
+      "local_path": "/tmp/bv-dns-frame-ipa.upHRCA/FrameLabeler-UNSIGNED.ipa",
+      "size": 350322,
+      "sha256": "9f714ab53bcf6a60ecce98af1b6630cf6c14acf6ecceaf68d0a0deba02684372",
+      "zip_crc_ok": true,
+      "bundle_id": "org.belveth.FrameLabeler",
+      "version": "1.0",
+      "build": "1",
+      "embedded_commit": null,
+      "cpu_type": "0x100000c",
+      "build_platforms": [
+        {
+          "platform": 2,
+          "minimum_os": "26.0.0",
+          "sdk": "26.5.0"
+        }
+      ],
+      "signature_commands": [],
+      "signature_directory": false,
+      "embedded_profile": false,
+      "widget_extensions": [],
+      "supports_live_activities": null
+    }
+  ]
+}

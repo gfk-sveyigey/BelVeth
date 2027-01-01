@@ -1,0 +1,47 @@
+{
+  "commit": "02b1c0e6d40c707eaef95d00e9c8258a226ef414",
+  "version": "1.1",
+  "build": "1.17",
+  "run_id": 53055755564,
+  "artifact_id": 18367277494,
+  "material": "自制无声验证视频；隔离验证目录；原始运行截图未修改",
+  "limitations": "不属于 7670e88；不证明键盘、切帧、重标或实时活动已通过",
+  "screenshots": [
+    {
+      "file": "09-accessibility-largest-text.png",
+      "original_file": "029B72D4-C099-4913-BE4E-6B371F58905D.png",
+      "original_name": "09-accessibility-largest-text_0_7B5D3415-E7D0-4B00-BEC8-808D5AA4EF5C.png",
+      "test": "FrameLabelerUITests/testAccessibilityTextSize()",
+      "device": "iPhone 17 Pro",
+      "sha256": "db2c1914600555f499f444bea28feadfbca6cc619e9e4397f1f402fcffbf84ec",
+      "failure_attachment": false
+    },
+    {
+      "file": "03-form-scrolled.png",
+      "original_file": "F12BB158-5BDA-4BB9-9A6C-FFE0DCC6D06A.png",
+      "original_name": "03-form-scrolled-fixed-image_0_3ADFBD46-903F-4ECE-8314-2E4EFB4F4297.png",
+      "test": "FrameLabelerUITests/testFixedPreviewAndFrameIdentity()",
+      "device": "iPhone 17 Pro",
+      "sha256": "b9453a8f3cad8663a2148925bdcdbc49bfff21fd2470a1f2beec16b4e3496661",
+      "failure_attachment": false
+    },
+    {
+      "file": "02-annotation.png",
+      "original_file": "C71461D5-CBB3-4FBE-8911-A0CE362CB693.png",
+      "original_name": "02-annotation_0_3A86B2C2-BCE5-43BE-B15F-DE58D1426DFA.png",
+      "test": "FrameLabelerUITests/testFixedPreviewAndFrameIdentity()",
+      "device": "iPhone 17 Pro",
+      "sha256": "f9dab01cb6bcea24ba6d6c4eeaa5f0b584b42ccafa0c295f80274be61312758c",
+      "failure_attachment": false
+    },
+    {
+      "file": "01-acquisition.png",
+      "original_file": "FB5E8218-E86B-444C-B8A4-0C28FD1FA61B.png",
+      "original_name": "01-acquisition_0_C4CBBC25-7E7F-4AC5-ADCF-2D406FFEFC4A.png",
+      "test": "FrameLabelerUITests/testFixedPreviewAndFrameIdentity()",
+      "device": "iPhone 17 Pro",
+      "sha256": "a30898ff23042669ab4984adeaf8197488f016295707334192192fd732847bd6",
+      "failure_attachment": false
+    }
+  ]
+}

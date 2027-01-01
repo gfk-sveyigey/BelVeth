@@ -1,6 +1,6 @@
 # iOS 视频获取与逐帧标注改版交付
 
-工作起点：2026-12-31，干净工作树 `0973c44`。功能分支 `Aholic/ios-download-labeling-v2`，未回退既有代码，不涉及此前已结束的 DNS 调查。IPA 面向用户自行重签安装，主 App 和实时活动 extension 均保留。
+工作起点：2026-12-31，干净工作树 `0973c44`。功能分支 `Aholic/ios-download-labeling-v2`，未回退既有代码，不涉及此前已结束的 DNS 调查。改版功能提交为 `7670e8815b294414d05c7ec7f2872bbb8d6c96da`；2027-01-01 通过标准 Git 核对，远端该功能分支与本地提交一致。下述交付资料修订不改变 App 或 extension 源码。目标无签名 IPA 供用户自行重签，必须同时保留并签名主 App 与实时活动 extension；与功能提交匹配的实包尚待取得。
 
 ## Apple design 精简审阅与布局计划
 
@@ -75,4 +75,56 @@
 
 ## 验证与交付状态
 
-构建与截图链接、最终提交和剩余真机条件在验证结束后补齐。本地环境为 Linux，没有 Xcode/Swift 工具链；本地仅执行 git 差异、XML/plist、shell 与自制静音素材检查，原生编译和运行结果必须来自 macOS Actions。
+**代码已经推送；新版实包与完整原生 UI 验收尚未完成。** 这两项状态不能混用。获取页、帧列表、固定截图编辑页、自动草稿、逐帧重标/撤销、实际字节进度、系统后台传输和独立 ActivityKit extension 均已实现。没有新增 DNS 放行策略，也没有用展示样例替代真实下载进度。
+
+本机为 Linux，没有 Xcode；已使用本机现存 Swift 6.1.2 在 `7670e88` 执行 `ios/Verification/verify.sh`，结果成功。覆盖旧契约、共享下载、账本/文件恢复、未知总量、取消/失败后迟到回调、重标前保留正式结果、清空撤销、邻帧隔离及截图身份核对；本次整理复用该结果，不重复跑相同检查。Linux 检查不代表 SwiftUI/ActivityKit 的原生构建或系统锁屏传输实测。
+
+### 已有构建记录
+
+以下来自本机已保存的 Actions 日志、下载清单和真实截图，没有重新访问在线 Actions。
+
+| 提交 / 构建 | 已确认 | 尚未确认 |
+| --- | --- | --- |
+| `7670e88` / [run 53057369749](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53057369749) | 本地与 Git 远端功能提交一致 | 缺该 run 的完成日志、IPA 与模拟器证据，不能报告成功或失败 |
+| `b7b221a` / 1.1 (1.20) / [run 53056848537](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53056848537) | 缓存 checkout 日志核对提交；Xcode 26.6 主 App、Widget 和 UI tests 模拟器编译、arm64 设备归档、打包及原生临时文件落盘/回执/重建/清理验证成功 | UI 步骤在模拟器 `bootstatus` 300 秒超时，尚未执行本轮 UI 断言；IPA 上传日志存在，但本机未保存该实包 |
+| `02b1c0e` / 1.1 (1.17) / [run 53055755564](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53055755564) | 实际获取页、固定截图、表单滚动后和最大辅助字号画面；大字号 UI 用例通过 | 切帧身份断言与键盘焦点步骤曾失败，后续已有修订，仍缺成功重跑；Home 截图未见活动，不能宣称 ActivityKit 展示通过 |
+
+`b7b221a` 的[无签名 IPA 下载入口](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53056848537/artifacts/18368276045)由缓存上传日志确认，尚未重新下载复核。相较该构建，`7670e88` 修改的是 DEBUG 活动展示样例、UI 测试、模拟器启动配置和说明，未改变 Release 下载与标注逻辑；构建身份仍不相同，不能把该链接当作 `7670e88` 的实包。已完成帧的稳定 ID 断言及点击前把文字框滚离底部浮动工具栏的修订在 `b7b221a`；`7670e88` 进一步把展示样例与生产活动恢复分开，并明确显示请求结果。
+
+### 已整理的真实界面证据
+
+以下四张原始运行截图均为 **`02b1c0e`，1.1 (1.17)，iPhone 17 Pro**，使用自制无声视频及隔离验证目录。画面没有重新绘制；[来源清单与 SHA-256](evidence-02b1c0e/manifest.json)记录原始附件名称和用例。原始[模拟器证据 artifact](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53055755564/artifacts/18367277494)由本机缓存的上传日志关联。
+
+| 获取视频 | 标注当前帧 |
+| --- | --- |
+| ![独立获取页](evidence-02b1c0e/01-acquisition.png) | ![截图在表单外的标注页](evidence-02b1c0e/02-annotation.png) |
+
+| 表单滚动后，同一截图仍固定 | 最大辅助字号 |
+| --- | --- |
+| ![滚动表单后仍显示同一截图](evidence-02b1c0e/03-form-scrolled.png) | ![大字号下截图和可滚动表单](evidence-02b1c0e/09-accessibility-largest-text.png) |
+
+这些图不能证明 `7670e88` 的键盘、横屏、切帧、重标或实际活动展示已经通过。原生后台文件持久化验证手动驱动 URLSession delegate，没有进行系统后台网络传输；锁屏/进程被系统终止后的传输恢复、ActivityKit 生产请求/更新/结束/去重与深链，以及用户重签工具能否保留 extension 仍需具备正确签名的真机验证。
+
+### 本机可交付的旧 IPA
+
+2027-01-01 检查本机现存 5 个 IPA 和一份历史 xcarchive，均为 **1.0 (1)**，只有主 App，没有 WidgetKit extension、实时活动支持键或内嵌构建提交。5 个 IPA 的 ZIP CRC、arm64 Mach-O 和 iOS 平台检查通过，没有签名 load command、`_CodeSignature` 或 provisioning；详细身份见[本机 IPA 检查清单](local-ipa-inspection.json)。这些包均不含本轮独立页面、后台下载及实时活动改版。
+
+保留的较新历史包为本机 `/tmp/bv-dns-frame-ipa.upHRCA/FrameLabeler-UNSIGNED.ipa`，350,322 字节，SHA-256：
+
+```text
+9f714ab53bcf6a60ecce98af1b6630cf6c14acf6ecceaf68d0a0deba02684372
+```
+
+历史下载记录关联 [run 53038367217](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53038367217) / [artifact 18360820427](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53038367217/artifacts/18360820427)，构建 head 为 `0d011ab30daca248dbc314f9c7b93b88f44fc695`；本轮未重新查询在线状态或可用期限。旧包没有内嵌提交，身份应结合原始下载记录与上述文件摘要核对，不能用同为 1.0 (1) 区分历史包。此包可供用户沿用旧功能并自行重签，不能作为新版验收包，也不能未经签名直接安装。没有把 IPA 推入 Git 或另建 artifact 分支。
+
+### 完成新版核验所缺的外部输入
+
+当前唯一阻碍原生交付闭环的是：**本机缺与功能提交 `7670e88` 对应的原生构建输出文件**。标准 Git 已确认源码推送成功；Git 不读取 Actions artifact。本轮未把 `gh` 登录作为 Git 的先决条件，也未提取 Git 凭据调用 API、改用其他下载服务或重复索要登录。
+
+需要能够访问该运行产物的一方，将 run `53057369749` 的以下文件放入此工作区或本机可读目录：
+
+1. `FrameLabeler-unsigned-ipa` 原始 artifact ZIP，内含 `FrameLabeler-UNSIGNED.ipa`。
+2. `FrameLabeler-simulator-evidence` 原始 artifact ZIP，保留 `build.txt`、截图和附件清单。
+3. 同一 run 的完成日志 ZIP 或 Xcode 结果，能够核对 checkout 提交、各构建步骤和 UI 用例结果；若未产出 IPA，应提供失败日志以便修复和重建。
+
+取得这些文件后，可离线核对主 App 与 extension 的构建号、`BelVethBuildCommit`、iOS arm64 平台、无签名状态、未混入测试样例，并按日志处理真正的 UI 断言或启动问题。若需重建，可继续用现有功能分支和标准 Git 推送触发既有工作流；无需新增下载渠道。真机签名/设备验证是之后的系统能力验收条件，源码、模拟器或无签名归档不能替代。
