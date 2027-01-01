@@ -52,6 +52,39 @@ import AVFoundation
                 guard error.localizedDescription.contains("低于 720p") else { throw error }
             }
         }
+        for name in ["progressive720", "progressive-offset720", "progressive-vfr720"] {
+            let source = root.appendingPathComponent(name + ".mp4")
+            let destination = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+            defer { try? FileManager.default.removeItem(at: destination) }
+            let prepared = try await RemoteVideoValidation.prepare(at: source, videoOnly: destination)
+            let outputAudio = try await AVURLAsset(url: prepared.url).loadTracks(withMediaType: .audio)
+            guard prepared.url == destination, prepared.dimensions == verified, outputAudio.isEmpty else {
+                throw LabelError("Progressive MP4 was not converted to a verified 1280x720 video-only file.")
+            }
+            let times: [Int64] = name == "progressive-offset720" ? [740, 1100, 1340] : [240, 600, 840]
+            for time in times {
+                let before = try await FrameDecoder.decode(source, at: time, cid:nil, videoOnly:false)
+                let after = try await FrameDecoder.decode(prepared.url, at: time, cid:nil, videoOnly:true)
+                guard before.evidence.pixel_sha256 == after.evidence.pixel_sha256,
+                      abs(before.evidence.pts_ms - after.evidence.pts_ms) < 0.001 else {
+                    throw LabelError("Progressive video extraction changed original pixels or PTS in \(name) at \(time).")
+                }
+            }
+            print("\(name): original 1280x720 pixels and PTS retained; working file has no audio.")
+        }
+        let silentTarget = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        let untouched = try await RemoteVideoValidation.prepare(at: hd, videoOnly: silentTarget)
+        guard untouched.url == hd, !FileManager.default.fileExists(atPath:silentTarget.path) else {
+            throw LabelError("An already video-only download was unnecessarily re-exported.")
+        }
+        let lowTarget = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        defer { try? FileManager.default.removeItem(at:lowTarget) }
+        do {
+            _ = try await RemoteVideoValidation.prepare(at:root.appendingPathComponent("progressive-low.mp4"),videoOnly:lowTarget)
+            throw LabelError("A low-resolution MP4 declared as 720p was accepted.")
+        } catch {
+            guard error.localizedDescription.contains("低于 720p"), !FileManager.default.fileExists(atPath:lowTarget.path) else { throw error }
+        }
         print("720p self-made silent media: file validation and copied download frame retain 1280x720; actual low-resolution files and decoded frames are rejected.")
         print("VFR: manual preview preserves actual PTS. Offset: presentation range is respected.")
     }

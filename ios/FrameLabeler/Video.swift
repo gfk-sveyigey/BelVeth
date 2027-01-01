@@ -135,13 +135,16 @@ final class Bilibili {
     }
 
     func publishedVideoURLs(bvid: String, cid: Int64) async throws -> [URL] {
-        let play: BilibiliVideoQuality.PlayInfo = try await api("/x/player/playurl", [
-            .init(name: "bvid", value: bvid), .init(name: "cid", value: String(cid)),
-            .init(name: "qn", value: "80"), .init(name: "fnval", value: "16")
-        ])
-        // Audio and muxed representations are never eligible. Check the actual
-        // response dimensions even when the platform silently downgrades qn=80.
-        return try BilibiliVideoQuality.candidates(in: play)
+        func play(fnval: String) async throws -> BilibiliVideoQuality.PlayInfo {
+            try await api("/x/player/playurl", [
+                .init(name: "bvid", value: bvid), .init(name: "cid", value: String(cid)),
+                .init(name: "qn", value: "80"), .init(name: "fnval", value: fnval)
+            ])
+        }
+        return try await BilibiliVideoQuality.publishedCandidates(
+            dash: { try await play(fnval: "16") },
+            progressive: { try await play(fnval: "0") }
+        )
     }
 
     func prepareBackground(_ url: URL, bvid: String) async throws -> (URLRequest, Int64?) {
@@ -238,9 +241,10 @@ final class Bilibili {
             throw LabelError("视频轨格式错误：服务器未返回 MP4 视频轨。")
         }
         try Task.checkCancellation()
-        try FileManager.default.moveItem(at: temporary, to: target)
         do {
-            _ = try await RemoteVideoValidation.dimensions(at: target)
+            let prepared = try await RemoteVideoValidation.prepare(at: temporary, videoOnly: target)
+            try Task.checkCancellation()
+            if prepared.url != target { try FileManager.default.moveItem(at: prepared.url, to: target) }
         } catch {
             try? FileManager.default.removeItem(at: target)
             try Task.checkCancellation()
@@ -350,6 +354,67 @@ enum FrameDecoder {
 
 // Validate the completed media before accepting it into the shared download cache.
 enum RemoteVideoValidation {
+    // The system download can be an independent track or a progressive MP4.
+    // Cache/decoding always receive just the original video track. Passthrough
+    // preserves encoded pixels; inserting at the original start preserves PTS.
+    static func prepare(at source: URL, videoOnly destination: URL) async throws -> (url: URL, dimensions: VideoDimensions) {
+        let asset = AVURLAsset(url: source)
+        let videos = try await asset.loadTracks(withMediaType: .video)
+        let audio = try await asset.loadTracks(withMediaType: .audio)
+        let playable = try await asset.load(.isPlayable)
+        let protected = try await asset.load(.hasProtectedContent)
+        guard videos.count == 1, let track = videos.first, playable, !protected else {
+            throw LabelError("服务器未返回可解码的单视频轨媒体。")
+        }
+        let size = try await track.load(.naturalSize)
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0,
+              size.width < 100_000, size.height < 100_000 else {
+            throw LabelError("下载视频缺少有效尺寸，无法确认 720p。" + BilibiliVideoQuality.nextStep)
+        }
+        let originalDimensions = VideoDimensions(width: Int(size.width.rounded()), height: Int(size.height.rounded()))
+        try BilibiliVideoQuality.require(originalDimensions)
+        if audio.isEmpty { return (source, try await dimensions(at: source)) }
+
+        guard source != destination, !FileManager.default.fileExists(atPath: destination.path) else {
+            throw LabelError("视频轨处理目标已存在，未覆盖原文件。")
+        }
+        var keep = false
+        defer { if !keep { try? FileManager.default.removeItem(at: destination) } }
+        let range = try await track.load(.timeRange)
+        guard range.start.isNumeric, range.end.isNumeric, range.duration.seconds > 0,
+              CMTimeCompare(range.start, .zero) >= 0 else {
+            throw LabelError("无法保持此 MP4 的原视频时间轴。")
+        }
+        let composition = AVMutableComposition()
+        guard let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else {
+            throw LabelError("无法建立无音频视频轨。")
+        }
+        try video.insertTimeRange(range, of: track, at: range.start)
+        video.preferredTransform = try await track.load(.preferredTransform)
+        guard let exporter = AVAssetExportSession(asset: composition, presetName: AVAssetExportPresetPassthrough) else {
+            throw LabelError("此 MP4 不支持保留原画质提取视频轨。")
+        }
+        try Task.checkCancellation()
+        try await withTaskCancellationHandler {
+            try await exporter.export(to: destination, as: .mp4)
+        } onCancel: {
+            exporter.cancelExport()
+        }
+        try Task.checkCancellation()
+        let verified = try await dimensions(at: destination)
+        guard verified == originalDimensions else {
+            throw LabelError("提取后的视频尺寸与原片不一致，未作为原画质视频使用。")
+        }
+        let outputTrack = try await AVURLAsset(url: destination).loadTracks(withMediaType: .video)[0]
+        let outputRange = try await outputTrack.load(.timeRange)
+        guard abs(CMTimeSubtract(outputRange.start, range.start).seconds) <= 0.001,
+              abs(CMTimeSubtract(outputRange.end, range.end).seconds) <= 0.001 else {
+            throw LabelError("提取后的视频时间轴发生偏移，未替换原视频或标注。")
+        }
+        keep = true
+        return (destination, verified)
+    }
+
     static func dimensions(at url: URL) async throws -> VideoDimensions {
         let asset = AVURLAsset(url: url)
         let videos = try await asset.loadTracks(withMediaType: .video)

@@ -7,7 +7,7 @@ enum DownloadPhase: String, Codable {
         switch self {
         case .resolving: "解析片源"
         case .downloading: "下载视频"
-        case .verifying: "校验视频"
+        case .verifying: "处理并校验"
         case .ready: "获取完成"
         case .failed: "获取失败"
         case .cancelled: "已取消"

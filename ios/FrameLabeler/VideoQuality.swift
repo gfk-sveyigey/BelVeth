@@ -36,8 +36,16 @@ enum BilibiliVideoQuality {
             }
             var video: [Track]?
         }
+        struct Progressive: Decodable {
+            var order: Int?
+            var url: String?
+            var backup_url: [String]?
+        }
         var quality: Int?
+        var format: String?
+        var video_codecid: Int?
         var dash: Dash?
+        var durl: [Progressive]?
     }
 
     static func candidates(in play: PlayInfo) throws -> [URL] {
@@ -61,7 +69,7 @@ enum BilibiliVideoQuality {
             if compatible.contains(where: { $0.dimensions == nil }) {
                 detail = "播放响应缺少可用视频轨的完整尺寸，无法确认达到 720p，未下载未知清晰度视频。"
             } else if let largest = compatible.compactMap(\.dimensions).max(by: { min($0.width, $0.height) < min($1.width, $1.height) }), !largest.meetsMinimum {
-                detail = "当前播放响应最高仅提供 \(largest.description)，低于 720p，未降清晰度下载；原片或当前公开访问权限可能限制清晰度。"
+                detail = "独立视频轨响应最高仅提供 \(largest.description)，低于 720p，未降清晰度下载。"
             } else if !eligible.isEmpty {
                 detail = "720p 及以上视频轨未提供合格的 HTTPS 下载地址。"
             } else {
@@ -70,6 +78,47 @@ enum BilibiliVideoQuality {
             throw LabelError(detail + nextStep)
         }
         return urls
+    }
+
+    // A public DASH response can contain only 480p even when the same play API
+    // offers a 720p progressive MP4. Its quality label is only a candidate hint:
+    // downloaded pixels and the extracted video-only file must still be verified.
+    static func progressiveCandidates(in play: PlayInfo) throws -> [URL] {
+        guard let quality = play.quality, quality >= 64,
+              play.format?.hasPrefix("mp4") == true, play.video_codecid == 7 else {
+            throw LabelError("MP4 播放响应未提供标明 720p 及以上的兼容视频；未降清晰度下载。" + nextStep)
+        }
+        guard let parts = play.durl, parts.count == 1, let part = parts.first,
+              part.order == nil || part.order == 1 else {
+            throw LabelError("高清 MP4 响应不是可保持原时间轴的单文件，未拼接未知分段。" + nextStep)
+        }
+        var seen = Set<URL>()
+        let urls = ([part.url ?? ""] + (part.backup_url ?? [])).compactMap { address -> URL? in
+            guard let url = URL(string: address), BilibiliHosts.secure(url),
+                  let host = url.host, PublicMediaHost.eligibleName(host), seen.insert(url).inserted else { return nil }
+            return url
+        }
+        guard !urls.isEmpty else {
+            throw LabelError("高清 MP4 未提供合格的 HTTPS 下载地址。" + nextStep)
+        }
+        return urls
+    }
+
+    static func publishedCandidates(
+        dash: () async throws -> PlayInfo,
+        progressive: () async throws -> PlayInfo
+    ) async throws -> [URL] {
+        // An API/access failure propagates; it is not a reason to change identities
+        // or try another route. Only a successful response lacking eligible tracks
+        // makes us ask that same public API for its progressive representation.
+        let play = try await dash()
+        do { return try candidates(in: play) }
+        catch {
+            let dashReason = error.localizedDescription
+            let mp4 = try await progressive()
+            do { return try progressiveCandidates(in: mp4) }
+            catch { throw LabelError(dashReason + "\nMP4 候选：" + error.localizedDescription) }
+        }
     }
 
     static func require(_ dimensions: VideoDimensions) throws {

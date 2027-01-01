@@ -295,21 +295,27 @@ final class DownloadManager: ObservableObject {
                 let dns = await Task.detached { PublicMediaHost.resolve(canonical.host ?? "") }.value
                 guard dns.usable else { throw MediaCandidateFailure.retry("下载后地址复核：\(dns.description)") }
                 let staged = transport.stagedURL(receipt.attempt)
-                let dimensions: VideoDimensions
-                do { dimensions = try await RemoteVideoValidation.dimensions(at: staged) }
+                let extracted = staged.appendingPathExtension("video.mp4")
+                // A durable incoming file/receipt allows extraction to start again
+                // after a system interruption. Never reuse an unfinished export.
+                try? FileManager.default.removeItem(at: extracted)
+                defer { try? FileManager.default.removeItem(at: extracted) }
+                let prepared: (url: URL, dimensions: VideoDimensions)
+                do { prepared = try await RemoteVideoValidation.prepare(at: staged, videoOnly: extracted) }
                 catch { throw MediaCandidateFailure.retry(error.localizedDescription) }
                 try Task.checkCancellation()
                 guard ledger.jobs[id]?.accepts(receipt.attempt) == true else { return }
                 let filename = job.id.uuidString + "-" + UUID().uuidString + ".mp4"
                 let final = directory.appending(path: filename)
-                // Copy keeps the durable incoming file until the ledger is committed.
-                try FileManager.default.copyItem(at: staged, to: final)
+                // Keep the durable incoming file until the ledger is committed.
+                if prepared.url == staged { try FileManager.default.copyItem(at: staged, to: final) }
+                else { try FileManager.default.moveItem(at: prepared.url, to: final) }
                 let bytes = (try final.resourceValues(forKeys: [.fileSizeKey])).fileSize ?? 0
                 guard change(id, { job in
                     if let previous = job.filename, previous != filename {
                         job.previousFilenames = (job.previousFilenames ?? []) + [previous]
                     }
-                    job.verifiedDimensions = dimensions
+                    job.verifiedDimensions = prepared.dimensions
                     job.verifiedQualityPolicy = BilibiliVideoQuality.policyVersion
                     job.filename = filename; job.received = Int64(bytes); job.expected = Int64(bytes)
                     job.finish(.ready)
