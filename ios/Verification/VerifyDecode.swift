@@ -8,6 +8,18 @@ import AVFoundation
             let source = root.appendingPathComponent(name + ".mp4")
             let all = try await FrameSampler.timestamps(source, plan: FrameSamplingPlan(mode: .everyFrame))
             let interval = try await FrameSampler.timestamps(source, plan: FrameSamplingPlan(interval_ms: 200))
+            FileHandle.standardError.write(Data("Automatic sampling \(name): count=\(all.count), first=\(all.first ?? -1), last=\(all.last ?? -1) ms\n".utf8))
+            // Independent, known fixture presentation times; do not let the
+            // sampler and decoder silently agree on a shifted or truncated list.
+            let expected: [Int64]
+            switch name {
+            case "cfr24": expected = (0..<24).map { (Int64($0) * 1000 + 23) / 24 }
+            case "cfr25": expected = (0..<25).map { Int64($0) * 40 }
+            case "cfr2997": expected = (0..<30).map { (Int64($0) * 1001 + 29) / 30 }
+            case "vfr": expected = [0, 42, 500, 834, 959]
+            default: expected = (0..<25).map { 250 + Int64($0) * 40 }
+            }
+            guard all == expected else { throw LabelError("Mapped sample timeline mismatch in \(name): \(all), expected \(expected).") }
             guard !all.isEmpty, all == Array(Set(all)).sorted(),
                   interval == (try FrameSamplingPlan(interval_ms: 200).selecting(all)) else {
                 throw LabelError("Automatic timestamps did not reflect the source sample timing in \(name).")

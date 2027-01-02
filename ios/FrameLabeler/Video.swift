@@ -266,6 +266,7 @@ enum FrameSampler {
             let tracks = try await asset.loadTracks(withMediaType: .video)
             guard tracks.count == 1, let track = tracks.first else { throw LabelError("需要一条可辨认的主视频轨。") }
             let range = try await track.load(.timeRange)
+            let segments = try await track.load(.segments).filter { !$0.isEmpty }
             guard range.start.isNumeric, range.end.isNumeric, range.duration.seconds > 0 else {
                 throw LabelError("无法读取视频的真实时间轴。")
             }
@@ -275,7 +276,6 @@ enum FrameSampler {
             output.alwaysCopiesSampleData = false
             guard reader.canAdd(output) else { throw LabelError("此视频无法自动读取帧时间，请改用手动时间戳。") }
             reader.add(output)
-            reader.timeRange = range
             guard reader.startReading() else { throw reader.error ?? LabelError("无法开始读取视频时间轴。") }
             defer { if reader.status == .reading { reader.cancelReading() } }
             var times = [Int64]()
@@ -288,16 +288,25 @@ enum FrameSampler {
                         guard CMSampleBufferGetSampleTimingInfo(buffer, at: index, timingInfoOut: &info) == 0 else {
                             throw LabelError("视频包含无法读取的帧时间。")
                         }
-                        let pts = info.presentationTimeStamp
-                        guard pts.isNumeric, pts.epoch == 0, CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0 else { continue }
-                        // Keep rational timing exact: floating-point ceil can turn an
-                        // integral PTS such as 280 ms into an unintended 281 ms.
-                        let milliseconds = CMTimeConvertScale(pts, timescale: 1000, method: .roundTowardPositiveInfinity)
-                        guard milliseconds.isNumeric, (0...604_800_000).contains(milliseconds.value),
-                              CMTimeCompare(milliseconds, range.end) < 0 else { continue }
-                        times.append(milliseconds.value)
-                        guard times.count <= (plan.mode == .everyFrame ? 100_001 : 10_000_000) else {
-                            throw LabelError("视频帧数过多，请按间隔取帧或先剪短视频。")
+                        let mediaPTS = info.presentationTimeStamp
+                        guard mediaPTS.isNumeric, mediaPTS.epoch == 0 else { continue }
+                        // Compressed reader samples use the underlying media clock.
+                        // Map each visible edit segment into the asset timeline used
+                        // by AVAssetImageGenerator, including empty leading edits.
+                        for segment in segments {
+                            let mapping = segment.timeMapping
+                            guard CMTimeRangeContainsTime(mapping.source, time: mediaPTS) else { continue }
+                            let pts = CMTimeMapTimeFromRangeToRange(mediaPTS, fromRange: mapping.source, toRange: mapping.target)
+                            guard pts.isNumeric, pts.epoch == 0, CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0 else { continue }
+                            // Keep rational timing exact: floating-point ceil can turn an
+                            // integral PTS such as 280 ms into an unintended 281 ms.
+                            let milliseconds = CMTimeConvertScale(pts, timescale: 1000, method: .roundTowardPositiveInfinity)
+                            guard milliseconds.isNumeric, (0...604_800_000).contains(milliseconds.value),
+                                  CMTimeCompare(milliseconds, range.end) < 0 else { continue }
+                            times.append(milliseconds.value)
+                            guard times.count <= (plan.mode == .everyFrame ? 100_001 : 10_000_000) else {
+                                throw LabelError("视频帧数过多，请按间隔取帧或先剪短视频。")
+                            }
                         }
                     }
                     return true
