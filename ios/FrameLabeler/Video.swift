@@ -336,11 +336,12 @@ enum FrameDecoder {
         let fps = Double(try await track.load(.nominalFrameRate))
         let automatic = Evidence.automaticTolerance(fps: fps)
         let window = restore != nil ? 0 : (previewAt == nil ? automatic : 2000.0)
-        let generator = AVAssetImageGenerator(asset: asset)
-        generator.appliesPreferredTrackTransform = true
-        generator.apertureMode = .encodedPixels
-        generator.maximumSize = .zero // Keep original pixels; preview layout alone scales the image.
         func image(within limit: Double) async throws -> (image: CGImage, actualTime: CMTime) {
+            let generator = AVAssetImageGenerator(asset: asset)
+            generator.appliesPreferredTrackTransform = true
+            generator.apertureMode = .encodedPixels
+            generator.maximumSize = .zero // Preserve source pixels.
+            defer { generator.cancelAllCGImageGeneration() }
             let tolerance = CMTime(seconds: limit / 1000, preferredTimescale: 1_000_000)
             generator.requestedTimeToleranceBefore = tolerance
             generator.requestedTimeToleranceAfter = tolerance
@@ -367,7 +368,7 @@ enum FrameDecoder {
                 // PTS. Prefer that frame before allowing the wider nearest-frame
                 // window used by arbitrary hand-entered timestamps.
                 let preciseWindow = min(automatic, 1.0)
-                if let precise = try? await image(within: preciseWindow),
+                if let precise = try? await image(within: 0),
                    precise.actualTime.isNumeric,
                    abs((precise.actualTime.seconds - target.seconds) * 1000) <= preciseWindow + 0.001 {
                     decoded = precise
@@ -380,7 +381,8 @@ enum FrameDecoder {
             }
         } catch {
             try Task.checkCancellation()
-            throw LabelError("解码未返回图像。可核对容器时间轴或预览其它时间。\(error.localizedDescription)")
+            let failure = error as NSError
+            throw LabelError("解码未返回图像（请求 \(ms) 毫秒）。可核对容器时间轴或预览其它时间。\(failure.domain) \(failure.code)：\(failure.localizedDescription)；\(failure.userInfo[NSUnderlyingErrorKey].map { String(describing: $0) } ?? "")")
         }
         try Task.checkCancellation()
         let pts = decoded.actualTime

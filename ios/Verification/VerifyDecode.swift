@@ -13,7 +13,9 @@ import AVFoundation
                 throw LabelError("Automatic timestamps did not reflect the source sample timing in \(name).")
             }
             for time in all {
-                let decoded = try await FrameDecoder.decode(source, at: time, cid: nil, videoOnly: false)
+                let decoded: DecodedFrame
+                do { decoded = try await FrameDecoder.decode(source, at: time, cid: nil, videoOnly: false) }
+                catch { throw LabelError("Automatic sample decode \(name) at \(time) ms failed: \(error.localizedDescription)") }
                 guard decoded.evidence.validTiming(request: time, schema: 5),
                       abs(decoded.evidence.pts_ms - Double(time)) <= 1.01 else {
                     throw LabelError("A generated integer timestamp did not decode its actual frame in \(name): request=\(time) ms, actual=\(decoded.evidence.pts_ms) ms.")
