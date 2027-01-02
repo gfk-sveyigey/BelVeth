@@ -290,10 +290,12 @@ enum FrameSampler {
                         }
                         let pts = info.presentationTimeStamp
                         guard pts.isNumeric, pts.epoch == 0, CMTimeCompare(pts, range.start) >= 0, CMTimeCompare(pts, range.end) < 0 else { continue }
-                        let milliseconds = ceil(pts.seconds * 1000)
-                        guard milliseconds.isFinite, (0...604_800_000).contains(milliseconds),
-                              milliseconds < range.end.seconds * 1000 else { continue }
-                        times.append(Int64(milliseconds))
+                        // Keep rational timing exact: floating-point ceil can turn an
+                        // integral PTS such as 280 ms into an unintended 281 ms.
+                        let milliseconds = CMTimeConvertScale(pts, timescale: 1000, method: .roundTowardPositiveInfinity)
+                        guard milliseconds.isNumeric, (0...604_800_000).contains(milliseconds.value),
+                              CMTimeCompare(milliseconds, range.end) < 0 else { continue }
+                        times.append(milliseconds.value)
                         guard times.count <= (plan.mode == .everyFrame ? 100_001 : 10_000_000) else {
                             throw LabelError("视频帧数过多，请按间隔取帧或先剪短视频。")
                         }
@@ -356,6 +358,19 @@ enum FrameDecoder {
                    nearby.actualTime.isNumeric,
                    abs((nearby.actualTime.seconds - target.seconds) * 1000) <= automatic + 0.001 {
                     decoded = nearby
+                } else {
+                    try Task.checkCancellation()
+                    decoded = try await image(within: window)
+                }
+            } else if restore == nil {
+                // Generated integer requests are less than 1 ms after the sample
+                // PTS. Prefer that frame before allowing the wider nearest-frame
+                // window used by arbitrary hand-entered timestamps.
+                let preciseWindow = min(automatic, 1.0)
+                if let precise = try? await image(within: preciseWindow),
+                   precise.actualTime.isNumeric,
+                   abs((precise.actualTime.seconds - target.seconds) * 1000) <= preciseWindow + 0.001 {
+                    decoded = precise
                 } else {
                     try Task.checkCancellation()
                     decoded = try await image(within: window)
