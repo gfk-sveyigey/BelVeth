@@ -25,3 +25,7 @@
 1.35在扩大后的解码检查报Cannot Open、尚未完成第一组；下一修订为每次尝试独立创建并显式取消释放图像生成器，优先零容差精确模式，保留原窗口回退，同时错误附带样例名、请求毫秒与AVFoundation底层域/代码。实际根因与修复结果仍以新run诊断为准。
 
 1.36新增错误定位到offset样例的80ms；独立FFprobe及MP4 elst显示可见首帧为250ms，内部媒体80ms需经编辑列表映射。采样器现按每个非空AVAssetTrackSegment的source→target映射到截图所用的asset时间轴，支持起点空编辑及缩放；移除手设reader范围，按映射后的可见范围筛选。新回归独立固定五组全部109个已知呈现时间，不再仅比较采样器与自身选择器，防止漏首帧/整体平移。待准确新run原生验证。
+
+## 原生验证与交付完成
+
+2027-01-02准确run [53252667800](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53252667800)，head5970d89f5464523ca2ee4a061bce0317de170c4a，1.1(1.37)通过契约、5组全部109个已知呈现时间与逐请求真实解码、720p像素/PTS提取、后台文件交接、App/Widget arm64归档与打包；所有模拟器步骤跳过。已下载并核验双bundle完整身份、无签名无测试素材、原始ZIP API digest/CRC。IPA为660354字节，SHA256为8b43d9598c8d5b181d3f3e6b843e69908a76f2d135563b9d3b9bfa786c890ba6；[IPA artifact18447154109](https://github.com/gfk-sveyigey/BelVeth/actions/runs/53252667800/artifacts/18447154109)。最终报告、使用说明、检查清单、原始ZIP与日志保存在本机/tmp/belveth-final-1.37-5970d89。签名真机交互与后台活动生命周期仍由用户试用反馈；本子任务交付不代表训练阶段完成。
